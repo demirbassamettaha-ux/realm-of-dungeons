@@ -1,6 +1,6 @@
 # Realm of Dungeons: 2B yandan görünüşlü açık dünya aksiyon RPG (devam notu)
 
-Sen yeni bir sohbetteki Claude'sun. Bu notu, Tosla Arena oyununu benimle yapan Claude yazdı. Notun tamamını oku, sonra "İlk iş" bölümünden başla. Bana Türkçe, kısa ve sade yaz; ben programcı değilim.
+Sen yeni bir sohbetteki Claude'sun. Notun tamamını oku, sonra "Durum" bölümünden devam et. Bana Türkçe, kısa ve sade yaz; ben programcı değilim.
 
 ## 1. Ne istiyorum
 - Dungeon Blitz tarzında bir oyun: yandan görünüş, hızlı dövüş, kasaba, zindanlar, bosslar, yaratıklar, görevler, eşyalar, sınıflar, binekler. Dünyası büyük ve açık olacak.
@@ -63,9 +63,33 @@ Depo herkese açık: https://github.com/demirbassamettaha-ux/tosla-arena (oyun: 
 
 Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Yeni bölge eklemek kod yazmayı gerektirmesin.
 
-## 6. İlk iş
-1. Bu depoda (`realm-of-dungeons`) çalıştığını doğrula. Kodun dalı `main`, pull request açma. Yayın `docs/` klasöründen GitHub Pages ile; ayarı henüz açılmadı, ilk yayında bana nereden açacağımı söyle (Settings > Pages > main /docs). Adres: https://demirbassamettaha-ux.github.io/realm-of-dungeons/
-2. Bu notu (`DEVAM.md`) her aşamada güncelle; sonraki sohbet oradan devam edecek.
-3. Tosla Arena'nın `DEVAM.md` dosyasını ve `cizici.js`, `dokun.js` dosyalarını oku.
-4. Bana en çok 3 soru sor: oyunun adı Realm of Dungeons mı kalsın, görsel hava (parlak masalsı mı, karanlık mı), ilk sınıf.
-5. Cevabımı alınca 1. aşamayı yap, yayınla, adresini ver.
+## 6. Durum (26 Aralık 2026)
+**1. aşama bitti:** Savaşçı, iskelet ve gulyabani, "Sessiz Mezarlık" bölgesi, 4 dalgalı arena. Kullanıcı daha oynayıp yorum yapmadı; gerçek telefonda (A13) hiç denenmedi, ekran kartı hızı bilinmiyor.
+**Sıradaki iş:** Kullanıcının yorumlarını al, A13'teki FPS'i sor (Duraklat > FPS göster), gerekeni düzelt. 2. aşamaya o beğenince geç.
+
+**Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
+
+### Dosyalar
+| Yer | İş |
+|---|---|
+| `site/js/mantik/` | Saf oyun mantığı: `dunya.js` (oyuncu, düşman, arena, olay listesi), `alan.js` (zemin, platform), `rasgele.js` (tohumlu). Ekranı, sesi, ağı bilmez; online'a hazır: her oyuncunun girdisi tek sayı (tuş maskesi) |
+| `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, pelerin, kılıç izi), `hareket.js` (animasyon kareleri), `efekt.js` |
+| `site/js/cizici.js` | WebGL2 toplu çizici, karede 30-40 çağrı |
+| `site/js/ses.js` | Bütün efektler ve müzik kodla üretilir, ses dosyası yok |
+| `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
+| `site/veri/` | Sınıf, düşman, bölge verileri. `parcalar.json` üretilir, elle değiştirilmez |
+| `araclar/ciz/` | Görselleri 3B koddan üretir: `node araclar/ciz/uret.cjs <ham> [ad,...]` sonra `python3 araclar/ciz/paketle.py <ham>`. Ham klasör depoda değil; ilk çalıştırmada hepsi yeniden üretilir |
+
+### Deneme ve yayın
+- `node araclar/dene_mantik.mjs`: ekransız, bot bölgeyi oynar.
+- `node araclar/dene.cjs <çıktı klasörü> <senaryo.js>`: tarayıcıda dener, resim çeker. `TEL=1` telefon, `DIK=1` dik ekran, `KLASOR=docs` yayın sürümü. Sayfada `ROD` deneme kapısı var.
+- `python3 araclar/site_yap.py`: `site/` → `docs/`, sürüm damgası. Sonra `main`e gönder. `docs/` elle değiştirilmez.
+
+### Teknik kurallar
+- Fizik saniyede 60 sabit adım. Her adımdan önce `ox0, oy0` eski yer olarak saklanır, çizim arayı doldurur.
+- Mantık `olay` listesi üretir; ses ve efekt yalnız oradan doğar.
+- Işık haritası kare başında küçük tuvalde çizilir; kare ortasında hedef değiştirme (telefonda pahalı).
+- Otomatik grafik: kare süresi 20 ms'yi 2 sn aşarsa önce çözünürlük, sonra kademe iner; `rod-ayar` içinde saklanır.
+- Kayıt anahtarları `rod-` ile başlar.
+- Çevrimdışı çalışan her şey online'da da aynı çalışacak biçimde yazılır.
+- Ayrı bekleyen işler: tuş yerini oyuncunun seçmesi, oyuncu ilerleme kaydı (2. aşama).

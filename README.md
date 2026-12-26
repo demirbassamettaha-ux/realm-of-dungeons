@@ -1,3 +1,7 @@
 # Realm of Dungeons
 
-Tarayıcıda çalışan 2B açık dünya aksiyon RPG. Yapım aşamasında; plan `DEVAM.md` içinde.
+Tarayıcıda çalışan, karanlık fantezi havasında 2B yandan görünüşlü aksiyon RPG. Yapım aşamasında: ilk bölge "Sessiz Mezarlık" oynanabilir.
+
+Oyna: https://demirbassamettaha-ux.github.io/realm-of-dungeons/
+
+Plan ve dosya haritası `DEVAM.md` içinde. Yazı tipleri (Grenze, Grenze Gotisch) SIL Open Font License ile `site/f/` içindedir.

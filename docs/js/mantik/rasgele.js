@@ -1,0 +1,2 @@
+// Tohumlu rastgele: aynı tohum her cihazda aynı sayıları verir. Oynanışta yalnız bu kullanılır.
+export function rasgele(t) { let a = t >>> 0; const f = () => { a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; f.ara = (x, y) => x + (y - x) * f(); f.sec = L => L[f() * L.length | 0]; f.hal = () => a; f.kur = q => { a = q; }; return f; }

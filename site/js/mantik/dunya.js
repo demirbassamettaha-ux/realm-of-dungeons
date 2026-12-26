@@ -1,0 +1,190 @@
+/* OYUN MANTIĞI: ekran, ses ve ağ bilmez; ileride olduğu gibi sunucuya taşınabilir. Saniyede 60 sabit adım.
+   Dışarıya yalnız durum (oyuncular, dusmanlar, korlar) ve olay listesi verir. */
+import { alanKur, yurut } from './alan.js';
+import { rasgele } from './rasgele.js';
+export const DT = 1 / 60, SOL = 1, SAG = 2, YUK = 4, ASA = 8, ZIPLA = 16, VUR = 32, ATIL = 64, KALKAN = 128, OZEL = 256;
+const { max, min, abs, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v, yakla = (v, h, d) => v < h ? min(h, v + d) : max(h, v - d);
+
+export function dunyaKur(bolge, veri, tohum = 1) {
+  const A = alanKur(bolge), R = rasgele(tohum);
+  const D = { A, R, bolge, veri, zaman: 0, kimlik: 1, oyuncular: [], dusmanlar: [], korlar: [], olay: [], engel: null, arena: bolge.arena ? { hal: 'bekle', d: 0, t: 0, ...bolge.arena } : null, say: { olen: 0 } };
+  D.yuva = bolge.dusman.map(q => ({ ...q, bos: 0, d: null }));
+  for (const y of D.yuva) yuvaDoldur(D, y);
+  D.adim = g => adim(D, g); D.oyuncuEkle = (s, x) => oyuncuEkle(D, s, x);
+  return D;
+}
+const olay = (D, t, o) => D.olay.push({ t, ...o });
+function yuvaDoldur(D, y) { y.d = dusmanEkle(D, y.tur, y.x, y.yon || -1); y.d.yuva = y; y.bos = 0; }
+function oyuncuEkle(D, sinif, x = D.bolge.dogus) {
+  const s = D.veri.siniflar[sinif];
+  const p = { id: D.kimlik++, oyuncu: 1, sinif, s, x, y: D.A.yer(x), vx: 0, vy: 0, yon: 1, en: s.en, boy: s.boy, yerde: true, havada: 0, birak: 0, cekim: 1, can: s.can, canEn: s.can, enerji: 0, dayan: s.kalkan.dayan, hal: 'serbest', t: 0, don: 0, tus: 0, tV: 0, tZ: 0, tA: 0, tO: 0, atilB: 0, havaAtil: 1, zipHak: 1, korunma: 0, vurulan: new Set(), kombo: 0, komboT: 0, donus: x, ittir: 0 };
+  D.oyuncular.push(p); return p;
+}
+function dusmanEkle(D, tur, x, yon, ayik) {
+  const s = D.veri.dusmanlar[tur];
+  const d = { id: D.kimlik++, tur, s, x, y: D.A.yer(x), vx: 0, vy: 0, yon, en: s.en, boy: s.boy, yerde: true, havada: 0, birak: 0, cekim: 1, can: s.can, canEn: s.can, hal: ayik ? s.uyan : 'uyku', t: 0, don: 0, zirh: 0, zirhT: 0, bekle: D.R.ara(.3, .9), sal: null, vurulan: new Set(), evX: x, gez: 0, dusunT: 0, istek: 0, arena: !!ayik };
+  if (ayik) olay(D, 'uyan', { d }); D.dusmanlar.push(d); return d;
+}
+const hal = (c, h) => { c.hal = h; c.t = 0; c.vurulan.clear(); };
+const kutuda = (c, k, h) => { const x0 = c.yon > 0 ? c.x + k[0] : c.x - k[0] - k[2], y0 = c.y + k[1]; return h.x + h.en > x0 && h.x - h.en < x0 + k[2] && h.y + h.boy > y0 && h.y < y0 + k[3]; };
+
+function adim(D, girdiler) {
+  D.olay.length = 0; D.zaman += DT;
+  D.oyuncular.forEach((p, i) => oyuncuAdim(D, p, girdiler[i] | 0));
+  for (const d of D.dusmanlar) dusmanAdim(D, d);
+  // düşmanlar iç içe geçmez
+  const L = D.dusmanlar; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (a.hal == 'olu' || b.hal == 'olu' || a.hal == 'uyku' || b.hal == 'uyku' || abs(a.y - b.y) > 60) continue; const u = (a.en + b.en) * 1.15 - abs(a.x - b.x); if (u > 0) { const q = min(u * .5, 1.6) * (a.x < b.x ? -1 : 1); if (!a.duvarda) a.x += q; if (!b.duvarda) b.x -= q; } }
+  for (let i = L.length - 1; i >= 0; i--) if (L[i].hal == 'olu' && L[i].t > L[i].s.olumSure) { const y = L[i].yuva; if (y) { y.d = null; y.bos = 0; } L.splice(i, 1); }
+  for (const y of D.yuva) if (!y.d) { y.bos += DT; if (y.bos > 22 && !D.oyuncular.some(p => abs(p.x - y.x) < 1000)) yuvaDoldur(D, y); }
+  korAdim(D); arenaAdim(D);
+}
+
+/* ---- oyuncu ---- */
+function oyuncuAdim(D, p, tus) {
+  const S = p.s, yeni = tus & ~p.tus; p.tus = tus;
+  p.tV = yeni & VUR ? .20 : max(0, p.tV - DT); p.tZ = yeni & ZIPLA ? .13 : max(0, p.tZ - DT); p.tA = yeni & ATIL ? .16 : max(0, p.tA - DT); p.tO = yeni & OZEL ? .2 : max(0, p.tO - DT);
+  p.korunma = max(0, p.korunma - DT); p.komboT = max(0, p.komboT - DT); if (!p.komboT) p.kombo = 0;
+  if (p.don > 0) { p.don -= DT; return; }
+  p.t += DT; p.birak = max(0, p.birak - DT); p.atilB = max(0, p.atilB - DT); p.cekim = 1;
+  if (p.hal != 'kalkan') p.dayan = min(S.kalkan.dayan, p.dayan + S.kalkan.dolum * DT);
+  const yatay = (tus & SAG ? 1 : 0) - (tus & SOL ? 1 : 0), sal = S.saldiri[p.hal];
+  const zipla = () => { if (p.tZ <= 0) return false; if (tus & ASA && p.yerde && p.zem?.tek) { p.birak = .22; p.yerde = false; p.vy = -60; p.havada = .2; p.tZ = 0; return true; } if (p.yerde || p.havada < .09 && p.vy <= 0 || p.zipHak > 0) { const ikinci = !(p.yerde || p.havada < .09 && p.vy <= 0); if (ikinci) p.zipHak--; p.vy = S.zipla * (ikinci ? .88 : 1); p.yerde = false; p.havada = .1; p.tZ = 0; p.zipKes = 1; hal(p, 'serbest'); olay(D, 'zipla', { c: p, ikinci }); return true; } return false; };
+  const atil = () => { if (p.tA <= 0 || p.atilB > 0 || !p.yerde && !p.havaAtil) return false; if (!p.yerde) p.havaAtil = 0; if (yatay) p.yon = yatay; p.tA = 0; p.atilB = S.atil.bekle; p.korunma = max(p.korunma, S.atil.dokunulmaz); hal(p, 'atil'); olay(D, 'atil', { c: p }); return true; };
+  const saldir = ad => { if (yatay) p.yon = yatay; p.tV = 0; hal(p, ad); const s = S.saldiri[ad]; if (p.yerde) { const on = D.dusmanlar.some(d => d.hal != 'olu' && d.hal != 'uyku' && (d.x - p.x) * p.yon > -10 && abs(d.x - p.x) < 62 + d.en && abs(d.y - p.y) < 90); p.vx = on ? p.yon * 30 : p.yon * s.ileri; } olay(D, 'salla', { c: p, ad }); return true; };
+  const ozel = () => { if (p.tO <= 0 || p.enerji < 100 || !p.yerde) return false; p.enerji = 0; p.tO = 0; p.vx = 0; p.patla = 0; hal(p, 'ozel'); p.korunma = 1.2; olay(D, 'ozel', { c: p }); return true; };
+  const bas = () => { // yeni bir eylem seçer
+    if (ozel() || atil() || zipla()) return true;
+    if (p.tV > 0) { if (p.yerde) return saldir(tus & YUK ? 'yukari' : 'v1'); if (tus & ASA) { p.tV = 0; hal(p, 'dalisHava'); p.vy = 180; olay(D, 'dalisBas', { c: p }); return true; } return saldir('h1'); }
+    return false;
+  };
+  const sur = (h, k = 1) => { const a = p.yerde ? S.ivme : S.havaIvme; p.vx = yakla(p.vx, h * S.hiz, a * k * DT); };
+
+  switch (p.hal) {
+    case 'serbest':
+      if (yatay) p.yon = yatay; sur(yatay);
+      if (p.zipKes && p.vy > 0 && !(tus & ZIPLA)) { p.vy *= .52; p.zipKes = 0; }
+      if (!bas() && tus & KALKAN && p.yerde) { hal(p, 'kalkan'); olay(D, 'kalkan', { c: p }); }
+      break;
+    case 'kalkan': // bas() dönmeye izin verir
+      sur(yatay * .28); if (yatay && p.t > .25) p.yon = yatay;
+      if (!bas() && !(tus & KALKAN) && p.t > .2) hal(p, 'serbest'); if (!p.yerde) hal(p, 'serbest');
+      break;
+    case 'atil': {
+      const u = p.t / S.atil.sure; p.vx = p.yon * S.atil.hiz * (u < .7 ? 1 : 1 - (u - .7) * 2.2); p.cekim = 0; if (!p.yerde) p.vy = 0;
+      if (u >= 1) { hal(p, 'serbest'); p.vx = p.yon * S.hiz * (yatay ? 1 : .4); } else if (u > .55 && p.tV > 0) bas(); else if (u > .4 && p.tZ > 0) zipla();
+      break;
+    }
+    case 'dalisHava':
+      if (p.t > .14) { p.vy = -1250; p.vx = 0; p.cekim = 0; } else p.vx *= .8; break;
+    case 'darbe': p.vx = yakla(p.vx, 0, 900 * DT); if (p.t > .32) hal(p, 'serbest'); break;
+    case 'kirik': p.vx = yakla(p.vx, 0, 900 * DT); if (p.t > .95) { p.dayan = S.kalkan.dayan * .6; hal(p, 'serbest'); } break;
+    case 'savrul': if (p.yerde && p.t > .12) { p.vx = yakla(p.vx, 0, 1300 * DT); if (p.t > .75) { hal(p, 'kalk'); p.korunma = 1.0; } } break;
+    case 'kalk': p.vx = 0; if (p.t > .30) hal(p, 'serbest'); break;
+    case 'olu': p.vx = yakla(p.vx, 0, 900 * DT); if (p.t > 2.6) { p.x = p.donus; p.y = D.A.yer(p.x); p.can = p.canEn; p.enerji = 0; p.vx = p.vy = 0; p.yerde = true; p.yon = 1; p.korunma = 2; hal(p, 'kalk'); if (D.arena && D.arena.hal == 'savas') arenaBirak(D); olay(D, 'diril', { c: p }); } break;
+    default: if (sal) {
+      if (p.yerde) p.vx = yakla(p.vx, 0, (p.t < .12 ? 500 : 1500) * DT); else { sur(yatay * .75, .6); p.cekim = p.t < sal.vur[1] + .06 && p.vy < 120 ? .42 : 1; }
+      if (p.hal[0] == 'h' && p.yerde) { hal(p, 'serbest'); break; }
+      if (p.t >= sal.vur[0] && p.t <= sal.vur[1] + DT) for (const d of D.dusmanlar) if (d.hal != 'olu' && d.hal != 'uyku' && !p.vurulan.has(d.id) && kutuda(p, sal.kutu, d)) { p.vurulan.add(d.id); dusmanVur(D, p, d, sal, p.hal); }
+      if (p.hal == 'ozel' && p.t >= sal.vur[0] && !p.patla) { p.patla = 1; olay(D, 'patla', { c: p, x: p.x, y: p.y }); } if (p.hal != 'ozel') p.patla = 0;
+      if (p.t >= sal.zincir) { // zincirleme ya da iptal
+        if (ozel() || atil() || zipla()) break;
+        if (p.tV > 0) { if (p.yerde && tus & YUK && p.hal != 'yukari') { saldir('yukari'); break; } if (!p.yerde && tus & ASA) { p.tV = 0; hal(p, 'dalisHava'); p.vy = 180; olay(D, 'dalisBas', { c: p }); break; } if (sal.sonra && (sal.sonra[0] == 'h') == !p.yerde) { saldir(sal.sonra); break; } saldir(p.yerde ? 'v1' : 'h1'); break; }
+        if (tus & KALKAN && p.yerde) { hal(p, 'kalkan'); olay(D, 'kalkan', { c: p }); break; }
+      } else if (p.tA > 0 && p.t < sal.vur[0] * .8 && p.hal != 'ozel' && atil()) break;
+      if (p.t >= sal.sure) hal(p, 'serbest');
+    }
+  }
+  const h = yurut(D.A, p, DT, D.engel);
+  if (h > 0) { p.havaAtil = 1; p.zipHak = 1; if (p.hal == 'dalisHava') { hal(p, 'dalis'); olay(D, 'carp', { c: p, x: p.x, y: p.y }); } else olay(D, 'in', { c: p, h }); } if (p.yerde) { p.zipHak = 1; p.havaAtil = 1; }
+  if (p.x > p.donus) for (const q of D.bolge.sunak) if (abs(p.x - q) < 90 && p.yerde && p.donus != q) { p.donus = q; olay(D, 'sunak', { x: q, c: p }); }
+  if (D.bolge.sunak.some(q => abs(p.x - q) < 80) && p.can < p.canEn && p.can > 0) { p.can = min(p.canEn, p.can + 26 * DT); p.sifa = 1; } else p.sifa = 0;
+}
+function oyuncuVur(D, d, p, s) {
+  if (p.korunma > 0 || p.hal == 'olu') return;
+  const yon = sign(p.x - d.x) || d.yon, on = p.yon == -yon, S = p.s.kalkan;
+  if (p.hal == 'kalkan' && on) {
+    if (p.t <= S.savustur) { d.don = .16; p.don = .12; hal(d, 'sersem'); d.vx = yon * -120; p.enerji = min(100, p.enerji + 26); p.korunma = .35; p.dayan = min(S.dayan, p.dayan + 40); olay(D, 'savustur', { x: (p.x + d.x) / 2 + p.yon * 6, y: p.y + 84, c: p, d }); return; }
+    if (!s.kirici) { p.can = max(1, p.can - s.hasar * S.sizan); p.dayan -= S.bedel * s.guc * .8; p.vx = yon * (120 + s.guc * 60); p.don = .05; d.don = .05; olay(D, 'blok', { x: p.x + p.yon * 34, y: p.y + 76, c: p, d }); if (p.dayan <= 0) { p.dayan = 0; hal(p, 'kirik'); olay(D, 'kirildi', { c: p, x: p.x, y: p.y + 80 }); } return; }
+  }
+  const h = Math.round(s.hasar * D.R.ara(.9, 1.1)); p.can -= h; p.enerji = min(100, p.enerji + 6); p.don = s.don; d.don = s.don * .8; p.yon = -yon; p.vx = yon * s.itme[0];
+  olay(D, 'yara', { c: p, d, x: p.x, y: p.y + 74, hasar: h, yon, guc: s.guc });
+  if (p.can <= 0) { p.can = 0; p.vy = 330; p.yerde = false; hal(p, 'olu'); olay(D, 'oyuncuOldu', { c: p }); return; }
+  if (s.itme[1] > 200) { p.vy = s.itme[1]; p.yerde = false; hal(p, 'savrul'); p.korunma = .5; } else { hal(p, 'darbe'); p.korunma = .55; }
+}
+function dusmanVur(D, p, d, s, ad) {
+  const kr = D.R() < .12, z = d.hal == 'sersem' ? 1.5 : 1, h = Math.round(s.hasar * D.R.ara(.9, 1.1) * (kr ? 1.6 : 1) * z), yon = ad == 'ozel' || ad == 'dalis' ? sign(d.x - p.x) || p.yon : p.yon, A = d.s.agirlik;
+  d.can -= h; d.don = s.don + (kr ? .03 : 0); p.don = max(p.don, s.don * (p.vurulan.size > 1 ? .4 : 1)); p.kombo++; p.komboT = 2.4; if (ad != 'ozel') p.enerji = min(100, p.enerji + 4 + s.guc * 1.5);
+  if (!p.yerde && ad[0] == 'h') p.vy = max(p.vy, 190);
+  olay(D, 'vurus', { d, c: p, x: d.x - yon * d.en * .4, y: sin_(p.y + (ad == 'yukari' ? 100 : 74), d.y + 24, d.y + d.boy - 14), yon, guc: s.guc, hasar: h, kr, ad });
+  d.vurT = .22; if (d.can <= 0) { d.can = 0; d.vx = yon * max(220, s.itme[0]) * (.5 + A * .5); d.vy = max(200, s.itme[1] * .8) * (.4 + A * .6); d.yerde = false; hal(d, 'olu'); D.say.olen++; const n = d.s.kor; for (let i = 0; i < n; i++) D.korlar.push({ id: D.kimlik++, x: d.x, y: d.y + 50, vx: D.R.ara(-170, 170), vy: D.R.ara(240, 520), t: 0 }); olay(D, 'oldu', { d, yon }); return; }
+  // zırhlı düşman birikmiş hasar taşınca sarsılır
+  d.zirh += h * (s.guc > 2 ? 1.4 : 1); d.zirhT = 1.8;
+  if (d.zirh < d.s.zirh && d.hal != 'sersem') { d.vx += yon * s.itme[0] * A * .4; return; }
+  d.zirh = 0; const sers = d.hal == 'sersem' && d.t < 1.1 && s.guc < 3; d.yon = -yon; d.vx = yon * s.itme[0] * (d.s.zirh ? .7 : 1);
+  const kal = s.itme[1] * (d.s.zirh ? A : 1) * (d.yerde ? 1 : .8);
+  if (kal > 60 && (s.itme[1] > 100 || !d.yerde)) { d.vy = max(kal, d.yerde ? 0 : 240); d.yerde = false; hal(d, 'savrul'); } else if (!d.yerde) { d.vy = max(d.vy, 230); hal(d, 'savrul'); } else if (!sers) { hal(d, 'darbe'); d.sers = s.sers; }
+}
+
+/* ---- düşman ---- */
+function dusmanAdim(D, d) {
+  if (d.don > 0) { d.don -= DT; return; }
+  const S = d.s; d.t += DT; d.cekim = 1; d.vurT = max(0, (d.vurT || 0) - DT); d.zirhT -= DT; if (d.zirhT <= 0) d.zirh = max(0, d.zirh - 40 * DT);
+  let h = null, u = 1e9; for (const p of D.oyuncular) if (p.hal != 'olu') { const q = abs(p.x - d.x) + abs(p.y - d.y) * .6; if (q < u) { u = q; h = p; } }
+  const dx = h ? h.x - d.x : 0, dy = h ? h.y - d.y : 0, uz = abs(dx);
+  switch (d.hal) {
+    case 'uyku': if (h && uz < S.gor * .72 && abs(dy) < 190) { hal(d, S.uyan); d.yon = sign(dx) || 1; olay(D, 'uyan', { d }); } return;
+    case 'dogus': case 'kukre': d.vx = 0; if (d.t > S.dogusSure) hal(d, 'takip'); break;
+    case 'bos': // oyuncu yok: evin çevresinde gezer
+      d.gez -= DT; if (d.gez <= 0) { d.gez = D.R.ara(1.2, 3); d.istek = D.R() < .45 ? 0 : sign(d.evX + D.R.ara(-150, 150) - d.x); } if (d.istek) d.yon = d.istek; d.vx = yakla(d.vx, d.istek * S.hiz * .45, 600 * DT); if (d.duvarda) d.istek = -d.duvarda;
+      if (h && u < S.gor) hal(d, 'takip'); break;
+    case 'takip': {
+      if (!h || !d.arena && (u > S.gor * 2.1 || abs(d.x - d.evX) > 900)) { hal(d, 'bos'); d.gez = 0; break; }
+      d.bekle -= DT; if (uz > 14) d.yon = sign(dx);
+      const saldiran = D.dusmanlar.filter(q => q != d && q.hal == 'saldir').length, izin = saldiran < 2;
+      // yakındaysa menzile girer, sırası değilse mesafesini korur
+      const hed = izin && d.bekle < .35 ? S.saldiri[0].uzak * .72 : 175 + d.id % 3 * 34; let ist = 0; if (uz > hed + 12) ist = 1; else if (uz < hed - 46) ist = -.6;
+      if (abs(dy) > 120 && uz < 60) ist = 0;
+      // uçurumdan atlamaz
+      const on = D.A.yer(d.x + d.yon * sign(ist) * 40); if (ist && d.yerde && abs(on - d.y) > 95 && !d.zem?.tek) ist = 0;
+      d.istek = ist; d.vx = yakla(d.vx, ist * d.yon * S.hiz, 700 * DT);
+      if (d.duvarda && d.yerde && ist > 0) { d.vy = 620; d.yerde = false; d.vx = d.yon * S.hiz * 1.6; }
+      if (d.bekle <= 0 && izin && d.yerde && abs(dy) < 110) { const L = S.saldiri.filter(s => uz >= s.yakin && uz <= s.uzak); if (L.length) { let t = 0; for (const s of L) t += s.agir; let r = D.R() * t; d.sal = L[L.length - 1]; for (const s of L) if ((r -= s.agir) < 0) { d.sal = s; break; } hal(d, 'saldir'); d.vx = 0; olay(D, 'uyari', { d, s: d.sal }); } }
+      break;
+    }
+    case 'saldir': {
+      const s = d.sal, [a, b, v] = s.ileri; if (d.t < a * .8 && uz > 10) d.yon = sign(dx); d.vx = d.t >= a && d.t <= b ? d.yon * v : yakla(d.vx, 0, 1500 * DT);
+      if (!d.savur && d.t >= s.vur[0] - .06) { d.savur = 1; olay(D, 'savur', { d, s }); }
+      if (d.t >= s.vur[0] && d.t <= s.vur[1]) { for (const p of D.oyuncular) if (!d.vurulan.has(p.id) && kutuda(d, s.kutu, p)) { d.vurulan.add(p.id); oyuncuVur(D, d, p, s); if (d.hal != 'saldir') return; if (s.tekVur) d.t = max(d.t, s.vur[1]); } if (s.ad == 'ez' && !d.ez) { d.ez = 1; olay(D, 'ez', { d, x: d.x + d.yon * 96, y: d.y }); } }
+      if (d.duvarda && s.ad == 'hucum' && d.t < b && d.t > a + .05) { hal(d, 'sersem'); d.vx = -d.yon * 160; olay(D, 'duvar', { d, x: d.x + d.yon * d.en, y: d.y + 60 }); d.savur = 0; break; }
+      if (d.t >= s.sure) { hal(d, 'takip'); d.bekle = D.R.ara(...S.bekle); } if (d.hal != 'saldir') d.savur = d.ez = 0; break;
+    }
+    case 'darbe': d.savur = d.ez = 0; d.vx = yakla(d.vx, 0, 700 * DT); if (d.t > d.sers) { hal(d, 'takip'); d.bekle = max(d.bekle, D.R.ara(.1, .5)); } break;
+    case 'sersem': d.savur = d.ez = 0; d.vx = yakla(d.vx, 0, 600 * DT); if (d.t > 1.5) { hal(d, 'takip'); d.bekle = .3; } break;
+    case 'savrul': d.savur = d.ez = 0; d.cekim = .82; if (d.yerde && d.t > .1) { d.vx = yakla(d.vx, 0, 1200 * DT); if (d.t > .95) hal(d, 'kalk'); } break;
+    case 'kalk': d.vx = 0; if (d.t > .42) { hal(d, 'takip'); d.bekle = D.R.ara(.15, .6); } break;
+    case 'olu': if (d.yerde) d.vx = yakla(d.vx, 0, 900 * DT); break;
+  }
+  const hz = yurut(D.A, d, DT, d.arena ? D.engel : null); if (hz > 160) olay(D, 'dustu', { d, h: hz });
+}
+
+/* ---- kor: ölen düşmandan düşen can ve öfke ---- */
+function korAdim(D) {
+  for (let i = D.korlar.length - 1; i >= 0; i--) {
+    const k = D.korlar[i]; k.t += DT; let h = null, u = 1e9; for (const p of D.oyuncular) if (p.hal != 'olu') { const q = Math.hypot(p.x - k.x, p.y + 60 - k.y); if (q < u) { u = q; h = p; } }
+    if (k.t > .55 && u < 320) { const q = min(1, (k.t - .55) * 1.6) * 900; k.vx = yakla(k.vx, (h.x - k.x) / u * q, 3800 * DT); k.vy = yakla(k.vy, (h.y + 60 - k.y) / u * q, 3800 * DT); }
+    else { k.vy -= 1300 * DT; const y = D.A.yer(k.x) + 12; if (k.y + k.vy * DT < y) { k.y = y; k.vy = abs(k.vy) * .45; k.vx *= .7; } }
+    k.x += k.vx * DT; k.y += k.vy * DT;
+    if (u < 34 && k.t > .5) { h.can = min(h.canEn, h.can + 5); h.enerji = min(100, h.enerji + 3); olay(D, 'kor', { x: k.x, y: k.y, c: h }); D.korlar.splice(i, 1); } else if (k.t > 25) D.korlar.splice(i, 1);
+  }
+}
+
+/* ---- arena: kapanan alanda dalga dalga düşman ---- */
+const arenaBirak = D => { const a = D.arena; a.hal = 'bekle'; a.d = 0; D.engel = null; for (let i = D.dusmanlar.length - 1; i >= 0; i--) if (D.dusmanlar[i].arena) D.dusmanlar.splice(i, 1); olay(D, 'arenaBirak', {}); };
+function arenaAdim(D) {
+  const a = D.arena; if (!a) return; a.t += DT;
+  if (a.hal == 'bekle') { if (D.oyuncular.some(p => p.x > a.x0 + 170 && p.x < a.x1 && p.hal != 'olu')) { a.hal = 'savas'; a.d = 0; a.t = 0; a.ara = .9; D.engel = [a.x0, a.x1]; olay(D, 'arenaBas', { a }); } return; }
+  if (a.hal != 'savas') return;
+  const kalan = D.dusmanlar.some(d => d.arena && d.hal != 'olu');
+  if (a.ara > 0) { a.ara -= DT; if (a.ara <= 0) { for (const [tur, x] of a.dalga[a.d]) dusmanEkle(D, tur, x, x > (a.x0 + a.x1) / 2 ? -1 : 1, true); a.d++; olay(D, 'dalga', { n: a.d, top: a.dalga.length }); } return; }
+  if (!kalan) { if (a.d >= a.dalga.length) { a.hal = 'bitti'; D.engel = null; for (const p of D.oyuncular) p.can = p.canEn; olay(D, 'arenaBitti', { a }); } else a.ara = 1.3; }
+}

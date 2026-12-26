@@ -1,0 +1,17 @@
+{
+ "savasci": {
+  "ad": "Savaşçı", "can": 120, "hiz": 335, "ivme": 3000, "havaIvme": 1900, "zipla": 830, "en": 24, "boy": 128,
+  "atil": {"sure": 0.30, "hiz": 820, "bekle": 0.55, "dokunulmaz": 0.26},
+  "kalkan": {"savustur": 0.17, "sizan": 0.12, "dayan": 100, "bedel": 34, "dolum": 28},
+  "saldiri": {
+   "v1": {"sure": 0.38, "vur": [0.09, 0.17], "kutu": [-10, 18, 132, 92], "hasar": 11, "itme": [150, 0], "ileri": 210, "zincir": 0.20, "don": 0.05, "sers": 0.34, "guc": 1, "sonra": "v2"},
+   "v2": {"sure": 0.40, "vur": [0.09, 0.18], "kutu": [-10, 10, 136, 104], "hasar": 12, "itme": [150, 0], "ileri": 210, "zincir": 0.22, "don": 0.055, "sers": 0.34, "guc": 1, "sonra": "v3"},
+   "v3": {"sure": 0.58, "vur": [0.17, 0.27], "kutu": [-20, -6, 158, 156], "hasar": 24, "itme": [420, 230], "ileri": 330, "zincir": 0.46, "don": 0.10, "sers": 0.5, "guc": 3, "sonra": "v1"},
+   "yukari": {"sure": 0.50, "vur": [0.10, 0.21], "kutu": [-14, 0, 118, 190], "hasar": 14, "itme": [50, 760], "ileri": 90, "zincir": 0.26, "don": 0.08, "sers": 0.7, "guc": 2, "sonra": "v1"},
+   "h1": {"sure": 0.34, "vur": [0.07, 0.16], "kutu": [-14, -4, 128, 122], "hasar": 10, "itme": [70, 250], "ileri": 0, "zincir": 0.17, "don": 0.05, "sers": 0.5, "guc": 1, "sonra": "h2"},
+   "h2": {"sure": 0.38, "vur": [0.08, 0.18], "kutu": [-24, -14, 142, 140], "hasar": 14, "itme": [320, 170], "ileri": 0, "zincir": 0.30, "don": 0.07, "sers": 0.5, "guc": 2, "sonra": "h1"},
+   "dalis": {"sure": 0.42, "vur": [0, 0.08], "kutu": [-120, -14, 240, 92], "hasar": 20, "itme": [240, 420], "ileri": 0, "zincir": 0.30, "don": 0.08, "sers": 0.6, "guc": 3},
+   "ozel": {"sure": 1.12, "vur": [0.42, 0.52], "kutu": [-290, -30, 580, 210], "hasar": 62, "itme": [460, 560], "ileri": 0, "zincir": 0.95, "don": 0.14, "sers": 0.9, "guc": 5}
+  }
+ }
+}
