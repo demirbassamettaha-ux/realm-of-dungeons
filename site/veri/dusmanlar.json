@@ -1,19 +1,189 @@
 {
  "iskelet": {
-  "ad": "Kemik Nöbetçi", "can": 58, "hiz": 125, "en": 22, "boy": 122, "gor": 470, "agirlik": 1, "zirh": 0, "uyan": "dogus", "dogusSure": 1.15, "olumSure": 1.1, "kor": 2,
-  "bekle": [0.55, 1.25],
+  "ad": "Kemik Nöbetçi",
+  "can": 58,
+  "hiz": 125,
+  "en": 22,
+  "boy": 122,
+  "gor": 470,
+  "agirlik": 1,
+  "zirh": 0,
+  "uyan": "dogus",
+  "dogusSure": 1.15,
+  "olumSure": 1.1,
+  "kor": 2,
+  "bekle": [
+   0.55,
+   1.25
+  ],
   "saldiri": [
-   {"ad": "kes", "yakin": 0, "uzak": 108, "sure": 0.98, "vur": [0.46, 0.56], "kutu": [-6, 0, 126, 128], "hasar": 13, "itme": [190, 0], "ileri": [0.40, 0.55, 190], "guc": 1, "don": 0.06, "agir": 3},
-   {"ad": "sapla", "yakin": 90, "uzak": 235, "sure": 1.10, "vur": [0.54, 0.70], "kutu": [0, 36, 132, 54], "hasar": 16, "itme": [260, 0], "ileri": [0.50, 0.70, 620], "guc": 2, "don": 0.07, "agir": 2}
+   {
+    "ad": "kes",
+    "yakin": 0,
+    "uzak": 108,
+    "sure": 0.98,
+    "vur": [
+     0.46,
+     0.56
+    ],
+    "kutu": [
+     -6,
+     0,
+     126,
+     128
+    ],
+    "hasar": 13,
+    "itme": [
+     190,
+     0
+    ],
+    "ileri": [
+     0.4,
+     0.55,
+     190
+    ],
+    "guc": 1,
+    "don": 0.06,
+    "agir": 3
+   },
+   {
+    "ad": "sapla",
+    "yakin": 90,
+    "uzak": 235,
+    "sure": 1.1,
+    "vur": [
+     0.54,
+     0.7
+    ],
+    "kutu": [
+     0,
+     36,
+     132,
+     54
+    ],
+    "hasar": 16,
+    "itme": [
+     260,
+     0
+    ],
+    "ileri": [
+     0.5,
+     0.7,
+     620
+    ],
+    "guc": 2,
+    "don": 0.07,
+    "agir": 2
+   }
   ]
  },
  "gulyabani": {
-  "ad": "Gulyabani", "can": 210, "hiz": 95, "en": 40, "boy": 168, "gor": 520, "agirlik": 0.32, "zirh": 62, "uyan": "kukre", "dogusSure": 1.3, "olumSure": 1.5, "kor": 6,
-  "bekle": [0.7, 1.4],
+  "ad": "Zindan İblisi",
+  "can": 210,
+  "hiz": 95,
+  "en": 40,
+  "boy": 168,
+  "gor": 520,
+  "agirlik": 0.32,
+  "zirh": 62,
+  "uyan": "kukre",
+  "dogusSure": 1.3,
+  "olumSure": 1.5,
+  "kor": 6,
+  "bekle": [
+   0.7,
+   1.4
+  ],
   "saldiri": [
-   {"ad": "pence", "yakin": 0, "uzak": 150, "sure": 1.20, "vur": [0.58, 0.70], "kutu": [-10, 0, 172, 160], "hasar": 20, "itme": [360, 120], "ileri": [0.50, 0.68, 260], "guc": 2, "don": 0.08, "agir": 3},
-   {"ad": "ez", "yakin": 0, "uzak": 190, "sure": 1.60, "vur": [0.90, 1.02], "kutu": [-60, -10, 260, 110], "hasar": 30, "itme": [420, 420], "ileri": [0.74, 0.90, 200], "guc": 4, "don": 0.12, "kirici": true, "agir": 2},
-   {"ad": "hucum", "yakin": 230, "uzak": 620, "sure": 1.90, "vur": [0.70, 1.42], "kutu": [-10, 0, 120, 140], "hasar": 24, "itme": [520, 330], "ileri": [0.68, 1.42, 610], "guc": 3, "don": 0.10, "agir": 2, "tekVur": true}
+   {
+    "ad": "pence",
+    "yakin": 0,
+    "uzak": 150,
+    "sure": 1.2,
+    "vur": [
+     0.58,
+     0.7
+    ],
+    "kutu": [
+     -10,
+     0,
+     172,
+     160
+    ],
+    "hasar": 20,
+    "itme": [
+     360,
+     120
+    ],
+    "ileri": [
+     0.5,
+     0.68,
+     260
+    ],
+    "guc": 2,
+    "don": 0.08,
+    "agir": 3
+   },
+   {
+    "ad": "ez",
+    "yakin": 0,
+    "uzak": 190,
+    "sure": 1.6,
+    "vur": [
+     0.9,
+     1.02
+    ],
+    "kutu": [
+     -60,
+     -10,
+     260,
+     110
+    ],
+    "hasar": 30,
+    "itme": [
+     420,
+     420
+    ],
+    "ileri": [
+     0.74,
+     0.9,
+     200
+    ],
+    "guc": 4,
+    "don": 0.12,
+    "kirici": true,
+    "agir": 2
+   },
+   {
+    "ad": "hucum",
+    "yakin": 230,
+    "uzak": 620,
+    "sure": 1.9,
+    "vur": [
+     0.7,
+     1.42
+    ],
+    "kutu": [
+     -10,
+     0,
+     120,
+     140
+    ],
+    "hasar": 24,
+    "itme": [
+     520,
+     330
+    ],
+    "ileri": [
+     0.68,
+     1.42,
+     610
+    ],
+    "guc": 3,
+    "don": 0.1,
+    "agir": 2,
+    "tekVur": true
+   }
   ]
  }
 }

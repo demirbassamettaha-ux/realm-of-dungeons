@@ -1,6 +1,6 @@
 // Oyun mantığını ekransız dener: node araclar/dene_mantik.mjs (basit bot 3 tohumla bölgeyi oynar; tohum 1de botun zıplama tuşunda takılması bilinen bot kusurudur)
 import fs from 'fs';import {dunyaKur} from '../site/js/mantik/dunya.js';const K=new URL('../site/veri/',import.meta.url).pathname,j=a=>JSON.parse(fs.readFileSync(K+a+'.json'));
-const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar')},B=j('bolge/mezarlik');
+const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar')},B=j('bolge/kale');
 // basit bot: sağa yürür, yakındaki düşmana vurur, arada kalkan/atılma/zıplama
 for(const T of [1,2,3]){const D=dunyaKur(B,veri,T),b=D.oyuncuEkle('savasci');const ol={};let nan=0,ts=0,r=T*7919;const R=()=>(r=(r*1103515245+12345)&0x7fffffff)/0x7fffffff;let k=0,sure=0,takx=0,tak=0,enk=0;const t0=process.hrtime.bigint();
  for(let i=0;i<60*60*6;i++){if(sure--<=0){const y=D.dusmanlar.filter(e=>e.can>0&&Math.abs(e.x-b.x)<420&&e.hal!='uyku').sort((a,c)=>Math.abs(a.x-b.x)-Math.abs(c.x-b.x))[0];k=0;sure=6;if(y){const dx=y.x-b.x;if(Math.abs(dx)>95)k=dx>0?2:1;else{const z=R();k=(dx>0?2:1);if(z<.62)k|=32;else if(z<.72)k|=36;else if(z<.86)k=128;else if(z<.94)k|=64;else k=256;sure=z>.72&&z<.86?22:3}if(b.x==takx&&R()<.1)k|=16}else{k=2;if(Math.abs(b.x-takx)<1)k|=16}takx=b.x}else if(k&(32|64|256)&&sure<1)k&=~(32|64|256);

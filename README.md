@@ -1,6 +1,6 @@
 # Realm of Dungeons
 
-Tarayıcıda çalışan, karanlık fantezi havasında 2B yandan görünüşlü aksiyon RPG. Yapım aşamasında: ilk bölge "Sessiz Mezarlık" oynanabilir.
+Tarayıcıda çalışan, karanlık fantezi havasında 2B yandan görünüşlü aksiyon RPG. Yapım aşamasında: ilk bölge "Kara Kale" oynanabilir.
 
 Oyna: https://demirbassamettaha-ux.github.io/realm-of-dungeons/
 

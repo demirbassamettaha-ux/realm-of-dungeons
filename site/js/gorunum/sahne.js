@@ -5,12 +5,12 @@ import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js';
 const { max, min, abs, sin, cos, floor, ceil, PI, exp, hypot, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v;
 const resim = u => new Promise((r, h) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => r(i)); i.onerror = () => h(Error(u)); i.src = u; });
 const TEL = matchMedia('(pointer:coarse)').matches;
-const SIS = [.235, .25, .36];
+const SIS = [.185, .215, .355];
 
 export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
   const Z = cizici(tuval); if (!Z) return null;
-  const AD = ['kar', 'karn', 'dun0', 'dun1', 'zemin_ust', 'zemin_ic', 'gok', 'dag', 'sis', 'alev', 'duman']; let n = 0; const R = Object.fromEntries(await Promise.all(AD.map(async a => { const i = await resim(`g/${a}.webp${new URL(import.meta.url).search}`); ilerle(++n / AD.length); return [a, i]; })));
-  const T = {}; for (const a of ['kar', 'dun0', 'dun1', 'zemin_ust', 'zemin_ic', 'gok', 'dag', 'sis', 'alev']) T[a] = Z.doku(R[a], { tekrar: /zemin|dag|sis/.test(a), mip: /dun|zemin|kar$/.test(a) }); T.kar.n = Z.doku(R.karn, { duz: 1, mip: 1 }).t;
+  const AD = ['kar', 'karn', 'dun0', 'dun1', 'zemin_ust', 'zemin_ic', 'gok', 'sis', 'alev', 'duman']; let n = 0; const R = Object.fromEntries(await Promise.all(AD.map(async a => { const i = await resim(`g/${a}.webp${new URL(import.meta.url).search}`); ilerle(++n / AD.length); return [a, i]; })));
+  const T = {}; for (const a of ['kar', 'dun0', 'dun1', 'zemin_ust', 'zemin_ic', 'gok', 'sis', 'alev']) T[a] = Z.doku(R[a], { tekrar: /zemin|sis/.test(a), mip: /dun|zemin|kar$/.test(a) }); T.kar.n = Z.doku(R.karn, { duz: 1, mip: 1 }).t;
   const P = {}; for (const k in veri.parca.p) { const [d, x, y, w, h, x0, y1, z] = veri.parca.p[k], t = T[d]; P[k] = { d: t, u0: x / t.w, v0: y / t.h, u1: (x + w) / t.w, v1: (y + h) / t.h, x0, x1: x0 + w / z, y1, y0: y1 - h / z }; }
   const ef = efektDokusu(R.duman), yz = yaziDokusu(), efT = Z.doku(ef.c), yzT = Z.doku(yz.c, { mip: 1 }), E = new Efekt(Z, efT, ef.D, yzT, yz.G); if (TEL) E.enCok = 150;
   const S = { Z, E, T, P, kam: { x: bolge.dogus, y: 200, boy: 660, en: 1170, sar: 0, yak: 0 }, kuk: new Map(), zaman: 0, sev: 2, olcek: 1, ar: 1, ben: 0, cizim: 0 };
@@ -19,10 +19,10 @@ export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
   const nes = { arka: [], on: [], yakin: [] }, kats = [];
   S.bagla = dunya => {
     D = dunya; A = D.A; S.D = D; for (const k in nes) nes[k].length = 0; isiklar.length = alevler.length = kats.length = 0; S.kuk.clear();
-    for (const q of bolge.nesne) { const p = P[q.ad], s = q.s || 1, y = (q.y ?? (q.k == 'yakin' ? 0 : A.yer(q.x))) + (q.dy || 0), o = { p, x: q.x, y, s, sx: q.ters ? -s : s, r: max(-p.x0, p.x1) * s, ad: q.ad }; nes[q.k || 'arka'].push(o);
-      if (q.ad == 'mesale') { isiklar.push({ x: q.x, y: y + 118, r: 300, g: 1, f: q.x }); alevler.push({ x: q.x, y: y + 98, b: 1, f: q.x }); } if (q.ad == 'sunak') { isiklar.push({ x: q.x, y: y + 100, r: 340, g: 1.05, f: q.x }); alevler.push({ x: q.x, y: y + 74, b: 1.25, f: q.x * 3, sunak: 1 }); } if (q.ad == 'kandil') isiklar.push({ x: q.x, y: y - 92, r: 210, g: .75, f: q.x }); if (q.ad == 'kapi') isiklar.push({ x: q.x, y: y + 316, r: 130, g: .5, f: q.x }); }
-    for (const p of bolge.platform) nes.arka.push({ p: P[p.tur], x: p.x, y: p.y, s: 1, sx: 1, r: 110, plat: 1 });
-    for (const k of bolge.arka) kats.push({ ...k, L: k.nesne.map(([ad, x, s, t]) => ({ p: P[ad], x, s, sx: t ? -s : s, r: max(-P[ad].x0, P[ad].x1) * s })) });
+    for (const q of bolge.nesne) { const sn = q.ad == 'sunak', p = P[sn ? 'mangal' : q.ad], s = sn ? 1.25 : q.s || 1, y = (q.y ?? (q.k == 'yakin' ? 0 : A.yer(q.x))) + (q.dy || 0), o = { p, x: q.x, y, s, sx: q.ters ? -s : s, r: max(-p.x0, p.x1) * s, ad: q.ad }; nes[q.k || 'arka'].push(o);
+      for (const [ax, ay] of veri.parca.alev[sn ? 'mangal' : q.ad] || []) { const X = q.x + ax * (q.ters ? -s : s), Y = y + ay * s, tek = q.ad == 'mangal'; isiklar.push({ x: X, y: Y + 24, r: sn ? 340 : 280, g: sn ? 1 : tek ? .9 : .5, f: X }); alevler.push({ x: X, y: Y - 8, b: sn ? .95 : tek ? .78 : .66, f: X, sunak: sn }); } }
+    for (const p of bolge.platform) if (p.tur) nes.arka.push({ p: P[p.tur], x: p.x, y: p.y, s: 1, sx: 1, r: 110, plat: 1 });
+    for (const k of bolge.arka) kats.push({ ...k, L: k.nesne.map(([ad, x, s, t]) => ({ p: P[ad], x, y: 0, s, sx: t ? -s : s, r: max(-P[ad].x0, P[ad].x1) * s })) });
   };
   S.boyut = () => { // yüzey boyu: telefonda sınırlı, yavaşsa ölçek iner
     const w = innerWidth, h = innerHeight, dpr = devicePixelRatio || 1, kisa = min(w, h) * dpr, hed = [540, 640, TEL ? 720 : 1080, TEL ? 900 : 1440][S.sev], o = min(1, hed / kisa) * dpr * S.olcek; const W = max(2, floor(w * o)), H = max(2, floor(h * o));
@@ -35,7 +35,7 @@ export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
   /* ---- ışık ---- */
   const kirp = (f, h) => .88 + .08 * sin(S.zaman * 9 + f) + .06 * sin(S.zaman * 23.7 + f * 2.1), IK = { c: [0, 0, 0], lx: 0, ly: 0, m: 0 };
   const ani = []; // vuruş parlamaları: kısa süreli ışık
-  const isikBul = (x, y) => { let r = 0, g = 0, b = 0, lx = 0, ly = 0; const ek = (q, R0, G0, B0) => { const dx = q.x - x, dy = q.y - y, d = hypot(dx, dy); if (d > q.r * 1.25) return; const u = 1 - d / (q.r * 1.25), w = u * u * q.g * (q.sab ? 1 : kirp(q.f)); r += R0 * w; g += G0 * w; b += B0 * w; const n = max(d, 40); lx += dx / n * w; ly += dy / n * w; }; for (const q of isiklar) ek(q, 1.5, .78, .32); for (const q of ani) ek(q, q.R[0], q.R[1], q.R[2]); const n = hypot(lx, ly) || 1; IK.lx = lx / n * .85; IK.ly = ly / n * .85; IK.m = Z.pak(min(1, r), min(1, g), min(1, b), 1); const o = min(.35, r * .22); IK.c[0] = .40 + o; IK.c[1] = .41 + o * .6; IK.c[2] = .54 + o * .3; return IK; };
+  const isikBul = (x, y) => { let r = 0, g = 0, b = 0, lx = 0, ly = 0; const ek = (q, R0, G0, B0) => { const dx = q.x - x, dy = q.y - y, d = hypot(dx, dy); if (d > q.r * 1.25) return; const u = 1 - d / (q.r * 1.25), w = u * u * q.g * (q.sab ? 1 : kirp(q.f)); r += R0 * w; g += G0 * w; b += B0 * w; const n = max(d, 40); lx += dx / n * w; ly += dy / n * w; }; for (const q of isiklar) ek(q, 1.5, .78, .32); for (const q of ani) ek(q, q.R[0], q.R[1], q.R[2]); const n = hypot(lx, ly) || 1; IK.lx = lx / n * .85; IK.ly = ly / n * .85; IK.m = Z.pak(min(1, r), min(1, g), min(1, b), 1); const o = min(.35, r * .22); IK.c[0] = .64 + o; IK.c[1] = .63 + o * .6; IK.c[2] = .72 + o * .3; return IK; };
 
   /* ---- olaylar ---- */
   const sars = (g) => { S.kam.sar = min(1, max(S.kam.sar, g)); };
@@ -80,13 +80,13 @@ export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
   const sisBant = (y, h, par, hiz, a, r = SIS) => { const K = S, u = (K.kx * par + S.zaman * hiz) / 1500; Z.kutu(T.sis, K.kx, y, K.ken, h, u, 1, u + K.ken / 1500, 0, Z.pak(r[0] * a, r[1] * a, r[2] * a, a)); };
   function zemin(x0, x1) { // iç dolgu ve üst kenar şeridi
     const ic = veri.parca.doku.zemin_ic, us = veri.parca.doku.zemin_ust, ad = 64, alt = S.ky - 10;
-    const c = d => { const k = max(.10, .60 - d * .0016); return Z.pak(k, k, k * 1.04, 1); };
-    const sut = (a, ya, b, yb) => { const z = [0, 90, 230, 520]; for (let i = 0; i < 3; i++) { const u0 = a / ic.en, u1 = b / ic.en, A0 = ya - 14 - z[i], A1 = ya - 14 - z[i + 1], B0 = yb - 14 - z[i], B1 = yb - 14 - z[i + 1]; if (max(A0, B0) < alt) break; Z.dort(T.zemin_ic, a, A1, u0, -A1 / ic.boy, c(z[i + 1]), b, B1, u1, -B1 / ic.boy, c(z[i + 1]), b, B0, u1, -B0 / ic.boy, c(z[i]), a, A0, u0, -A0 / ic.boy, c(z[i])); } if (min(ya, yb) - 534 > alt) { const k = Z.pak(.10, .10, .11, 1), q = ef.D.beyaz; Z.kutu(efT, a, alt, b - a, min(ya, yb) - 533 - alt, q.u0, q.v0, q.u1, q.v1, Z.pak(.012, .011, .014, 1)); } };
+    const c = d => { const k = max(.45, 1 - d * .0012); return Z.pak(k, k, k, 1); };
+    const sut = (a, ya, b, yb) => { const z = [0, 90, 230, 520]; for (let i = 0; i < 3; i++) { const u0 = a / ic.en, u1 = b / ic.en, A0 = ya - 14 - z[i], A1 = ya - 14 - z[i + 1], B0 = yb - 14 - z[i], B1 = yb - 14 - z[i + 1]; if (max(A0, B0) < alt) break; Z.dort(T.zemin_ic, a, A1, u0, -A1 / ic.boy, c(z[i + 1]), b, B1, u1, -B1 / ic.boy, c(z[i + 1]), b, B0, u1, -B0 / ic.boy, c(z[i]), a, A0, u0, -A0 / ic.boy, c(z[i])); } if (min(ya, yb) - 534 > alt) { const k = Z.pak(.10, .10, .11, 1), q = ef.D.beyaz; Z.kutu(efT, a, alt, b - a, min(ya, yb) - 533 - alt, q.u0, q.v0, q.u1, q.v1, Z.pak(.05, .04, .055, 1)); } };
     const L = []; for (const p of A.par) { if (p.x1 < x0 || p.x0 > x1) continue; let a = max(p.x0, floor(x0 / ad) * ad); while (a < min(p.x1, x1)) { const b = min(p.x1, (floor(a / ad + 1e-6) + 1) * ad); L.push([a, p.y0 + (a - p.x0) * p.e, b, p.y0 + (b - p.x0) * p.e]); a = b; } }
     for (const q of L) sut(...q);
     // dik duvarlar: yan yatmış taş kenar
     for (const d of A.duvar) { if (d.x < x0 - 60 || d.x > x1 + 60) continue; const s = d.s, g = 46, vv = 1 - g / us.boy * 1; Z.dort(T.zemin_ust, d.x - s * 7, d.y0 - 30, (d.y0 - 30) / us.en, .30, Z.pak(.42, .42, .5, 1), d.x - s * 7, d.y1 - 2, (d.y1 - 2) / us.en, .30, Z.pak(.72, .72, .82, 1), d.x + s * g, d.y1 - 2, (d.y1 - 2) / us.en, .95, Z.pak(.6, .6, .7, 1), d.x + s * g, d.y0 - 30, (d.y0 - 30) / us.en, .95, Z.pak(.3, .3, .36, 1)); }
-    const y1 = us.ust, y0 = us.ust - us.boy, k = Z.pak(.92, .92, 1, 1); for (const [a, ya, b, yb] of L) Z.dort(T.zemin_ust, a, ya + y0, a / us.en, 1, k, b, yb + y0, b / us.en, 1, k, b, yb + y1, b / us.en, 0, k, a, ya + y1, a / us.en, 0, k);
+    const y1 = us.ust, y0 = us.ust - us.boy, k = Z.pak(1, 1, 1, 1); for (const [a, ya, b, yb] of L) Z.dort(T.zemin_ust, a, ya + y0, a / us.en, .985, k, b, yb + y0, b / us.en, .985, k, b, yb + y1, b / us.en, .012, k, a, ya + y1, a / us.en, .012, k);
   }
   const alev = (x, y, b, f, a = 1) => { const k = floor(S.zaman * 22 + f) % 32, u = (k % 16) / 16, v = floor(k / 16) / 2, w = 52 * b, h = 104 * b; Z.kutu(T.alev, x - w / 2, y, w, h, u + .002, v + .5, u + .0605, v, Z.pak(a, a, a, a * .55)); };
   const cubuk = (x, y, w, u, g, r) => { const q = ef.D.beyaz, k = (X, Y, W, H, c) => Z.kutu(efT, X, Y, W, H, q.u0, q.v0, q.u1, q.v1, c); k(x - w / 2 - 2.5, y - 2.5, w + 5, 11, Z.pak(.05, .04, .06, 1)); k(x - w / 2, y, w, 6, Z.pak(.20, .14, .16, 1)); if (g > u) k(x - w / 2, y, w * g, 6, Z.pak(.95, .85, .62, 1)); k(x - w / 2, y, w * u, 6, Z.pak(...r, 1)); k(x - w / 2, y + 3.6, w * u, 2, Z.pak(min(1, r[0] * 1.3), r[1] * 1.6, r[2] * 1.6, 1)); };
@@ -108,16 +108,14 @@ export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
     E.guncelle(dt, A.yer); for (let i = ani.length - 1; i >= 0; i--) { const q = ani[i]; q.t += dt; q.g = 1 - q.t / q.s; if (q.g <= 0) ani.splice(i, 1); }
 
     /* 0) ışık haritası: küçük tuvalde, kare başında (ortada hedef değiştirmek telefonda pahalı) */
-    Z.gir(isikT, .40, .41, .50); Z.kamera(x0, ya, en, boy); { const q = ef.D.beyaz, kr = Z.pak(0, 0, 0, .42), s = 0; Z.dort(efT, x0, ya, q.u0, q.v0, kr, x1, ya, q.u1, q.v0, kr, x1, ya + boy * .30, q.u1, q.v1, s, x0, ya + boy * .30, q.u0, q.v1, s); for (const [a, b] of [[x0, x0 + en * .2], [x1, x1 - en * .2]]) Z.dort(efT, a, ya, q.u0, q.v0, kr, b, ya, q.u1, q.v0, s, b, ya + boy, q.u1, q.v1, s, a, ya + boy, q.u0, q.v1, kr); }
+    Z.gir(isikT, .47, .47, .50); Z.kamera(x0, ya, en, boy); { const q = ef.D.beyaz, kr = Z.pak(0, 0, 0, .42), s = 0; Z.dort(efT, x0, ya, q.u0, q.v0, kr, x1, ya, q.u1, q.v0, kr, x1, ya + boy * .30, q.u1, q.v1, s, x0, ya + boy * .30, q.u0, q.v1, s); for (const [a, b] of [[x0, x0 + en * .2], [x1, x1 - en * .2]]) Z.dort(efT, a, ya, q.u0, q.v0, kr, b, ya, q.u1, q.v0, s, b, ya + boy, q.u1, q.v1, s, a, ya + boy, q.u0, q.v1, kr); }
     for (const q of isiklar) if (q.x > x0 - q.r * 1.3 && q.x < x1 + q.r * 1.3) { const k = q.g * kirp(q.f), r = q.r * (1 + .02 * sin(t * 13 + q.f)); isikNokta(q.x, q.y - 14, r * 1.35, r * 1.2, .62 * k, .34 * k, .13 * k); } for (const q of ani) isikNokta(q.x, q.y, q.r, q.r, .55 * q.R[0] * q.g, .55 * q.R[1] * q.g, .55 * q.R[2] * q.g);
     { isikNokta(bx, by + 70, 230, 200, .07, .075, .10); }
     /* 1) gökyüzü ve uzak katlar */
-    Z.gir(null, .05, .06, .1); Z.karisim(0); Z.kamera(0, 0, 1, 1); { const a = S.ar / (16 / 9), u = min(1, a), v = min(1, 1 / a), o = (1 - u) * (.35 + .45 * x0 / (A.x1 - A.x0)), w = (1 - v) * .3; Z.kutu(T.gok, 0, 0, 1, 1, o, w + v, o + u, w, W1); }
-    Z.kamera(x0, ya, en, boy); const uf = ya + boy * .30;
-    { const p = .05, s = 1.15, u = (x0 * p) / (2048 * s), h = 512 * s, y = uf - 130 + (120 - ya) * .03; Z.kutu(T.dag, x0, y, en, h, u, 1, u + en / (2048 * s), 0, W1); }
-    { const p = P.kale, X = x0 + en * .5 + (2500 - (x0 + en / 2)) * .085, Y = uf + 40 + (120 - ya) * .05, q = Z.pak(SIS[0] * .95, SIS[1] * .95, SIS[2] * 1.0, .60); Z.parca(p, X, Y, 0, .8, .8, W1, q); for (const [a, b, r] of [[26, 210, 0], [26, 150, 1], [-40, 130, 2]]) isikNokta(X + a, Y + b, 40, 40, .20, .11, .04); }
+    Z.gir(null, .05, .06, .1); Z.karisim(0); Z.kamera(x0, ya, en, boy); const uf = ya + boy * .30;
+    { const q = ef.D.beyaz, um = (q.u0 + q.u1) / 2, vm = (q.v0 + q.v1) / 2, a = Z.pak(.105, .125, .235, 1), b = Z.pak(...SIS, 1), g = veri.parca.doku.gok, w = max(en * 1.16, 1500), h = w * g.boy / g.en, y = uf + 78 + (120 - ya) * .05, X = x0 - (w - en) * sin_(x0 / (A.x1 - A.x0), 0, 1); Z.dort(efT, x0, ya, um, vm, b, x1, ya, um, vm, b, x1, y + h * .5, um, vm, b, x0, y + h * .5, um, vm, b); Z.dort(efT, x0, y + h * .5, um, vm, a, x1, y + h * .5, um, vm, a, x1, ya + boy, um, vm, a, x0, ya + boy, um, vm, a); Z.kutu(T.gok, X, y, w, h, 0, 1, 1, 0, W1); if (ya + boy > y + h - 40) Z.dort(efT, x0, y + h - 46, um, vm, 0, x1, y + h - 46, um, vm, 0, x1, y + h, um, vm, a, x0, y + h, um, vm, a); }
     sisBant(uf - 60, 260, .08, 6, .8);
-    kats.forEach((k, i) => { const kay = x0 * (1 - k.par), yy = ya * (1 - k.par * .8) + k.taban * .5 + (K.boyH - 640) * .1 + (i ? -20 : 40), a = x0 * k.par - 60, b = a + en + 120, e = Z.pak(SIS[0], SIS[1], SIS[2], k.sis), c = Z.pak(...k.renk, 1); Z.kamera(x0 - kay, ya - yy, en, boy); nesCiz(k.L, a, b, c, e); { const q = ef.D.beyaz, h = i ? 160 : 200; const R = SIS.map(v => v * (i ? .62 : .86)), C1 = Z.pak(...R, 1), um = (q.u0 + q.u1) / 2, vm = (q.v0 + q.v1) / 2, y1 = i ? 34 : 60; Z.kutu(efT, a, -h * 2, b - a, h * 2 - 14, um, vm, um, vm, C1); Z.dort(efT, a, -14, um, vm, C1, b, -14, um, vm, C1, b, y1, um, vm, 0, a, y1, um, vm, 0); } Z.kamera(x0, ya, en, boy); if (S.sev > 0 || !i) sisBant(yy - (i ? 70 : 90), i ? 200 : 250, k.par * .8, 11 + i * 9, i ? .55 : .85); });
+    kats.forEach((k, i) => { const kay = x0 * (1 - k.par), yy = ya * (1 - k.par * .8) + k.taban * .5 + (K.boyH - 640) * .1 + (i ? -20 : 40), a = x0 * k.par - 60, b = a + en + 120, e = Z.pak(SIS[0], SIS[1], SIS[2], k.sis), c = Z.pak(...k.renk, 1); Z.kamera(x0 - kay, ya - yy, en, boy); nesCiz(k.L, a, b, c, e); { const q = ef.D.beyaz, h = i ? 160 : 200; const R = SIS.map(v => v * (i ? .50 : .74)), C1 = Z.pak(...R, 1), um = (q.u0 + q.u1) / 2, vm = (q.v0 + q.v1) / 2, y1 = i ? 34 : 60; Z.kutu(efT, a, -h * 2, b - a, h * 2 - 14, um, vm, um, vm, C1); Z.dort(efT, a, -14, um, vm, C1, b, -14, um, vm, C1, b, y1, um, vm, 0, a, y1, um, vm, 0); } Z.kamera(x0, ya, en, boy); if (S.sev > 0 || !i) sisBant(yy - (i ? 90 : 110), i ? 170 : 200, k.par * .8, 11 + i * 9, i ? .30 : .45); });
 
     /* 2) oyun alanı */
     const son = min(x1, 1e9); nesCiz(nes.arka, x0, son, W1);
@@ -131,7 +129,7 @@ export async function sahneKur(tuval, veri, bolge, SES, ilerle = () => { }) {
     Z.kamera(0, 0, 1, 1); Z.karisim(1); Z.kutu(isikT, 0, 0, 1, 1, 0, 0, 1, 1, W1); Z.karisim(0); Z.kamera(x0, ya, en, boy);
 
     /* 4) alevler ve parıltılar */
-    for (const a of alevler) if (a.x > x0 - 60 && a.x < x1 + 60) { alev(a.x - 9 * a.b, a.y - 2, a.b * .82, a.f + 9); alev(a.x + 10 * a.b, a.y - 2, a.b * .72, a.f + 19); alev(a.x, a.y - 4, a.b, a.f); } for (const q of isiklar) if (q.x > x0 - 200 && q.x < x1 + 200) { const k = kirp(q.f) * q.g; isikNokta(q.x, q.y, 120, 120, .36 * k, .17 * k, .05 * k); isikNokta(q.x, q.y, 250, 210, .09 * k, .045 * k, .015 * k); }
+    for (const a of alevler) if (a.x > x0 - 60 && a.x < x1 + 60) { alev(a.x - 9 * a.b, a.y - 2, a.b * .82, a.f + 9); alev(a.x + 10 * a.b, a.y - 2, a.b * .72, a.f + 19); alev(a.x, a.y - 4, a.b, a.f); } for (const q of isiklar) if (q.x > x0 - 200 && q.x < x1 + 200) { const k = kirp(q.f) * q.g; isikNokta(q.x, q.y, 110, 110, .20 * k, .09 * k, .03 * k); isikNokta(q.x, q.y, 250, 210, .09 * k, .045 * k, .015 * k); }
     if (S.sev > 0) sisBant(ya + boy * .02 + (120 - ya) * .2, 230, .9, 16, .26);
 
     /* 5) karakterler */

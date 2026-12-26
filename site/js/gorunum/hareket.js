@@ -3,9 +3,9 @@
 export const ALAN = ['kx', 'ky', 'gv', 'kf', 'uo', 'ao', 'si', 'ua', 'aa', 'ka', 'ox', 'oy', 'oa', 'ax', 'ay', 'ab', 'dn', 'yy'];
 const N = ALAN.length, IX = Object.fromEntries(ALAN.map((a, i) => [a, i]));
 export const ISKELET = {
-  savasci: { on: 'sv_', kalca: 51, but: 22, baldir: 22, bilek: 8, govde: 0, boyun: [1, 46], omuzO: [-3, 39], omuzA: [7, 40], bacakO: [-3, -1], bacakA: [5, -1], kol: 19, onkol: 24, silah: 'kilic', uc: [30, 94], kalkan: 1, pelerin: [-9, 43], omuzluk: 1, etek: [6, -1], golge: 34 },
-  iskelet: { on: 'is_', kalca: 50, but: 22, baldir: 22, bilek: 8, boyun: [0, 47], omuzO: [-4, 43], omuzA: [6, 44], bacakO: [-4, -2], bacakA: [4, -2], kol: 20, onkol: 23, silah: 'kilic', uc: [24, 76], golge: 30 },
-  gulyabani: { on: 'gu_', kalca: 52, but: 21, baldir: 23, bilek: 11, boyun: [24, 54], omuzO: [2, 48], omuzA: [22, 50], bacakO: [-9, 0], bacakA: [10, 0], kol: 33, onkol: 44, uc: [4, 26], golge: 58, olcek: 1.08 },
+  savasci: { on: 'sv_', kalca: 74, but: 35, baldir: 31.8, bilek: 11, olc: 1.5, boyun: [-3, 50], omuzO: [-21, 43], omuzA: [15, 42], bacakO: [-9, -3], bacakA: [10, -3], kol: 26.8, onkol: 28.6, silah: 'kilic', uc: [26, 76], kalkan: 1, pelerin: [-12, 47], omuzluk: 1, etek: [7, 1], golge: 40, on3: [2, -4] },
+  iskelet: { on: 'is_', kalca: 60, but: 30.3, baldir: 25.8, bilek: 8.5, olc: 1.27, boyun: [5, 48], omuzO: [-15, 45], omuzA: [17, 41], bacakO: [-8, -3], bacakA: [9, -3], kol: 25.6, onkol: 30, silah: 'kilic', uc: [20, 70], kalkan: 1, golge: 34 },
+  gulyabani: { on: 'gu_', kalca: 80, but: 35.5, baldir: 34, bilek: 16, olc: 1.45, boyun: [13, 52], omuzO: [-30, 54], omuzA: [36, 47], bacakO: [-13, -4], bacakA: [17, -4], kol: 42, onkol: 38, pence: 24, uc: [8, 34], etek: [5, -3], golge: 70 },
 };
 const D = {
   savasci: { kx: 0, ky: -4, gv: -7, kf: -2, uo: -22, ao: 42, si: -52, ua: 28, aa: 78, ka: 4, ox: -17, oy: 0, oa: 0, ax: 17, ay: 0, ab: 0, dn: 0, yy: 0 },
@@ -13,7 +13,7 @@ const D = {
   gulyabani: { kx: 0, ky: -8, gv: -26, kf: -6, uo: 12, ao: 34, si: 0, ua: 30, aa: 52, ka: 0, ox: -22, oy: 0, oa: 0, ax: 22, ay: 0, ab: 0, dn: 0, yy: 0 },
 };
 // [süre(sn), değişenler, geçiş] geçiş: 1 yumuşak, 2 hızlı başlar, 3 hızlanır
-const YATIK = { dn: 88, ky: -39, gv: 0, kf: 8, uo: 60, ao: 40, si: -120, ua: 50, aa: 30, ox: -16, oy: 14, ax: 14, ay: 6, oa: 20, ab: 10 };
+const YATIK = { dn: 88, ky: -39, gv: 0, kf: 8, uo: 60, ao: 40, si: -120, ua: 50, aa: 30, ox: -4, oy: -41, ax: 4, ay: -31, oa: 20, ab: 10 }; // yatarken bacak gövdenin devamında uzanır
 const H = {
   savasci: {
     v1: [[0, { uo: 150, ao: 200, si: 45, gv: 5, kx: -5, ua: 52, aa: 74, ax: 20 }], [.07, { uo: 172, ao: 226, si: 86, gv: 9 }], [.17, { uo: 62, ao: 54, si: -116, gv: -24, kx: 13, ax: 36, ox: -22, ua: -12, aa: 28, oa: -18 }, 2], [.26, { uo: 38, ao: 30, si: -150, gv: -25 }], [.38, null]],

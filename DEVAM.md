@@ -64,8 +64,9 @@ Depo herkese açık: https://github.com/demirbassamettaha-ux/tosla-arena (oyun: 
 Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Yeni bölge eklemek kod yazmayı gerektirmesin.
 
 ## 6. Durum (26 Aralık 2026)
-**1. aşama bitti:** Savaşçı, iskelet ve gulyabani, "Sessiz Mezarlık" bölgesi, 4 dalgalı arena. Kullanıcı daha oynayıp yorum yapmadı; gerçek telefonda (A13) hiç denenmedi, ekran kartı hızı bilinmiyor.
-**Sıradaki iş:** Kullanıcının yorumlarını al, A13'teki FPS'i sor (Duraklat > FPS göster), gerekeni düzelt. 2. aşamaya o beğenince geç.
+**1. aşama bitti, görünüm baştan yapıldı.** Kullanıcı ilk görünümü (3B koddan üretilen parçalar) "aşırı kötü" buldu ve ChatGPT ile ürettiği dört resmi verdi: kahramanlar, düşmanlar, liman kasabası, ay ışığında kale. Artık şövalye, iskelet, iblis ve bütün kale bu resimlerden kesilip hareketlendiriliyor. Bölge "Kara Kale", 4 dalgalı arena kafataslı kapının önünde. Gerçek telefonda (A13) denenmedi, ekran kartı hızı bilinmiyor.
+**Sıradaki iş:** Kullanıcının yeni görünüm hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster), gerekeni düzelt. 2. aşamaya o beğenince geç: kasaba `kaynak/liman.webp` resminden kesilecek; öbür kahraman ve düşmanlar aynı iki resimde hazır.
+**Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
 
 **Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
 
@@ -78,7 +79,8 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 | `site/js/ses.js` | Bütün efektler ve müzik kodla üretilir, ses dosyası yok |
 | `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
 | `site/veri/` | Sınıf, düşman, bölge verileri. `parcalar.json` üretilir, elle değiştirilmez |
-| `araclar/ciz/` | Görselleri 3B koddan üretir: `node araclar/ciz/uret.cjs <ham> [ad,...]` sonra `python3 araclar/ciz/paketle.py <ham>`. Ham klasör depoda değil; ilk çalıştırmada hepsi yeniden üretilir |
+| `araclar/kaynak/` | Kullanıcının dört resmi, büyütülmüş kesitleri (`b_*`, 4 kat; `b_kale` 2 kat) ve kenar maskeleri (`a_*`) |
+| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `cevre.py` kale parçaları, zemin, gökyüzü. Üretmek için: `python3 araclar/ciz/paket.py kar` ya da `kale`. `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
 
 ### Deneme ve yayın
 - `node araclar/dene_mantik.mjs`: ekransız, bot bölgeyi oynar.
@@ -86,6 +88,8 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 - `python3 araclar/site_yap.py`: `site/` → `docs/`, sürüm damgası. Sonra `main`e gönder. `docs/` elle değiştirilmez.
 
 ### Teknik kurallar
+- Kale resminde 1 piksel = 1,4 birim; `cevre.py` içindeki sayılar kaynak resmin pikselidir. Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır.
+- Kenarı resim sınırında kesilen parçayı (`k_sol`, `k_sag`) arka planda tek kullanma; yanına ters çevrilmişini koy.
 - Fizik saniyede 60 sabit adım. Her adımdan önce `ox0, oy0` eski yer olarak saklanır, çizim arayı doldurur.
 - Mantık `olay` listesi üretir; ses ve efekt yalnız oradan doğar.
 - Işık haritası kare başında küçük tuvalde çizilir; kare ortasında hedef değiştirme (telefonda pahalı).

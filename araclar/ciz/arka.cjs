@@ -9,18 +9,6 @@ float fb(vec2 p,float w){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n2(p,w);p=p*2
 float rg(vec2 p,float w){float s=0.,a=.5;for(int i=0;i<6;i++){float n=1.-abs(n2(p,w)*2.-1.);s+=a*n*n;p=p*2.+vec2(0,9.7);w*=2.;a*=.5;}return s;}
 `;
 const A={
-gok:{W:1280,H:720,s:`vec2 u=p/uR,q=(p-vec2(905,505));float r=length(q);
- vec3 c=mix(vec3(.135,.155,.25),vec3(.035,.045,.095),smoothstep(.15,1.,u.y));c=mix(c,vec3(.27,.235,.30),smoothstep(.5,.0,u.y)*.75);
- vec2 w=vec2(fb(p*.004,512.),fb(p*.004+40.,512.));float b=fb(p*vec2(.0028,.0062)+w*1.5,512.);float b2=fb(p*vec2(.0045,.011)+w*2.+9.,512.);
- c+=vec3(.62,.70,.88)*exp(-r*.0062)*.42;c+=vec3(.75,.8,.95)*exp(-r*.022)*.35;
- {vec2 g=floor(p/3.);float y=step(.9985,h(g))*smoothstep(.45,.9,u.y);c+=y*vec3(.6,.7,.9)*h(g+3.);}
- float ay=smoothstep(74.,72.4,r);vec2 m=q/74.;float kr=fb(m*3.2+7.,512.)*.6+fb(m*8.+3.,512.)*.4;vec3 ac=mix(vec3(.90,.91,.93),vec3(.56,.60,.70),smoothstep(.36,.66,kr));ac*=.72+.4*smoothstep(-1.,.8,dot(m,vec2(-.55,.6)));c=mix(c,ac,ay);
- float ul=smoothstep(.40,.72,b),e=smoothstep(.5,.72,b)-smoothstep(.62,.9,b);vec3 bc=mix(vec3(.075,.085,.145),vec3(.30,.33,.45),smoothstep(.75,.35,b2));bc+=vec3(.62,.66,.80)*exp(-r*.0075)*(.32+e*.7);c=mix(c,bc,ul*.88);
- c=mix(c,vec3(.25,.25,.34),smoothstep(.34,.02,u.y)*.75);return vec4(c,1);`},
-dag:{W:2048,H:512,s:`float w=2048.;vec4 o=vec4(0);
- for(int i=0;i<3;i++){float f=float(i);float k=8.*pow(2.,f*.5+0.);k=i==0?6.:i==1?9.:16.;float y=(i==0?250.:i==1?170.:86.)+rg(vec2(p.x/w*k+0.,f*7.+1.5),k)*(i==0?250.:i==1?200.:110.)-(i==2?0.:40.);float a=smoothstep(-1.2,1.2,y-p.y);
-  float d=(y-p.y);float yz=rg(vec2(p.x/w*k*4.+d*.004,p.y*.018+f*5.),k*4.);vec3 c=mix(i==0?vec3(.205,.225,.335):i==1?vec3(.145,.16,.25):vec3(.095,.105,.17),i==0?vec3(.29,.31,.43):i==1?vec3(.20,.22,.32):vec3(.13,.14,.21),smoothstep(.35,.8,yz)*exp(-d*.012));
-  c=mix(c,vec3(.27,.275,.37),smoothstep(i==0?230.:i==1?150.:90.,0.,p.y)*.85);o=mix(o,vec4(c,1),a);}return vec4(o.rgb*1.,o.a);`},
 sis:{W:1024,H:256,s:`float w=1024.;vec2 q=vec2(fb(vec2(p.x/w*4.,p.y*.006),4.),fb(vec2(p.x/w*4.,p.y*.006+30.),4.));float n=fb(vec2(p.x/w*5.+q.x*0.,p.y*.012+q.y*2.),5.);float u=p.y/256.;float a=smoothstep(.25,.95,n)*smoothstep(0.,.4,u)*smoothstep(1.,.35,u);return vec4(vec3(a),a);`},
 alev:{W:1024,H:256,s:`float k=floor(p.x/64.)+floor((255.-p.y)/128.)*16.;vec2 u=vec2(mod(p.x,64.)/64.-.5,mod(p.y,128.)/128.);float t=k/32.;
  float a=0.;vec3 c=vec3(0);vec2 z=vec2(u.x*2.6,u.y*2.);float n1=fb(vec2(z.x*1.6+5.,z.y*1.7-t*6.+20.),512.),n2_=fb(vec2(z.x*1.6+5.,z.y*1.7-(t-1.)*6.+20.),512.);float n=mix(n1,n2_,smoothstep(0.,1.,t));
