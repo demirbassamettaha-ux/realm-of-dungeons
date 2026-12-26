@@ -1,6 +1,7 @@
 {
  "savasci": {
   "ad": "Savaşçı", "can": 120, "hiz": 335, "ivme": 3000, "havaIvme": 1900, "zipla": 830, "en": 24, "boy": 128,
+  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
   "atil": {"sure": 0.30, "hiz": 820, "bekle": 0.55, "dokunulmaz": 0.26},
   "kalkan": {"savustur": 0.17, "sizan": 0.12, "dayan": 100, "bedel": 34, "dolum": 28},
   "saldiri": {

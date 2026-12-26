@@ -1,5 +1,5 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini ve kılıç izini yürütür. Oynanışa karışmaz. */
-import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=5128dbbca8';
+import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=1532489a3a';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI } = Math;
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy } = IX;
 const T1 = new Float32Array(N), OLC = [ky, ox, oy, ax, ay];
@@ -14,6 +14,7 @@ export class Kukla {
     const ad = this.hareket(c), k = this.i, var_ = kare(this.tur, ad, c.hal == 'uyku' ? .1 : t, o);
     if (var_) { if (ad == 'hucum' && t > .68 && t < 1.42) this.kos(o, 1.25, 40, 18); if (ad == 'savrul' && c.yerde && this.tur == 'gulyabani') { } return ad; }
     const v = c.vx * c.yon, hiz = abs(c.vx);
+    if (c.at) { const q = min(1, hiz / 600), s = sin(this.faz * 1.0); o[gv] = -5 - 15 * q + s * 2 * q; o[kf] = 4 * q; o[kx] = -4; o[ky] = 0; o[ox] = o[ax] = 9 - 4 * q; o[oy] = o[ay] = 2; o[oa] = o[ab] = 6; o[uo] = 34 + 8 * q; o[ao] = 76; o[ua] = 40 + 8 * q; o[aa] = 80; return 'bin'; }
     if (!c.yerde) { // havada
       const y = max(-1, min(1, c.vy / 600)); o[gv] = -10 + y * 4; o[ky] = 1; o[ox] = -15; o[oy] = 10 + y * 4; o[oa] = -30; o[ax] = 15; o[ay] = 20 + y * 8; o[ab] = -12;
       if (this.tur == 'savasci') { o[uo] = -48 + y * 20; o[ao] = 10 - y * 10; o[si] = y > 0 ? 40 : -20; o[ua] = 50 - y * 40; o[aa] = 84 - y * 26; } return y > 0 ? 'cik' : 'in';
@@ -73,11 +74,12 @@ export class Kukla {
     const klk = u => { if (k.kalkan) ek('kalkan', kA[2] + 3, kA[3] + 3, g * .3 + p[ka] * R, u, gu ? .62 : .84); };
     if (!gu) { uzKol(); klk(.5); }
     const lA = J.lA, lO = J.lO; ek('ayak', lA[6], lA[7], lA[8], 1); ek('altbacak', lA[3], lA[4], lA[5], 1); ek('ustbacak', lA[0], lA[1], lA[2], 1);
+    if (o.bin) L.length = 0; // atta uzak bacak ve kol görünmez
     ek('ayak', lO[6], lO[7], lO[8], 0); ek('altbacak', lO[3], lO[4], lO[5], 0); ek('ustbacak', lO[0], lO[1], lO[2], 0);
     if (k.etek) ek('etek', J.et[0], J.et[1], g * .4 + this.sark * R * .8, 0);
     if (this.tur != 'gulyabani') { ek('govde', hx, hy, g, 0); ek('kafa', J.b[0], J.b[1], p[kf] * R, 0); } else { ek('govde', hx, hy, g, 0); ek('kafa', J.b[0], J.b[1], p[kf] * R, 0); }
     if (gu) { uzKol(); klk(0); }
-    const yk = L.length; if (k.silah) ek('kilic', kO[2], kO[3], p[si] * R, 0); ek('altkol', kO[0], kO[1], kO[5], 0); ek('ustkol', J.oO[0], J.oO[1], kO[4], 0); if (k.omuzluk) ek('omuz', J.oO[0], J.oO[1] + 2, g + (kO[4] - g) * .35, 0);
+    const yk = L.length; if (k.silah && !o.bin) ek('kilic', kO[2], kO[3], p[si] * R, 0); ek('altkol', kO[0], kO[1], kO[5], 0); ek('ustkol', J.oO[0], J.oO[1], kO[4], 0); if (k.omuzluk) ek('omuz', J.oO[0], J.oO[1] + 2, g + (kO[4] - g) * .35, 0);
     for (let i = 0; i < L.length; i += 7) koy(L[i + 1], L[i + 2], L[i + 3], L[i + 4], DS, dis, L[i + 6]);
     for (let i = 0; i < L.length; i += 7) { if (i == yk) { const yr = Z.pak(1, 1, 1, sy * .55); for (let j = yk; j < L.length; j += 7) koy(L[j + 1], L[j + 2], L[j + 3], L[j + 4], yr, dis, L[j + 6]); } koy(L[i], L[i + 2], L[i + 3], L[i + 4], L[i + 5] == 1 ? CK : C, parla, L[i + 6]); }
     this.el = this.dunya(kO[2], kO[3], x, y, p, this.el || []); this.bas = this.dunya(J.b[0] + 12, J.b[1] + (this.tur == 'gulyabani' ? 4 : 19), x, y, p, this.bas || []);

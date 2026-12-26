@@ -1,0 +1,105 @@
+[
+ {
+  "ad": "Nöbetçileri sustur",
+  "hedef": {
+   "tur": "oldur",
+   "ne": "iskelet",
+   "adet": 8,
+   "yazi": "Kemik Nöbetçi"
+  },
+  "odul": {
+   "xp": 60,
+   "altin": 40
+  },
+  "ver": [
+   [
+    "sakin",
+    "Demek denizin getirdiği yabancı sensin. Kuzgun Limanı'na hoş geldin."
+   ],
+   [
+    "dusun",
+    "Tepedeki Kara Kale yıllardır boştu. Üç gecedir surlarında ateş yanıyor."
+   ],
+   [
+    "kizgin",
+    "Ölü nöbetçiler ayaklanmış! Sekizini toprağa geri yolla. Ağıldaki at da artık senin."
+   ]
+  ],
+  "bekle": [
+   "sakin",
+   "Kale doğuda, yolun sonunda. Nöbetçilerin işini bitirmeden dönme."
+  ],
+  "bitir": [
+   [
+    "sakin",
+    "Surlardaki sesler azaldı. Kılıcın lafından ağırmış, sevdim bunu."
+   ]
+  ]
+ },
+ {
+  "ad": "Boynuzlu gölge",
+  "hedef": {
+   "tur": "oldur",
+   "ne": "gulyabani",
+   "adet": 2,
+   "yazi": "Zindan İblisi"
+  },
+  "odul": {
+   "xp": 110,
+   "altin": 80
+  },
+  "ver": [
+   [
+    "dusun",
+    "Avcılar kalede boynuzlu bir gölge görmüş. Bir değil, birkaç tane."
+   ],
+   [
+    "kizgin",
+    "O şeyler kapıdan çıkarsa limanda taş üstünde taş kalmaz. İkisini devir!"
+   ]
+  ],
+  "bekle": [
+   "dusun",
+   "İblis kızıl parladığında kalkanına güvenme. Yana atıl."
+  ],
+  "bitir": [
+   [
+    "kizgin",
+    "Ha! Boynuzunu getirseydin duvara asardım."
+   ]
+  ]
+ },
+ {
+  "ad": "Kafataslı kapı",
+  "hedef": {
+   "tur": "arena",
+   "ne": "kale",
+   "adet": 1,
+   "yazi": "Kapının önündeki savaşı kazan"
+  },
+  "odul": {
+   "xp": 200,
+   "altin": 150
+  },
+  "ver": [
+   [
+    "sakin",
+    "Bütün bu ölüler bir şeyi koruyor: kalenin sonundaki kafataslı kapıyı."
+   ],
+   [
+    "dusun",
+    "Yaklaştığında hepsi birden üstüne gelecek. Kapının önünü temizle."
+   ]
+  ],
+  "bekle": [
+   "sakin",
+   "Kapı kalenin en doğusunda. Oraya dinlenmiş git."
+  ],
+  "bitir": [
+   [
+    "sakin",
+    "Kapının önü sessiz. Ardında ne olduğunu yakında öğreneceğiz."
+   ]
+  ]
+ }
+]

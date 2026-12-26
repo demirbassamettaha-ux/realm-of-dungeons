@@ -33,9 +33,13 @@ const TARIF = {
   oldum: [1.6, (t, s, d) => (ton(s, 'a', 146 - 40 * t, d) + ton(s, 'b', 174 - 50 * t, d) * .7) * exp(-t * 2.2) * min(1, t * 20) + ton(s, 'c', 60 * exp(-t * 3) + 30, d) * exp(-t * 3)],
   kapan: [1.2, (t, s, d) => tanh((suz(s, 'a', gur(), 260, .4, d)[0] * exp(-t * 3) * 2 + ton(s, 'b', 62, d) * exp(-t * 2.6) + cinla(t, [[233, .3, 4], [349, .25, 5]], 1)) * 1.5)],
   zafer: [2.6, (t) => { let v = 0; [[0, 293.7], [.18, 349.2], [.36, 440], [.62, 587.3]].forEach(([b, f]) => { const u = t - b; if (u > 0) v += cinla(u, [[f, .5, 1.8], [f * 2, .22, 3], [f * 3, .1, 4.4]], 1) * min(1, u * 40); }); return v; }],
+  nal: [.12, (t, s, d) => sin(t * 2900) * exp(-t * 85) * .5 + ton(s, 'b', 180 * exp(-t * 26) + 70, d) * exp(-t * 34) + suz(s, 'a', gur(), 1100, .5, d)[1] * exp(-t * 60) * .7],
+  kisne: [1.05, (t, s, d) => { const u = t / 1.05, f = 620 + 520 * sin(PI * min(1, u * 1.7)) - 330 * u + 62 * sin(t * 2 * PI * (13 - 4 * u)), x = tanh((ton(s, 'f', f, d) + ton(s, 'g', f * 2.01, d) * .5 + gur() * .5) * 1.6); return suz(s, 'a', x, 1500 - 500 * u, .5, d)[1] * min(1, t * 12) * (1 - u) ** .9 * (.7 + .3 * sin(t * 82)); }],
+  altin: [.3, (t) => cinla(t, [[2093, .5, 16], [3136, .45, 18], [4720, .25, 26]], 1)],
+  seviye: [2.2, (t) => { let v = 0; [[0, 392], [.10, 493.9], [.20, 587.3], [.32, 784]].forEach(([b, f]) => { const u = t - b; if (u > 0) v += cinla(u, [[f, .5, 2.2], [f * 2, .28, 3.4], [f * 3, .12, 5]], 1) * min(1, u * 60); }); return v; }],
   tik: [.07, (t, s, d) => sin(t * 5200) * exp(-t * 80) + sin(t * 2100) * exp(-t * 60) * .6],
 };
-const GUC = { salla: .26, et: .62, kemik: .60, agir: .75, zipla: .22, in: .38, adim: .13, adim2: .5, atil: .32, kalkan: .24, yara: .7, blok: .6, savustur: .55, kirik: .6, dogus: .5, dagil: .5, kukre: .62, uyari: .22, uyari2: .45, patla: .8, ozel: .5, kor: .22, sunak: .4, oldum: .6, kapan: .6, zafer: .45, tik: .2 };
+const GUC = { salla: .26, et: .62, kemik: .60, agir: .75, zipla: .22, in: .38, adim: .13, adim2: .5, atil: .32, kalkan: .24, yara: .7, blok: .6, savustur: .55, kirik: .6, dogus: .5, dagil: .5, kukre: .62, uyari: .22, uyari2: .45, patla: .8, ozel: .5, kor: .22, sunak: .4, oldum: .6, kapan: .6, zafer: .45, tik: .2, nal: .2, kisne: .22, altin: .2, seviye: .45 };
 
 /* Müzik: 32 saniyelik döngü, çevrimdışı hazırlanır. sav=true davullu dövüş katmanı. */
 async function parca(sav) {
