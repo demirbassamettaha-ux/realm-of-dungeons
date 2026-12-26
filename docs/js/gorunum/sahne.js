@@ -1,10 +1,10 @@
 /* SAHNE: bölgeyi, karakterleri ve efektleri çizer. Mantığı yalnız okur; olay listesini görüntü, sarsıntı ve sese çevirir. */
-import { cizici } from '../cizici.js?v=665f7112e2';
-import { Kukla } from './kukla.js?v=665f7112e2';
-import { Goz, CesetGoz } from './goz.js?v=665f7112e2';
-import { Ceset } from './ceset.js?v=665f7112e2';
-import { At } from './at.js?v=665f7112e2';
-import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=665f7112e2';
+import { cizici } from '../cizici.js?v=1bb13fe11b';
+import { Kukla } from './kukla.js?v=1bb13fe11b';
+import { Goz, CesetGoz } from './goz.js?v=1bb13fe11b';
+import { Ceset } from './ceset.js?v=1bb13fe11b';
+import { At } from './at.js?v=1bb13fe11b';
+import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=1bb13fe11b';
 const { max, min, abs, sin, cos, floor, ceil, PI, exp, hypot, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v;
 const resim = u => new Promise((r, h) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => r(i)); i.onerror = () => h(Error(u)); i.src = u; });
 const TEL = matchMedia('(pointer:coarse)').matches;

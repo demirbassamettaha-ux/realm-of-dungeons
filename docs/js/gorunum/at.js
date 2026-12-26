@@ -1,6 +1,6 @@
 /* AT: yürüyüş (dört vuruş), tırıs (çapraz çiftler) ve dörtnal (arka-arka-ön-ön, sonra havada asılı an) hıza göre birbirine karışır.
    Bacak üç parça bükülür (diz, bilek, toynak), sırt ve boyun esner, kuyruk halka halka savrulur. Binici eyer ve üzengi yerini buradan alır. */
-import { egri, hermit, omurga, uzerinde, esnekCiz, yay, taban } from './esnek.js?v=665f7112e2';
+import { egri, hermit, omurga, uzerinde, esnekCiz, yay, taban } from './esnek.js?v=1bb13fe11b';
 const { cos, sin, abs, min, max, hypot, atan2, acos, PI, exp } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v, kar = (a, b, u) => a + (b - a) * u, yum = u => u * u * (3 - 2 * u), R = PI / 180;
 const GX = 90.2; // gövde ekleminin yerden yüksekliği
 // ayak bileği (fy) alt parçanın içindedir; tx toynağın orta yeri, b: diz-bilek boyu, e: o kemiğin resimdeki eğikliği
@@ -13,11 +13,11 @@ const A_ = { bas: egri([[0, 6], [.2, 0], [.55, 0], [1, -42]]), yur: egri([[0, -4
 const AY = [0, 0], GK = [-80, -52, -26, 0, 26, 52, 82], BK = [-23, 0, 13, 26, 40, 58, 78];
 export class At {
   constructor(P) {
-    this.P = {}; for (const k in P) if (k.startsWith('at_')) this.P[k.slice(3)] = P[k]; this.faz = 0; this.t = Math.random() * 9; this.h = 0; this.hv = 1; this.yon = 0; this.sx = 1; this.don = 0; this.adim = 0; this.q = 0; this.w = 0; this.yurT = 1; this.d = .6; this.S = 40; this.vy = 0; this.yav = 0; this.eyer = [4, 121]; this.uz = [1, 60, 0]; this.pit = 0; this.bas = 0; this.yerdeydi = true;
+    this.P = {}; for (const k in P) if (k.startsWith('at_')) this.P[k.slice(3)] = P[k]; this.faz = 0; this.t = Math.random() * 9; this.h = 0; this.hv = 1; this.yon = 0; this.sx = 1; this.adim = 0; this.q = 0; this.w = 0; this.yurT = 1; this.d = .6; this.S = 40; this.vy = 0; this.yav = 0; this.eyer = [4, 121]; this.uz = [1, 60, 0]; this.pit = 0; this.bas = 0; this.yerdeydi = true;
     this.Yb = [0, 0]; this.Yc = [0, 0]; this.Yi = [0, 0]; this.Yy = [0, 0]; this.kuy = [0, 1, 2, 3, 4].map(() => [0, 0]); const o = () => ({ X: [], Y: [] }); this.oG = o(); this.oB = o(); this.oK = o(); this.oL = BAC.map(o); this.G = [0, 0, 0]; this.otla = 0;
   }
   guncelle(c, dt) {
-    const h = abs(c.vx); this.t += dt; if (c.yon != this.yon) { if (this.yon) { this.don = 1; this.yav *= -1; } this.yon = c.yon; } const v = c.vx * c.yon; this.don = max(0, this.don - dt / .24); const s = -cos(PI * (1 - this.don)); this.sx = this.don > 0 ? (s < 0 ? min(-.36, s) : max(.36, s)) : 1;
+    const h = abs(c.vx); this.t += dt; if (c.yon != this.yon) { if (this.yon) this.yav *= -1; this.yon = c.yon; } const v = c.vx * c.yon;
     this.h += (h - this.h) * (1 - exp(-dt * 10)); const H = this.h, tr = yum(sin_((H - 90) / 110, 0, 1)), q = yum(sin_((H - 270) / 170, 0, 1)); this.w = min(1, H / 50); this.q = q; this.tr = tr; this.d = kar(kar(.63, .46, tr), .29, q); this.S = kar(kar(20 + min(36, H * .4), 62, tr), 86, q);
     const f0 = this.faz; this.hv += ((c.yerde ? 1 : 0) - this.hv) * (1 - exp(-dt * (c.yerde ? 18 : 11))); if (h > 12) this.faz += dt * h * this.d / this.S * (v < 0 ? -1 : 1) * (c.yerde ? 1 : .12); this.adim = c.yerde && h > 30 && Math.floor(f0 * (q > .5 ? 3 : 2)) != Math.floor(this.faz * (q > .5 ? 3 : 2)) ? 1 : 0; this.vy = c.vy;
     // hızlanınca önü kalkar, durunca kalçasına çöker

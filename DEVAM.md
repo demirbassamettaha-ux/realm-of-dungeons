@@ -70,7 +70,7 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 **Sıradaki iş:** Kullanıcının yeni animasyonlar hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
 
-**Ders (animasyon):** Kılıç yürürken ve koşarken hep öne bakar, asla ters dönmez. Tek kareye bakıp karar verme: art arda kareleri şerit yapıp bak. Ceset yalnız görüntüdür, mantığı etkilemez. Ragdoll'da eklem düzeltmesi iki yana kütleye göre paylaştırılmazsa ceset kendiliğinden fırlar; yere değme sınaması platformun altındaki uzvu yukarı ışınlamamalı.
+**Ders (animasyon):** Kılıç yürürken ve koşarken hep öne bakar, asla ters dönmez. Sağa sola dönerken karakteri inceltme veya çömeltme, küçülmüş görünüyor; dönüş tek karede olur. Tek kareye bakıp karar verme: art arda kareleri şerit yapıp bak. Ceset yalnız görüntüdür, mantığı etkilemez. Ragdoll'da eklem düzeltmesi iki yana kütleye göre paylaştırılmazsa ceset kendiliğinden fırlar; yere değme sınaması platformun altındaki uzvu yukarı ışınlamamalı.
 
 **Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
 

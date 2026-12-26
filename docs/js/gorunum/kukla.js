@@ -1,8 +1,8 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini yürütür. Oynanışa karışmaz.
    Duruş üç kattan oluşur: 1) hâle göre hedef duruş, 2) hâl değişince eski duruş ile hızını sürdürüp eriten geçiş (atlama yok),
    3) yaylı ekler: baş, ön kol ve kılıç gövdeyi geriden izler; iniş, darbe, hızlanma ve eğim üstüne biner. */
-import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=665f7112e2';
-import { omurga, esnekCiz, yay, taban } from './esnek.js?v=665f7112e2';
+import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=1bb13fe11b';
+import { omurga, esnekCiz, yay, taban } from './esnek.js?v=1bb13fe11b';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI, exp, sign } = Math, sinir = (v, a, b) => v < a ? a : v > b ? b : v, kar = (a, b, u) => a + (b - a) * u, yum = u => u * u * (3 - 2 * u);
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy, tw, hw } = IX;
 const T1 = new Float32Array(N), ACI = [gv, kf, uo, ao, si, ua, aa, ka, oa, ab, dn], AY = [0, 0, 0];
@@ -11,7 +11,7 @@ export class Kukla {
   constructor(tur, P) {
     this.tur = tur; this.i = ISKELET[tur]; this.P = {}; for (const o of [this.i.yedek, this.i.on]) if (o) for (const k in P) if (k.startsWith(o)) this.P[k.slice(3)] = P[k];
     const k = this.i; this.L = k.but + k.baldir + k.bilek; this.p = Float32Array.from(DUR[tur]); this.b = Float32Array.from(this.p); this.bV = new Float32Array(N); this.fark = new Float32Array(N); this.farkV = new Float32Array(N);
-    this.ad = ''; this.faz = Math.random(); this.nefes = Math.random() * 6; this.izL = []; this.J = {}; this.parla = this.kizar = 0; this.yon = 1; this.sx = 1; this.don = 0; this.adim = 0; this.q = 0; this.hz = 0; this.eg = 0; this.yerdeydi = true; this.vy = 0; this.bekle = 0; this.takla = 0; this.dizT = 0; this.binT = 9;
+    this.ad = ''; this.faz = Math.random(); this.nefes = Math.random() * 6; this.izL = []; this.J = {}; this.parla = this.kizar = 0; this.yon = 1; this.sx = 1; this.adim = 0; this.q = 0; this.hz = 0; this.eg = 0; this.yerdeydi = true; this.vy = 0; this.bekle = 0; this.takla = 0; this.dizT = 0; this.binT = 9;
     this.Y = { kf: [this.p[kf], 0], ao: [this.p[ao], 0], si: [this.p[si], 0], aa: [this.p[aa], 0], et: [0, 0], cok: [0, 0], dar: [0, 0], yal: [0, 0] }; this.D = {};
   }
   hareket(c) { return c.hal == 'saldir' ? c.sal.ad : c.hal; }
@@ -53,8 +53,9 @@ export class Kukla {
   guncelle(c, dt, alfa) {
     const don = c.don > 0, g = don ? 0 : dt, t = c.t + (don ? 0 : alfa / 60), k = this.i, ad0 = this.hareket(c); this.nefes += g * (k.agir ? 1.7 : c.hal == 'serbest' && c.can < c.canEn * .35 ? 4.4 : 2.3); this.t = t;
     // dönüş: iki yan arasında kısa bir burulma
-    if (c.yon != this.yon) { this.yon = c.yon; this.don = 1; const a = this.pa; if (a) { for (let i = 0; i < a.a.length; i++) { a.a[i] *= -1; a.w[i] *= -1; } a.ters = .4; } for (const i of [kx, ox, ax]) { this.fark[i] *= -1; this.farkV[i] *= -1; } this.hz *= -1; }
-    this.don = max(0, this.don - g / (VURUS.has(ad0) || c.hal == 'saldir' ? .07 : k.agir ? .22 : .14)); { const u = 1 - this.don, s = -cos(PI * u); this.sx = this.don > 0 ? (s < 0 ? min(-.34, s) : max(.34, s)) : 1; } if (this.binek) this.sx = this.binek.sx;
+    if (c.yon != this.yon) { this.yon = c.yon; const a = this.pa; if (a && !this.binek) { for (let i = 0; i < a.a.length; i++) { a.a[i] *= -1; a.w[i] *= -1; } a.ters = .4; } for (const i of [kx, ox, ax]) { this.fark[i] *= -1; this.farkV[i] *= -1; } this.hz *= -1; }
+    // dönüş tek karede olur: genişliği daraltmak ya da çömeltmek karakteri küçülmüş gösteriyor; yumuşaklığı pelerin ve yaylar verir
+    this.sx = 1;
     // yürüyüş döngüsü
     const hz = c.vx * c.yon, hiz = abs(hz), vl = hiz / this.L, qh = sinir((vl - 1.75) / 1.1, 0, 1); this.q += (yum(qh) - this.q) * (1 - exp(-g * 12)); dongu(this.L, max(hiz, 20), this.q, sinir((vl - 4.2) / 3, 0, 1), this.D); this.adim = 0;
     if (c.yerde && !this.binek) { const f0 = this.faz; if (hiz > 26) { this.faz += g * this.D.f * (hz < 0 ? -1 : 1); if (Math.floor(f0 * 2) != Math.floor(this.faz * 2)) this.adim = 1; } }
@@ -76,7 +77,7 @@ export class Kukla {
     // geriden gelen parçalar
     const Y = this.Y, hw_ = sal ? 85 : ad == 'yatik' ? 40 : k.agir ? 20 : 27, z = sal ? .85 : .62; p[kf] = yay(Y.kf, b[kf], hw_ * .8, z, g); p[ao] = yay(Y.ao, b[ao], hw_ * 1.25, z, g); p[si] = yay(Y.si, b[si], hw_, z, g); p[aa] = yay(Y.aa, b[aa], hw_, z, g); if (don) { p[kf] = Y.kf[0]; p[ao] = Y.ao[0]; p[si] = Y.si[0]; p[aa] = Y.aa[0]; }
     // üstüne binenler
-    const co = Y.cok[0], da = sinir(Y.dar[0], -26, 26), ya = Y.yal[0], du = sin(PI * this.don) * (this.don > 0 ? 1 : 0); if (!this.binek) { p[ky] += co - du * 4; p[gv] += co * .5 - da - ya * 11 - du * 6; p[kf] += -co * .4 - da * 1.3 + ya * 5; p[uo] -= co * .7 + da * 1.2; p[ua] -= co * .9 - da; p[kx] += -da * .35; if (ya < 0 && ad == 'dur') { p[ax] -= ya * 12 * k.olc * .7; p[ab] -= ya * 16; p[ky] += ya * 9; } }
+    const co = Y.cok[0], da = sinir(Y.dar[0], -26, 26), ya = Y.yal[0]; if (!this.binek) { p[ky] += co; p[gv] += co * .5 - da - ya * 11; p[kf] += -co * .4 - da * 1.3 + ya * 5; p[uo] -= co * .7 + da * 1.2; p[ua] -= co * .9 - da; p[kx] += -da * .35; if (ya < 0 && ad == 'dur') { p[ax] -= ya * 12 * k.olc * .7; p[ab] -= ya * 16; p[ky] += ya * 9; } }
     if (this.binT < .5) { const u = sin(PI * this.binT / .5); p[ky] += (ad == 'bin' ? 22 : 6) * u; p[oy] += (ad == 'bin' ? 14 : 8) * u; }
     if (ad == 'dur' || ad == 'kalkan') { for (const [x, h] of [[ox, oy], [ax, ay]]) p[h] += min(8, abs(this.farkV[x]) * .035); } // ayak yerini değiştirirken sürünmez, kalkar
     const eg = c.yerde && !this.binek && c.zem && ad != 'yatik' ? sinir(c.zem.e || 0, -.7, .7) * c.yon : 0; this.eg += (eg - this.eg) * (1 - exp(-g * 14)); if (abs(this.eg) > .01) { const d = Math.atan(this.eg) / R; p[oy] += p[ox] * this.eg; p[ay] += p[ax] * this.eg; p[oa] += d; p[ab] += d; p[ky] -= abs(this.eg) * 9; p[gv] -= this.eg * 7; }

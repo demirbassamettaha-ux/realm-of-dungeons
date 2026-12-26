@@ -1,8 +1,8 @@
 /* ANA: yükleme, döngü, göstergeler, ayarlar. Kayıt anahtarları "rod-" ile başlar (adres Tosla Arena ile ortak). */
-import { dunyaKur, DT, ETKI, kayitYap, xpGerek } from './mantik/dunya.js?v=665f7112e2';
-import { sahneKur } from './gorunum/sahne.js?v=665f7112e2';
-import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js?v=665f7112e2';
-import { SES } from './ses.js?v=665f7112e2';
+import { dunyaKur, DT, ETKI, kayitYap, xpGerek } from './mantik/dunya.js?v=1bb13fe11b';
+import { sahneKur } from './gorunum/sahne.js?v=1bb13fe11b';
+import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js?v=1bb13fe11b';
+import { SES } from './ses.js?v=1bb13fe11b';
 const SURUM = new URL(import.meta.url).search, $ = i => document.getElementById(i), json = u => fetch(u + SURUM).then(r => { if (!r.ok) throw Error(u); return r.json(); }), TEL = matchMedia('(pointer:coarse)').matches;
 const A = Object.assign({ ses: 80, muzik: 55, gr: -1, sarsinti: 1, fps: 0, olcek: 1 }, (() => { try { return JSON.parse(localStorage.getItem('rod-ayar')) || {}; } catch { return {}; } })());
 const sakla = () => { try { localStorage.setItem('rod-ayar', JSON.stringify(A)); } catch { } };
