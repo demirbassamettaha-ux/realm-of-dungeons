@@ -1,6 +1,7 @@
 """Karakterleri kaynak resimlerden keser: her parça bir çokgen + eklem noktası. Koordinatlar kaynak resmin pikselidir.
 (ad: kaynak, çokgen, eklem A, kemiğin ucu B (A->B oyunda aşağı bakar; None = döndürme), kaynak piksel / oyun birimi)"""
 import numpy as np, cv2, os
+from cevre import gercek
 # kaynak: (resim, kutu, büyütme). Kutunun kenar maskesi kaynak/a_<ad>.png (arac/maske_kisi.py)
 KAY = {
  'kn': ('siniflar', (0, 45, 262, 525), 4), 'knk': ('siniflar', (60, 512, 200, 680), 4), 'knk2': ('siniflar', (180, 795, 282, 965), 4),
@@ -82,7 +83,7 @@ def ton(im): return (im.clip(0, 1) ** .84 * 1.12).clip(0, 1)  # karanlık resiml
 def parcalar(H, Z=Z):
     ham = {k: ac(H, k) for k in {v[0] for v in P.values()}}
     for ad, (k, cok, A, B, olc) in P.items():
-        im, a, b = ham[k]; ox, oy = KOSE[k]; a = np.clip((a - .28) / .45, 0, 1); im = ton(im) if k != 'at' else im
+        im, a, b = ham[k]; ox, oy = KOSE[k]; a = np.clip((a - .28) / .45, 0, 1); im = ton(im) if k != 'at' else gercek(im, 2)
         if cok:
             m = np.zeros(a.shape, np.uint8); cv2.fillPoly(m, [np.int32([((x - ox) * b, (y - oy) * b) for x, y in cok])], 255); a = a * cv2.GaussianBlur(m, (0, 0), .55 * b) / 255
         if ad in KIR:
@@ -96,7 +97,10 @@ def parcalar(H, Z=Z):
         o = cv2.warpAffine(r, M, (W, Y), flags=cv2.INTER_CUBIC).clip(0, 1); o[..., :3] = np.minimum(o[..., :3], o[..., 3:]); yield ad, o, x0 / Z, -y0 / Z, Z
 def pelerin(H, k, L, R, W=96, Y=216):  # kumaş: her satır soldan sağa tam genişliğe açılır; yırtık etek saydam kalır
     im, a, b = ac(H, k); ox, oy = KOSE[k]; v = np.linspace(L[0][0], L[-1][0], Y)[:, None]; l = np.interp(v, *zip(*L)); r = np.interp(v, *zip(*R)); u = np.linspace(0, 1, W)[None]; X = ((l + (r - l) * u - ox) * b).astype(np.float32); V = (np.broadcast_to(v - oy, X.shape) * b).astype(np.float32)
-    o = cv2.remap(ton(im), X, V, cv2.INTER_CUBIC); q = np.clip((cv2.remap(a, X, V, cv2.INTER_LINEAR) - .3) / .4, 0, 1); q[:int(Y * .72)] = 1; o = np.dstack([o, q]).clip(0, 1).astype(np.float32); o[..., :3] *= o[..., 3:]; return o
+    o = cv2.remap(ton(im), X, V, cv2.INTER_CUBIC); q = np.clip((cv2.remap(a, X, V, cv2.INTER_LINEAR) - .3) / .4, 0, 1); q[:int(Y * .72)] = 1; o = np.dstack([o, q]).clip(0, 1).astype(np.float32); 
+    # kenar: ince koyu dikiş, dışı yumuşak saydam (çizimde testere dişi kalmaz); etek ucu hafif dalgalı
+    x = np.arange(W)[None]; y = np.arange(Y)[:, None]; d = np.minimum(x, W - 1 - x) + 2.2 * np.sin(y / 17.) * (y / Y); alt = Y - 8 - 6 * np.sin(x / W * 9.5 + .6) - 4 * np.sin(x / W * 23) - y
+    d = np.minimum(d, alt * 1.4); o[..., :3] *= (.12 + .88 * np.clip((d - 6) / 7, 0, 1))[..., None]; o[..., 3] *= np.clip((d - 1.5) / 3, 0, 1); o[..., :3] *= o[..., 3:]; return o.astype(np.float32)
 PEL = {'sv_pelerin': ('knk2', [(818,214),(850,208),(900,202),(944,195)], [(818,247),(850,250),(900,256),(944,262)]), 'gk_pelerin': ('gkp', [(722,1386),(745,1396),(800,1400),(850,1399),(900,1401),(950,1412),(978,1420)], [(722,1428),(745,1455),(800,1478),(850,1488),(900,1500),(950,1513),(978,1520)])}
 def kabartma(a, r):  # çizimin gölgesi zaten var; kenarlar hafif yuvarlanır, meşale ışığı oradan tutunur
     d = cv2.distanceTransform((a > .5).astype(np.uint8), cv2.DIST_L2, 5); h = np.sqrt(np.clip(1 - (1 - np.clip(d / r, 0, 1)) ** 2, 0, 1)) * r; h = cv2.GaussianBlur(h.astype(np.float32), (0, 0), 2.2); gx = cv2.Sobel(h, 5, 1, 0) / 8; gy = cv2.Sobel(h, 5, 0, 1) / 8; n = np.sqrt(gx * gx + gy * gy + 1); return np.dstack([-gx / n * .5 + .5, gy / n * .5 + .5])

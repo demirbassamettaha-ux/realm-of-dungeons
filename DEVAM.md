@@ -64,7 +64,7 @@ Depo herkese açık: https://github.com/demirbassamettaha-ux/tosla-arena (oyun: 
 Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Yeni bölge eklemek kod yazmayı gerektirmesin.
 
 ## 6. Durum (26 Aralık 2026)
-**1. aşama bitti; 2. aşamanın ilk dilimi (kasaba ve orman) var.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor. Kullanıcı gerçekçi resimleri beğendi, eskileri "realistik değil" buldu: şövalye, goblinler, goblin beyi, kanatlı göz ve orman yeni gerçekçi resimlerden yapıldı; eski kale ve iskeletler oyundan çıktı. Liman, Reis Halvar ve at hâlâ eski resimlerden, çünkü gerçekçisi verilmedi.
+**1. aşama bitti; 2. aşamanın ilk dilimi (kasaba ve orman) var.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor. Kullanıcı gerçekçi resimleri beğendi, eskileri "realistik değil" buldu: şövalye, goblinler, goblin beyi, kanatlı göz ve orman yeni gerçekçi resimlerden yapıldı; eski kale ve iskeletler oyundan çıktı. Liman, Reis Halvar ve at hâlâ eski resimlerden, çünkü gerçekçisi verilmedi; `cevre.py` içindeki `gercek()` reisi ve atı soldurup dokulandırarak şövalyeye yaklaştırır. Kasabanın delikli ağaçları çıktı, yerine ormandaki ağaç, sandık, araba ve kaya kondu (`kas` ile `orm` atlası birlikte yüklenir).
 Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata binilir, sağ uçtan "Külçam Ormanı"na geçilir (köprü, goblin kampı, yıkık kapıda 4 dalgalı arena, sonda Goblin Beyi Kargaz). Seviye, deneyim, altın ve otomatik kayıt var. Eski kayıttaki `kale` bölgesi `orman` olarak açılır. Gerçek telefonda (A13) denenmedi; ekran kartı hızı ve seslerin kulağa nasıl geldiği bilinmiyor.
 **Sıradaki iş:** Kullanıcının yeni görünüm hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
@@ -92,6 +92,9 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 - Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır. Parça adları bütün atlaslarda tek olmalı (`kaya1` çakışmıştı, ormanınki `okaya1`).
 - Ağaç, dal ve gövde tepeleri yumuşak silinir; yoksa dik ekranda düz kesik görünür. Aynı dalı aynalayıp yan yana koyma, yüz gibi duruyor.
 - Öne konan büyük gölge ağaç ve eğrelti dövüşü kapatıyor, kullanma.
+- Köprü ve iskele ağzında toprak `zemin()` içinde yumuşak şevle biter. Dik ekranda manzara gökyüzünü dolduracak kadar büyütülür.
+- Pelerin kenarının koyu dikişi ve yumuşaklığı resmin içindedir (`kesim.pelerin`); kodda ayrıca kenar çizme, testere dişi yapar.
+- Bölge nesnesine `renk:[k,y,m]` verilirse o parça o renkle çizilir.
 - Köprü gibi yerlerde bölge dosyasındaki `iskele` zemin resmini kaldırır, yürünen yüzey kalır.
 - Düşman verisi: `ucar` uçar, `mermi` ok atar (kalkanla durur, tam zamanında kalkan geri yollar), `bey` boss çubuğu çıkarır ve canı azalınca yardımcı çağırır, `soy` görev sayımı içindir.
 - Fizik saniyede 60 sabit adım. Her adımdan önce `ox0, oy0` eski yer olarak saklanır, çizim arayı doldurur.

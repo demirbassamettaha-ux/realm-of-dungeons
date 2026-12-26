@@ -1,5 +1,5 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini ve kılıç izini yürütür. Oynanışa karışmaz. */
-import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=ab80719b7e';
+import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=98d98f7e47';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI } = Math;
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy } = IX;
 const T1 = new Float32Array(N), OLC = [ky, ox, oy, ax, ay];
@@ -92,6 +92,6 @@ export class Kukla {
       let ust = min(1.5, max(.10 - dev, Math.atan2(ile * 1.15, max(70, 430 + a.vy * .75)))); for (let i = 1; i < n; i++) { const hd = ust + sin(a.t - i * .95) * (.05 + .13 * hiz) * (.4 + i / n), k = i == 1 ? 480 : 820; a.w[i] += ((hd - a.a[i]) * k - a.w[i] * 27) * kz; let g = a.a[i] + a.w[i] * kz; if (i > 1) g = min(ust + .3, max(ust - .3, g)); a.a[i] = g = min(1.8, max(-.02 - dev, g)); ust = g; } }
     q[0] = b[0]; q[1] = b[1]; for (let i = 1; i < n; i++) { const c = i * 4; q[c] = q[c - 4] - sin(a.a[i]) * l * this.yon; q[c + 1] = max(y + 3, q[c - 3] - cos(a.a[i]) * l); }
     if (!ciz) return; const t = this.P.pelerin, du = t.u1 - t.u0, dv = t.v1 - t.v0; const kn = []; for (let i = 0; i < n; i++) { const a = max(0, i - 1) * 4, c = min(n - 1, i + 1) * 4, dx = q[c] - q[a], dy = q[c + 1] - q[a + 1], d = hypot(dx, dy) || 1, w = (13 + i * 2.4) * kat; kn.push(q[i * 4] - dy / d * w, q[i * 4 + 1] + dx / d * w, q[i * 4] + dy / d * w, q[i * 4 + 1] - dx / d * w); }
-    const V = [], c = Z.pak(I.c[0] * .66, I.c[1] * .66, I.c[2] * .72, sy); for (const [e, g_] of [[2.6, Z.pak(.03, .025, .05, 1)], [0, 0]]) for (let i = 0; i < n - 1; i++) { const a = i * 4, v0 = t.v0 + dv * (.045 + .93 * i / (n - 1)), v1 = t.v0 + dv * (.045 + .93 * (i + 1) / (n - 1)), z = (o, s) => { const m = q[(o >> 2) * 4], mm = q[(o >> 2) * 4 + 1], X = kn[o + s * 2], Y = kn[o + s * 2 + 1], u = hypot(X - m, Y - mm) || 1; return [X + (X - m) / u * e, Y + (Y - mm) / u * e]; }; const A = z(a, 0), B = z(a, 1), C = z(a + 4, 1), D = z(a + 4, 0), sg = this.yon; V.length = 0; V.push(A[0], A[1], t.u0 + du * .06, v0, B[0], B[1], t.u1 - du * .06, v0, C[0], C[1], t.u1 - du * .06, v1, D[0], D[1], t.u0 + du * .06, v1); Z.isikli4(t.d, V, 1, 0, 1, I, c, g_); }
+    const V = [], c = Z.pak(I.c[0] * .66, I.c[1] * .66, I.c[2] * .72, sy); const e = 2.4; for (let i = 0; i < n - 1; i++) { const a = i * 4, v0 = t.v0 + dv * (.045 + .95 * i / (n - 1)), v1 = t.v0 + dv * (.045 + .95 * (i + 1) / (n - 1)), z = (o, s) => { const m = q[(o >> 2) * 4], mm = q[(o >> 2) * 4 + 1], X = kn[o + s * 2], Y = kn[o + s * 2 + 1], u = hypot(X - m, Y - mm) || 1; return [X + (X - m) / u * e, Y + (Y - mm) / u * e]; }; const A = z(a, 0), B = z(a, 1), C = z(a + 4, 1), D = z(a + 4, 0), sg = this.yon; V.length = 0; V.push(A[0], A[1], t.u0 + du * .01, v0, B[0], B[1], t.u1 - du * .01, v0, C[0], C[1], t.u1 - du * .01, v1, D[0], D[1], t.u0 + du * .01, v1); Z.isikli4(t.d, V, 1, 0, 1, I, c, 0); }
   }
 }

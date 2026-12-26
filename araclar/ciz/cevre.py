@@ -25,3 +25,8 @@ def orgu(src, N, B=132, O=44, tohum=3):  # doku örme: kaynaktan bloklar seçip 
     return T
 def sar(q, t, e):  # baştaki t kadar payı sondakiyle karıştırır: dikişsiz döner
     q = np.moveaxis(q, e, 0); n = len(q) - t; g = np.linspace(0, 1, t).reshape(-1, *[1] * (q.ndim - 1)); s = q[:n].copy(); s[:t] = q[:t] * g + q[n:] * (1 - g); return np.moveaxis(s, 0, e)
+
+def gercek(im, b=3):  # çizgi film gibi duran eski resimleri gerçekçi olanlara yaklaştırır: soluk renk, yumuşak parlaklık, ince doku
+    l = (im @ np.float32([.3, .55, .15]))[..., None]; o = l + (im - l) * .66; o = o * (1 - .22 * np.clip((l - .55) / .4, 0, 1))
+    g = l - cv2.GaussianBlur(l, (0, 0), 5 * b)[..., None]; r = np.random.RandomState(3); n = cv2.GaussianBlur(r.randn(*im.shape[:2]).astype(np.float32), (0, 0), .55 * b); n = n / n.std()
+    return (o * (1 + g * .55) + n[..., None] * .034 * np.sqrt(np.clip(l, 0, 1))).clip(0, 1).astype(np.float32)

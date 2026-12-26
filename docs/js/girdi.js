@@ -1,5 +1,5 @@
 /* GİRDİ: klavye, dokunmatik ve oyun kolu tek sayıya (tuş maskesi) iner; mantık yalnız bunu görür. */
-import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI } from './mantik/dunya.js?v=ab80719b7e';
+import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI } from './mantik/dunya.js?v=98d98f7e47';
 // [ad, görünen ad, tuş biti, varsayılan iki tuş] · Fare0 sol, Fare1 orta, Fare2 sağ
 export const EYLEM = [['sol', 'Sola git', SOL, 'KeyA', 'ArrowLeft'], ['sag', 'Sağa git', SAG, 'KeyD', 'ArrowRight'], ['yuk', 'Yukarı', YUK, 'KeyW', 'ArrowUp'], ['asa', 'Aşağı', ASA, 'KeyS', 'ArrowDown'], ['zipla', 'Zıpla', ZIPLA, 'Space', 'KeyC'], ['vur', 'Vur', VUR, 'Fare0', 'KeyJ'], ['atil', 'Atıl', ATIL, 'ShiftLeft', 'KeyK'], ['kalkan', 'Kalkan', KALKAN, 'Fare2', 'KeyL'], ['ozel', 'Özel güç', OZEL, 'KeyF', 'KeyU'], ['etki', 'Konuş / Bin', ETKI, 'KeyE', 'KeyG']];
 export const varsayilan = () => Object.fromEntries(EYLEM.map(e => [e[0], [e[3], e[4]]]));
