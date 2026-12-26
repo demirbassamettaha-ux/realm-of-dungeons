@@ -1,7 +1,7 @@
 /* OYUN MANTIĞI: ekran, ses ve ağ bilmez; ileride olduğu gibi sunucuya taşınabilir. Saniyede 60 sabit adım.
    Dışarıya yalnız durum (oyuncular, dusmanlar, korlar) ve olay listesi verir. */
-import { alanKur, yurut } from './alan.js?v=62e0e1e75c';
-import { rasgele } from './rasgele.js?v=62e0e1e75c';
+import { alanKur, yurut } from './alan.js?v=4a0cd0af81';
+import { rasgele } from './rasgele.js?v=4a0cd0af81';
 export const DT = 1 / 60, SOL = 1, SAG = 2, YUK = 4, ASA = 8, ZIPLA = 16, VUR = 32, ATIL = 64, KALKAN = 128, OZEL = 256;
 const { max, min, abs, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v, yakla = (v, h, d) => v < h ? min(h, v + d) : max(h, v - d);
 

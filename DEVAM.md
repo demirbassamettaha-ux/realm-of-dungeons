@@ -92,4 +92,5 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 - Otomatik grafik: kare süresi 20 ms'yi 2 sn aşarsa önce çözünürlük, sonra kademe iner; `rod-ayar` içinde saklanır.
 - Kayıt anahtarları `rod-` ile başlar.
 - Çevrimdışı çalışan her şey online'da da aynı çalışacak biçimde yazılır.
-- Ayrı bekleyen işler: tuş yerini oyuncunun seçmesi, oyuncu ilerleme kaydı (2. aşama).
+- Fare: sol tık vurur, sağ tık kalkan. Klavye ve fare tuşları Duraklat > Tuşları değiştir'den seçilir (`rod-ayar.tus`, liste `girdi.js` içindeki `EYLEM`).
+- Ayrı bekleyen işler: dokunmatik tuşların yerini oyuncunun seçmesi, oyuncu ilerleme kaydı (2. aşama).

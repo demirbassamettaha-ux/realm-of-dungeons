@@ -1,5 +1,5 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini ve kılıç izini yürütür. Oynanışa karışmaz. */
-import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=62e0e1e75c';
+import { ISKELET, DUR, IX, N, kare } from './hareket.js?v=4a0cd0af81';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI } = Math;
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy } = IX;
 const T1 = new Float32Array(N);

@@ -1,7 +1,7 @@
 /* ANA: yükleme, döngü, göstergeler, ayarlar. Kayıt anahtarları "rod-" ile başlar (adres Tosla Arena ile ortak). */
 import { dunyaKur, DT } from './mantik/dunya.js';
 import { sahneKur } from './gorunum/sahne.js';
-import { girdiKur } from './girdi.js';
+import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js';
 import { SES } from './ses.js';
 const SURUM = new URL(import.meta.url).search, $ = i => document.getElementById(i), json = u => fetch(u + SURUM).then(r => { if (!r.ok) throw Error(u); return r.json(); }), TEL = matchMedia('(pointer:coarse)').matches;
 const A = Object.assign({ ses: 80, muzik: 55, gr: -1, sarsinti: 1, fps: 0, olcek: 1 }, (() => { try { return JSON.parse(localStorage.getItem('rod-ayar')) || {}; } catch { return {}; } })());
@@ -19,7 +19,7 @@ async function basla() {
   S = await sahneKur($('oyun'), veri, bolge, SES, u => $('dolum').style.transform = `scaleX(${u})`);
   if (!S) { $('yukYazi').textContent = 'Bu tarayıcıda WebGL2 yok. Tarayıcını güncelle ya da Chrome ile aç.'; return; }
   const yeni = () => { D = dunyaKur(bolge, veri, Date.now() >>> 0); ben = D.oyuncuEkle('savasci'); S.bagla(D); }; yeni();
-  G = girdiKur($('hud'), { mola: () => oyun == 'oyun' ? mola(true) : oyun == 'mola' && mola(false), dokunVar: v => document.body.classList.toggle('dok', v) }); document.body.classList.toggle('dok', G.dokun); G.ac = false;
+  G = girdiKur($('hud'), { mola: () => oyun == 'oyun' ? mola(true) : oyun == 'mola' && mola(false), dokunVar: v => document.body.classList.toggle('dok', v) }); document.body.classList.toggle('dok', G.dokun); G.ac = false; tusKur();
   S.sev = A.gr >= 0 ? A.gr : TEL ? 1 : 2; S.olcek = A.gr >= 0 ? 1 : A.olcek; S.sarsiKapa = !A.sarsinti; S.boyut(); addEventListener('resize', () => S.boyut()); ayarKur();
   $('yukle').classList.add('git'); oyun = 'baslik'; document.body.dataset.ekran = oyun;
   window.ROD = { D: () => D, S, G, A, SES, adim: n => { for (let i = 0; i < n; i++) fizik(); }, durdur: v => { durdu = v; }, cizdir: dt => S.ciz(1, dt) }; // deneme kapısı
@@ -61,6 +61,19 @@ function arayuzOlay(o) {
   else if (o.t == 'oyuncuOldu' && o.c == ben) { $('oldun').classList.add('var'); navigator.vibrate?.(120); }
   else if (o.t == 'diril' && o.c == ben) $('oldun').classList.remove('var');
   else if (o.t == 'yara' && o.c == ben) navigator.vibrate?.(28);
+}
+/* tuş seçimi: seçilen tuş başka işteyse iki iş tuşlarını değiş tokuş eder, hiçbir iş tuşsuz kalmaz */
+function tusKur() {
+  if (!gecerli(A.tus)) A.tus = varsayilan(); const kutu = $('a_tus'); let bek = null, yut = false;
+  const ciz = () => { G.tuslar(A.tus); kutu.replaceChildren(...EYLEM.flatMap(([a, ad]) => { const s = document.createElement('span'); s.textContent = ad; return [s, ...A.tus[a].map((k, i) => { const b = document.createElement('button'), se = bek && bek[0] == a && bek[1] == i; b.textContent = se ? 'Tuşa bas…' : tusAdi(k); b.dataset.a = a; b.dataset.i = i; b.setAttribute('aria-label', `${ad}: ${tusAdi(k)}`); b.setAttribute('aria-pressed', !!se); return b; })]; }));
+    const n = a => tusAdi(A.tus[a][0]); $('ipucu').textContent = `Hareket ${n('sol')} ${n('sag')} · Zıpla ${n('zipla')} · Vur ${n('vur')} · Atıl ${n('atil')} · Kalkan ${n('kalkan')} · Özel güç ${n('ozel')}`; };
+  const sec = k => { const [a, i] = bek, eski = A.tus[a][i]; for (const [b] of EYLEM) { const j = A.tus[b].indexOf(k); if (j >= 0) A.tus[b][j] = eski; } A.tus[a][i] = k; bek = null; SES.cal('tik'); sakla(); ciz(); };
+  kutu.onclick = e => { const b = e.target.closest('button'); if (b) { bek = [b.dataset.a, +b.dataset.i]; ciz(); } };
+  $('tusSifir').onclick = () => { bek = null; A.tus = varsayilan(); SES.cal('tik'); sakla(); ciz(); };
+  addEventListener('keydown', e => { if (!bek) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.code == 'Escape') { bek = null; ciz(); } else if (e.code && !/^(Meta|F\d)/.test(e.code)) sec(e.code); }, true);
+  addEventListener('mousedown', e => { yut = false; if (!bek) return; e.preventDefault(); e.stopImmediatePropagation(); yut = e.button == 0; sec('Fare' + e.button); }, true);
+  addEventListener('click', e => { if (yut) { yut = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  $('devam').addEventListener('click', () => { if (bek) { bek = null; ciz(); } }); setTimeout(ciz, 400); ciz();
 }
 const GOREV = 'Mezarlığın sonundaki kapıya ulaş';
 function ekran(e) { oyun = e; document.body.dataset.ekran = e; G.ac = e == 'oyun'; G.sifir(); }

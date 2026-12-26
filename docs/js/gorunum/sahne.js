@@ -1,7 +1,7 @@
 /* SAHNE: bölgeyi, karakterleri ve efektleri çizer. Mantığı yalnız okur; olay listesini görüntü, sarsıntı ve sese çevirir. */
-import { cizici } from '../cizici.js?v=62e0e1e75c';
-import { Kukla } from './kukla.js?v=62e0e1e75c';
-import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=62e0e1e75c';
+import { cizici } from '../cizici.js?v=4a0cd0af81';
+import { Kukla } from './kukla.js?v=4a0cd0af81';
+import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=4a0cd0af81';
 const { max, min, abs, sin, cos, floor, ceil, PI, exp, hypot, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v;
 const resim = u => new Promise((r, h) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => r(i)); i.onerror = () => h(Error(u)); i.src = u; });
 const TEL = matchMedia('(pointer:coarse)').matches;
