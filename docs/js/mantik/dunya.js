@@ -1,7 +1,7 @@
 /* OYUN MANTIĞI: ekran, ses ve ağ bilmez; ileride olduğu gibi sunucuya taşınabilir. Saniyede 60 sabit adım.
    Dışarıya yalnız durum (oyuncular, dusmanlar, korlar) ve olay listesi verir. */
-import { alanKur, yurut } from './alan.js?v=98d98f7e47';
-import { rasgele } from './rasgele.js?v=98d98f7e47';
+import { alanKur, yurut } from './alan.js?v=665f7112e2';
+import { rasgele } from './rasgele.js?v=665f7112e2';
 export const DT = 1 / 60, SOL = 1, SAG = 2, YUK = 4, ASA = 8, ZIPLA = 16, VUR = 32, ATIL = 64, KALKAN = 128, OZEL = 256, ETKI = 512;
 /* seviye: gereken deneyim ve her seviyenin gücü */
 export const xpGerek = sv => Math.round(50 * sv ** 1.35 / 5) * 5, guc = sv => 1 + .07 * (sv - 1), canSv = (s, sv) => s.can + 12 * (sv - 1);

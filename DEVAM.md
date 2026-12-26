@@ -66,8 +66,11 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 ## 6. Durum (26 Aralık 2026)
 **1. aşama bitti; 2. aşamanın ilk dilimi (kasaba ve orman) var.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor. Kullanıcı gerçekçi resimleri beğendi, eskileri "realistik değil" buldu: şövalye, goblinler, goblin beyi, kanatlı göz ve orman yeni gerçekçi resimlerden yapıldı; eski kale ve iskeletler oyundan çıktı. Liman, Reis Halvar ve at hâlâ eski resimlerden, çünkü gerçekçisi verilmedi; `cevre.py` içindeki `gercek()` reisi ve atı soldurup dokulandırarak şövalyeye yaklaştırır. Kasabanın delikli ağaçları çıktı, yerine ormandaki ağaç, sandık, araba ve kaya kondu (`kas` ile `orm` atlası birlikte yüklenir).
 Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata binilir, sağ uçtan "Külçam Ormanı"na geçilir (köprü, goblin kampı, yıkık kapıda 4 dalgalı arena, sonda Goblin Beyi Kargaz). Seviye, deneyim, altın ve otomatik kayıt var. Eski kayıttaki `kale` bölgesi `orman` olarak açılır. Gerçek telefonda (A13) denenmedi; ekran kartı hızı ve seslerin kulağa nasıl geldiği bilinmiyor.
-**Sıradaki iş:** Kullanıcının yeni görünüm hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
+**Animasyonlar baştan yazıldı** (kullanıcı eskisini "aşırı kötü" buldu): oyuncu, dört goblin türü, göz ve at. Kare arası yumuşak eğri, hareketten harekete hızını koruyan geçiş, yaylı kafa/kol/kılıç, hıza uyan adım, bükülen at bacağı ve kuyruk. Ölen herkes ragdoll olur, silahı elinden düşer.
+**Sıradaki iş:** Kullanıcının yeni animasyonlar hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
+
+**Ders (animasyon):** Kılıç yürürken ve koşarken hep öne bakar, asla ters dönmez. Tek kareye bakıp karar verme: art arda kareleri şerit yapıp bak. Ceset yalnız görüntüdür, mantığı etkilemez. Ragdoll'da eklem düzeltmesi iki yana kütleye göre paylaştırılmazsa ceset kendiliğinden fırlar; yere değme sınaması platformun altındaki uzvu yukarı ışınlamamalı.
 
 **Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
 
@@ -75,7 +78,7 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 | Yer | İş |
 |---|---|
 | `site/js/mantik/` | Saf oyun mantığı: `dunya.js` (oyuncu, düşman, arena, at, kişi, kapı, seviye, görev, kayıt özeti, olay listesi), `alan.js` (zemin, platform), `rasgele.js` (tohumlu). Ekranı, sesi, ağı bilmez; online'a hazır: her oyuncunun girdisi tek sayı (tuş maskesi) |
-| `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, pelerin, kılıç izi), `at.js` (dört bacaklı at: tırıs, dörtnal, atlayış), `goz.js` (uçan göz), `hareket.js` (animasyon kareleri), `efekt.js` |
+| `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, yaylar, biniş duruşu, pelerin, kılıç izi), `ceset.js` (ragdoll), `esnek.js` (eğri, yay ve bükülen parça yardımcıları), `at.js` (dört bacaklı at: yürüyüş, tırıs, dörtnal, atlayış), `goz.js` (uçan göz ve cesedi), `hareket.js` (animasyon kareleri; kılıç açısı 0 yukarı, −90 ileri), `efekt.js` |
 | `site/js/cizici.js` | WebGL2 toplu çizici, karede 30-40 çağrı |
 | `site/js/ses.js` | Bütün efektler ve müzik kodla üretilir, ses dosyası yok |
 | `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
