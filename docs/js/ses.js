@@ -9,7 +9,6 @@ const cinla = (t, L, h) => { let v = 0; for (const [f, a, d] of L) v += sin(2 * 
 const TARIF = {
   salla: [.26, (t, s, d) => { const u = t / .26, e = sin(PI * u) ** 1.6; return suz(s, 'a', gur(), 500 + 2300 * sin(PI * min(1, u * 1.2)), .45, d)[1] * e; }],
   et: [.26, (t, s, d) => suz(s, 'a', gur(), 900 * exp(-t * 14) + 160, .8, d)[0] * exp(-t * 17) * 1.4 + ton(s, 'b', 150 * exp(-t * 16) + 52, d) * exp(-t * 15) + gur() * exp(-t * 130) * .7],
-  kemik: [.28, (t, s, d) => { const k = exp(-t * 60) + .7 * exp(-max(0, t - .035) * 70) * (t > .035) + .4 * exp(-max(0, t - .08) * 60) * (t > .08); return suz(s, 'a', gur(), 2300, .22, d)[1] * k * 1.5 + sin(t * 5200) * exp(-t * 55) * .35 + ton(s, 'b', 130 * exp(-t * 14) + 60, d) * exp(-t * 18) * .8; }],
   agir: [.55, (t, s, d) => tanh((ton(s, 'b', 95 * exp(-t * 7) + 34, d) * exp(-t * 6.5) + suz(s, 'a', gur(), 320, .7, d)[0] * exp(-t * 11)) * 2.2)],
   zipla: [.18, (t, s, d) => suz(s, 'a', gur(), 380 + 900 * t / .18, .5, d)[1] * sin(PI * t / .18)],
   in: [.2, (t, s, d) => suz(s, 'a', gur(), 420, .8, d)[0] * exp(-t * 26) + ton(s, 'b', 85 * exp(-t * 12) + 40, d) * exp(-t * 20) * .7 + sin(t * 9100) * exp(-t * 60) * .08],
@@ -21,8 +20,6 @@ const TARIF = {
   blok: [.45, (t, s, d) => cinla(t, [[523, .6, 12], [1187, .5, 15], [2130, .4, 21], [3410, .25, 28]], 1) + gur() * exp(-t * 70) + ton(s, 'b', 110 * exp(-t * 12) + 50, d) * exp(-t * 15)],
   savustur: [1.1, (t, s, d) => cinla(t, [[1245, .6, 4.6], [1868, .5, 5.5], [2790, .45, 7], [4180, .3, 9], [5600, .18, 12]], 1) + gur() * exp(-t * 90) * .9 + ton(s, 'b', 90 * exp(-t * 9) + 45, d) * exp(-t * 9) * .7],
   kirik: [.6, (t, s, d) => cinla(t, [[311, .6, 9], [742, .5, 11], [1290, .4, 14]], 1) + suz(s, 'a', gur(), 1400, .4, d)[1] * exp(-t * 12)],
-  dogus: [1.2, (t, s, d) => suz(s, 'a', gur() * (random() < .02 + .05 * sin(t * 40) ** 2 ? 5 : .5), 300 + 260 * sin(t * 9), .6, d)[0] * sin(PI * min(1, t / 1.2)) ** .6],
-  dagil: [.7, (t, s, d) => { let v = 0; for (let i = 0; i < 9; i++) { const u = t - i * .055 - (i * 37 % 11) * .004; if (u > 0) v += sin(u * (3600 + i * 733 % 2600)) * exp(-u * 70) * (1 - i * .08); } return v + suz(s, 'a', gur(), 1500, .4, d)[1] * exp(-t * 9) * .5; }],
   kukre: [1.15, (t, s, d) => { const u = t / 1.15, e = min(1, t * 9) * (1 - u) ** .8, f = 78 + 46 * sin(PI * min(1, u * 1.5)) + 7 * sin(t * 61), x = tanh((ton(s, 'f', f, d) + ton(s, 'g', f * 1.51, d) * .6 + gur() * .8) * 2.4); return tanh((suz(s, 'a', x, 620 + 380 * sin(u * 3), .3, d)[1] * 1.3 + suz(s, 'b', x, 210, .4, d)[0]) * 1.4) * e; }],
   uyari: [.3, (t, s, d) => cinla(t, [[1760, .5, 15], [2637, .4, 18]], 1) * min(1, t * 60)],
   uyari2: [.6, (t, s, d) => (ton(s, 'a', 92, d) + ton(s, 'b', 139, d) * .8 + ton(s, 'c', 185.5, d) * .5) * min(1, t * 22) * exp(-t * 5) + suz(s, 'n', gur(), 420, .3, d)[1] * exp(-t * 9)],
@@ -37,9 +34,15 @@ const TARIF = {
   kisne: [1.05, (t, s, d) => { const u = t / 1.05, f = 620 + 520 * sin(PI * min(1, u * 1.7)) - 330 * u + 62 * sin(t * 2 * PI * (13 - 4 * u)), x = tanh((ton(s, 'f', f, d) + ton(s, 'g', f * 2.01, d) * .5 + gur() * .5) * 1.6); return suz(s, 'a', x, 1500 - 500 * u, .5, d)[1] * min(1, t * 12) * (1 - u) ** .9 * (.7 + .3 * sin(t * 82)); }],
   altin: [.3, (t) => cinla(t, [[2093, .5, 16], [3136, .45, 18], [4720, .25, 26]], 1)],
   seviye: [2.2, (t) => { let v = 0; [[0, 392], [.10, 493.9], [.20, 587.3], [.32, 784]].forEach(([b, f]) => { const u = t - b; if (u > 0) v += cinla(u, [[f, .5, 2.2], [f * 2, .28, 3.4], [f * 3, .12, 5]], 1) * min(1, u * 60); }); return v; }],
+  kikir: [.55, (t, s, d) => { const h = t * 8.2 % 1, e = exp(-h * 3.4) * min(1, h * 14) * (1 - t / .55) ** .6, f = 330 - 190 * h - 90 * t, x = tanh((ton(s, 'f', f, d) + ton(s, 'g', f * 1.98, d) * .5 + gur() * .55) * 2.2); return (suz(s, 'a', x, 1150 + 500 * sin(t * 31), .35, d)[1] + suz(s, 'b', x, 480, .5, d)[0] * .5) * e; }],
+  ok: [.28, (t, s, d) => suz(s, 'a', gur(), 2600 * exp(-t * 9) + 500, .4, d)[1] * exp(-t * 15) * 1.2 + ton(s, 'b', 210 * exp(-t * 9) + 90, d) * exp(-t * 24)],
+  ger: [.6, (t, s, d) => suz(s, 'a', gur() * (sin(t * (150 + 260 * t)) > .75 ? 3 : .12), 820 + 700 * t, .22, d)[1] * sin(PI * min(1, t / .6))],
+  saplan: [.18, (t, s, d) => ton(s, 'b', 190 * exp(-t * 20) + 80, d) * exp(-t * 32) + suz(s, 'a', gur(), 1300, .5, d)[1] * exp(-t * 60)],
+  isin: [.75, (t, s, d) => tanh((ton(s, 'a', 210 - 130 * t, d) + ton(s, 'b', 317 - 190 * t, d) * .8 + suz(s, 'n', gur(), 1700 - 1500 * t, .25, d)[1] * 1.6) * 1.6) * min(1, t * 40) * min(1, (.75 - t) * 5)],
+  kanat: [.24, (t, s, d) => suz(s, 'a', gur(), 210 + 420 * sin(PI * t / .24), .6, d)[0] * sin(PI * t / .24) ** 1.5],
   tik: [.07, (t, s, d) => sin(t * 5200) * exp(-t * 80) + sin(t * 2100) * exp(-t * 60) * .6],
 };
-const GUC = { salla: .26, et: .62, kemik: .60, agir: .75, zipla: .22, in: .38, adim: .13, adim2: .5, atil: .32, kalkan: .24, yara: .7, blok: .6, savustur: .55, kirik: .6, dogus: .5, dagil: .5, kukre: .62, uyari: .22, uyari2: .45, patla: .8, ozel: .5, kor: .22, sunak: .4, oldum: .6, kapan: .6, zafer: .45, tik: .2, nal: .2, kisne: .22, altin: .2, seviye: .45 };
+const GUC = { kikir: .42, ok: .45, ger: .16, saplan: .3, isin: .55, kanat: .3, salla: .26, et: .62, agir: .75, zipla: .22, in: .38, adim: .13, adim2: .5, atil: .32, kalkan: .24, yara: .7, blok: .6, savustur: .55, kirik: .6, kukre: .62, uyari: .22, uyari2: .45, patla: .8, ozel: .5, kor: .22, sunak: .4, oldum: .6, kapan: .6, zafer: .45, tik: .2, nal: .2, kisne: .22, altin: .2, seviye: .45 };
 
 /* Müzik: 32 saniyelik döngü, çevrimdışı hazırlanır. sav=true davullu dövüş katmanı. */
 async function parca(sav) {

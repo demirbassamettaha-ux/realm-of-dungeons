@@ -1,11 +1,11 @@
 [
  {
-  "ad": "Nöbetçileri sustur",
+  "ad": "Ormanı geri al",
   "hedef": {
    "tur": "oldur",
-   "ne": "iskelet",
+   "ne": "goblin",
    "adet": 8,
-   "yazi": "Kemik Nöbetçi"
+   "yazi": "Goblin"
   },
   "odul": {
    "xp": 60,
@@ -18,31 +18,31 @@
    ],
    [
     "dusun",
-    "Tepedeki Kara Kale yıllardır boştu. Üç gecedir surlarında ateş yanıyor."
+    "Doğudaki Külçam Ormanı'na üç gecedir goblinler iniyor. Yol kesip arabaları yakıyorlar."
    ],
    [
     "kizgin",
-    "Ölü nöbetçiler ayaklanmış! Sekizini toprağa geri yolla. Ağıldaki at da artık senin."
+    "Sekizini devir de ormanın sahibi kim öğrensinler! Ağıldaki at da artık senin."
    ]
   ],
   "bekle": [
    "sakin",
-   "Kale doğuda, yolun sonunda. Nöbetçilerin işini bitirmeden dönme."
+   "Orman doğuda, yolun sonunda. Goblinlerin işini bitirmeden dönme."
   ],
   "bitir": [
    [
     "sakin",
-    "Surlardaki sesler azaldı. Kılıcın lafından ağırmış, sevdim bunu."
+    "Yoldaki sesler azaldı. Kılıcın lafından ağırmış, sevdim bunu."
    ]
   ]
  },
  {
-  "ad": "Boynuzlu gölge",
+  "ad": "Gökteki gözler",
   "hedef": {
    "tur": "oldur",
-   "ne": "gulyabani",
-   "adet": 2,
-   "yazi": "Zindan İblisi"
+   "ne": "goz",
+   "adet": 3,
+   "yazi": "Kanatlı Göz"
   },
   "odul": {
    "xp": 110,
@@ -51,31 +51,31 @@
   "ver": [
    [
     "dusun",
-    "Avcılar kalede boynuzlu bir gölge görmüş. Bir değil, birkaç tane."
+    "Avcılar ağaçların üstünde kanat çırpan kızıl gözler görmüş. Goblinler onlarla haberleşiyor."
    ],
    [
     "kizgin",
-    "O şeyler kapıdan çıkarsa limanda taş üstünde taş kalmaz. İkisini devir!"
+    "O gözler limanı bir kez görürse hepsi üstümüze iner. Üçünü yere indir!"
    ]
   ],
   "bekle": [
    "dusun",
-   "İblis kızıl parladığında kalkanına güvenme. Yana atıl."
+   "Gözü kızarınca ışını geliyor demektir. Yana atıl ya da kalkanını kaldır."
   ],
   "bitir": [
    [
     "kizgin",
-    "Ha! Boynuzunu getirseydin duvara asardım."
+    "Ha! Gözleri kapandı, şimdi körlemesine savaşacaklar."
    ]
   ]
  },
  {
-  "ad": "Kafataslı kapı",
+  "ad": "Goblin Beyi",
   "hedef": {
    "tur": "arena",
-   "ne": "kale",
+   "ne": "orman",
    "adet": 1,
-   "yazi": "Kapının önündeki savaşı kazan"
+   "yazi": "Yıkık kapıda Kargaz'ı yen"
   },
   "odul": {
    "xp": 200,
@@ -84,21 +84,21 @@
   "ver": [
    [
     "sakin",
-    "Bütün bu ölüler bir şeyi koruyor: kalenin sonundaki kafataslı kapıyı."
+    "Hepsinin başında tek bir isim var: Kargaz. Eski kapının yıkıntısına yerleşmiş."
    ],
    [
     "dusun",
-    "Yaklaştığında hepsi birden üstüne gelecek. Kapının önünü temizle."
+    "Önce adamlarını yollar, sonra kendi gelir. Satırı kızıl parladığında kalkanına güvenme."
    ]
   ],
   "bekle": [
    "sakin",
-   "Kapı kalenin en doğusunda. Oraya dinlenmiş git."
+   "Yıkık kapı ormanın en doğusunda. Oraya dinlenmiş git."
   ],
   "bitir": [
    [
     "sakin",
-    "Kapının önü sessiz. Ardında ne olduğunu yakında öğreneceğiz."
+    "Kargaz düştü. Kapının ardında ne sakladığını yakında öğreneceğiz."
    ]
   ]
  }

@@ -20,7 +20,7 @@ export function efektDokusu(duman) { // küçük efektler tek dokuda
 export function yaziDokusu() { // hasar sayıları ve kısa sözler
   const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), G = {}; x.font = '700 56px "Grenze Gotisch"'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; let X = 6, Y = 58;
   const yaz = (s, k = s) => { const w = Math.ceil(x.measureText(s).width) + 14; if (X + w > 506) { X = 6; Y += 66; } x.lineWidth = 9; x.strokeStyle = '#120c10'; x.strokeText(s, X + 6, Y); const q = x.createLinearGradient(0, Y - 40, 0, Y + 6); q.addColorStop(0, '#fff'); q.addColorStop(1, '#c9c2b8'); x.fillStyle = q; x.fillText(s, X + 6, Y); G[k] = { u0: X / 512, u1: (X + w) / 512, v0: (Y - 52) / 256, v1: (Y + 12) / 256, w }; X += w + 4; };
-  for (const s of '0123456789') yaz(s); x.font = '700 44px "Grenze Gotisch"'; for (const s of ['Savuşturma!', 'Blok', 'Kalkan kırıldı', 'Sersem']) yaz(s); return { c, G };
+  for (const s of '0123456789!') yaz(s); x.font = '700 44px "Grenze Gotisch"'; for (const s of ['Savuşturma!', 'Blok', 'Kalkan kırıldı', 'Sersem']) yaz(s); return { c, G };
 }
 export class Efekt {
   constructor(Z, dk, D, yz, G) { Object.assign(this, { Z, dk, D, yz, G }); this.L = []; this.Y = []; this.enCok = 260; }

@@ -64,8 +64,9 @@ Depo herkese açık: https://github.com/demirbassamettaha-ux/tosla-arena (oyun: 
 Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Yeni bölge eklemek kod yazmayı gerektirmesin.
 
 ## 6. Durum (26 Aralık 2026)
-**1. aşama ve yeni görünüm bitti; 2. aşamanın ilk dilimi (kasaba) yayında.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor: kahramanlar, düşmanlar, liman, kale, at, reis. Oyun "Kuzgun Limanı"nda başlar: gün batımı limanı, iskele, evler, şef konağı. Reis Halvar üç zincir görev verir, ağıldaki ata binilir, sağ uçtan "Kara Kale"ye geçilir (4 dalgalı arena kafataslı kapının önünde). Seviye, deneyim, altın ve otomatik kayıt var. Gerçek telefonda (A13) denenmedi, ekran kartı hızı ve sesler bilinmiyor.
-**Sıradaki iş:** Kullanıcının kasaba hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster), gerekeni düzelt. Sonra 2. aşamanın kalanı: kasaba ile kale arasına atla geçilecek çayır yolu, kafataslı kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer. Öbür kahraman, düşman ve at renkleri aynı resimlerde hazır.
+**1. aşama bitti; 2. aşamanın ilk dilimi (kasaba ve orman) var.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor. Kullanıcı gerçekçi resimleri beğendi, eskileri "realistik değil" buldu: şövalye, goblinler, goblin beyi, kanatlı göz ve orman yeni gerçekçi resimlerden yapıldı; eski kale ve iskeletler oyundan çıktı. Liman, Reis Halvar ve at hâlâ eski resimlerden, çünkü gerçekçisi verilmedi.
+Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata binilir, sağ uçtan "Külçam Ormanı"na geçilir (köprü, goblin kampı, yıkık kapıda 4 dalgalı arena, sonda Goblin Beyi Kargaz). Seviye, deneyim, altın ve otomatik kayıt var. Eski kayıttaki `kale` bölgesi `orman` olarak açılır. Gerçek telefonda (A13) denenmedi; ekran kartı hızı ve seslerin kulağa nasıl geldiği bilinmiyor.
+**Sıradaki iş:** Kullanıcının yeni görünüm hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
 
 **Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
@@ -74,13 +75,13 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 | Yer | İş |
 |---|---|
 | `site/js/mantik/` | Saf oyun mantığı: `dunya.js` (oyuncu, düşman, arena, at, kişi, kapı, seviye, görev, kayıt özeti, olay listesi), `alan.js` (zemin, platform), `rasgele.js` (tohumlu). Ekranı, sesi, ağı bilmez; online'a hazır: her oyuncunun girdisi tek sayı (tuş maskesi) |
-| `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, pelerin, kılıç izi), `at.js` (dört bacaklı at: tırıs, dörtnal, atlayış), `hareket.js` (animasyon kareleri), `efekt.js` |
+| `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, pelerin, kılıç izi), `at.js` (dört bacaklı at: tırıs, dörtnal, atlayış), `goz.js` (uçan göz), `hareket.js` (animasyon kareleri), `efekt.js` |
 | `site/js/cizici.js` | WebGL2 toplu çizici, karede 30-40 çağrı |
 | `site/js/ses.js` | Bütün efektler ve müzik kodla üretilir, ses dosyası yok |
 | `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
-| `site/veri/` | Sınıf, düşman, görev (`gorevler.json`) ve bölge (`bolge/kasaba.json`, `kale.json`) verileri. `parcalar.json` üretilir, elle değiştirilmez |
-| `araclar/kaynak/` | Kullanıcının altı resmi (kahraman, düşman, liman, kale, at, reis), büyütülmüş kesitleri (`b_*`, 4 kat; `b_kale` 2 kat) ve kenar maskeleri (`a_*`) |
-| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `cevre.py` kale parçaları, zemin, gökyüzü. `kasaba.py` liman parçaları, reis, yüzler. Üretmek için: `python3 araclar/ciz/paket.py kar kale kasaba` (yalnız değişen de yazılabilir). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
+| `site/veri/` | Sınıf, düşman, görev (`gorevler.json`) ve bölge (`bolge/kasaba.json`, `orman.json`) verileri. `parcalar.json` üretilir, elle değiştirilmez |
+| `araclar/kaynak/` | Kullanıcının resimleri. Kullanılanlar: `siniflar, silahlar, goblinler, goz, orman`, ayrıca eski `liman`, `at`, `reis`. `b_*` büyütülmüş, `a_*` kenar maskesi. Eski kale ve iskelet resimleri kullanılmıyor |
+| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `orman.py` orman parçaları, zemin, gökyüzü; `cevre.py` ortak yardımcılar. `kasaba.py` liman parçaları, reis, yüzler. Üretmek için: `python3 araclar/ciz/paket.py kar kasaba orman` (yalnız değişen de yazılabilir). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
 
 ### Deneme ve yayın
 - `node araclar/dene_mantik.mjs`: ekransız, bot bölgeyi oynar.
@@ -88,8 +89,11 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 - `python3 araclar/site_yap.py`: `site/` → `docs/`, sürüm damgası. Sonra `main`e gönder. `docs/` elle değiştirilmez.
 
 ### Teknik kurallar
-- Kale resminde 1 piksel = 1,4 birim; `cevre.py` içindeki sayılar kaynak resmin pikselidir. Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır.
-- Kenarı resim sınırında kesilen parçayı (`k_sol`, `k_sag`) arka planda tek kullanma; yanına ters çevrilmişini koy.
+- Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır. Parça adları bütün atlaslarda tek olmalı (`kaya1` çakışmıştı, ormanınki `okaya1`).
+- Ağaç, dal ve gövde tepeleri yumuşak silinir; yoksa dik ekranda düz kesik görünür. Aynı dalı aynalayıp yan yana koyma, yüz gibi duruyor.
+- Öne konan büyük gölge ağaç ve eğrelti dövüşü kapatıyor, kullanma.
+- Köprü gibi yerlerde bölge dosyasındaki `iskele` zemin resmini kaldırır, yürünen yüzey kalır.
+- Düşman verisi: `ucar` uçar, `mermi` ok atar (kalkanla durur, tam zamanında kalkan geri yollar), `bey` boss çubuğu çıkarır ve canı azalınca yardımcı çağırır, `soy` görev sayımı içindir.
 - Fizik saniyede 60 sabit adım. Her adımdan önce `ox0, oy0` eski yer olarak saklanır, çizim arayı doldurur.
 - Mantık `olay` listesi üretir; ses ve efekt yalnız oradan doğar.
 - Işık haritası kare başında küçük tuvalde çizilir; kare ortasında hedef değiştirme (telefonda pahalı).
@@ -97,7 +101,7 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 - Kayıt anahtarları `rod-` ile başlar.
 - Çevrimdışı çalışan her şey online'da da aynı çalışacak biçimde yazılır.
 - Fare: sol tık vurur, sağ tık kalkan. Klavye ve fare tuşları Duraklat > Tuşları değiştir'den seçilir (`rod-ayar.tus`, liste `girdi.js` içindeki `EYLEM`).
-- Ayrı bekleyen işler: dokunmatik tuşların yerini oyuncunun seçmesi, atın kaleye girmesi (şimdi limanda kalıyor).
+- Ayrı bekleyen işler: dokunmatik tuşların yerini oyuncunun seçmesi, atın ormana girmesi (şimdi limanda kalıyor).
 - Bölge dosyasındaki `gor` o yerin resimlerini, sis ve ışık rengini, görüş yüksekliğini söyler. Bölge değişince eski resimler bellekten atılır; `kar`, `sis`, `alev` ortaktır.
 - Kayıt `rod-kayit` içindedir (seviye, deneyim, altın, görev, bölge; biçim numarası `v`). Yeni alan eklerken eski kaydı bozma. Arayüzün oyunu değiştiren istekleri `D.komut` ile gider; online'da da bu yol kullanılacak.
 - Zeminde eğim kullan, liman gibi rahat yerlerde basamak koyma; at basamakta takılır.

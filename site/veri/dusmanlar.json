@@ -1,26 +1,31 @@
 {
- "iskelet": {
-  "ad": "Kemik Nöbetçi",
-  "can": 58,
-  "hiz": 125,
+ "goblin": {
+  "ad": "Goblin Yağmacı",
+  "can": 54,
+  "hiz": 150,
   "en": 22,
-  "boy": 122,
-  "gor": 470,
+  "boy": 112,
+  "gor": 480,
   "agirlik": 1,
   "zirh": 0,
-  "uyan": "dogus",
-  "dogusSure": 1.15,
+  "dogusSure": 1,
   "olumSure": 1.1,
   "kor": 2,
   "bekle": [
-   0.55,
-   1.25
+   0.5,
+   1.2
   ],
+  "xp": 10,
+  "altin": [
+   1,
+   3
+  ],
+  "soy": "goblin",
   "saldiri": [
    {
     "ad": "kes",
     "yakin": 0,
-    "uzak": 108,
+    "uzak": 104,
     "sure": 0.98,
     "vur": [
      0.46,
@@ -29,18 +34,18 @@
     "kutu": [
      -6,
      0,
-     126,
-     128
+     118,
+     118
     ],
-    "hasar": 13,
+    "hasar": 12,
     "itme": [
-     190,
+     180,
      0
     ],
     "ileri": [
      0.4,
      0.55,
-     190
+     200
     ],
     "guc": 1,
     "don": 0.06,
@@ -57,11 +62,11 @@
     ],
     "kutu": [
      0,
-     36,
-     132,
-     54
+     24,
+     122,
+     60
     ],
-    "hasar": 16,
+    "hasar": 15,
     "itme": [
      260,
      0
@@ -69,41 +74,277 @@
     "ileri": [
      0.5,
      0.7,
-     620
+     640
     ],
     "guc": 2,
     "don": 0.07,
     "agir": 2
    }
-  ],
-  "xp": 10,
-  "altin": [
-   1,
-   3
   ]
  },
- "gulyabani": {
-  "ad": "Zindan İblisi",
-  "can": 210,
-  "hiz": 95,
-  "en": 40,
-  "boy": 168,
-  "gor": 520,
-  "agirlik": 0.32,
-  "zirh": 62,
-  "uyan": "kukre",
-  "dogusSure": 1.3,
-  "olumSure": 1.5,
-  "kor": 6,
+ "gurzcu": {
+  "ad": "Goblin Gürzcü",
+  "can": 92,
+  "hiz": 112,
+  "en": 22,
+  "boy": 112,
+  "gor": 480,
+  "agirlik": 0.75,
+  "zirh": 26,
+  "dogusSure": 1,
+  "olumSure": 1.1,
+  "kor": 3,
   "bekle": [
    0.7,
    1.4
   ],
+  "xp": 16,
+  "altin": [
+   2,
+   4
+  ],
+  "soy": "goblin",
   "saldiri": [
    {
-    "ad": "pence",
+    "ad": "kes",
     "yakin": 0,
-    "uzak": 150,
+    "uzak": 112,
+    "sure": 1.1,
+    "vur": [
+     0.46,
+     0.56
+    ],
+    "kutu": [
+     -6,
+     0,
+     126,
+     124
+    ],
+    "hasar": 17,
+    "itme": [
+     280,
+     0
+    ],
+    "ileri": [
+     0.4,
+     0.55,
+     200
+    ],
+    "guc": 2,
+    "don": 0.06,
+    "agir": 3
+   },
+   {
+    "ad": "sapla",
+    "yakin": 90,
+    "uzak": 235,
+    "sure": 1.1,
+    "vur": [
+     0.54,
+     0.7
+    ],
+    "kutu": [
+     0,
+     24,
+     122,
+     60
+    ],
+    "hasar": 15,
+    "itme": [
+     260,
+     0
+    ],
+    "ileri": [
+     0.5,
+     0.7,
+     640
+    ],
+    "guc": 2,
+    "don": 0.07,
+    "agir": 1
+   }
+  ]
+ },
+ "okcu": {
+  "ad": "Goblin Okçu",
+  "can": 42,
+  "hiz": 135,
+  "en": 22,
+  "boy": 112,
+  "gor": 640,
+  "agirlik": 1,
+  "zirh": 0,
+  "dogusSure": 1,
+  "olumSure": 1.1,
+  "kor": 2,
+  "bekle": [
+   0.9,
+   1.9
+  ],
+  "xp": 13,
+  "altin": [
+   1,
+   4
+  ],
+  "soy": "goblin",
+  "mesafe": 360,
+  "dy": 230,
+  "saldiri": [
+   {
+    "ad": "ok",
+    "yakin": 0,
+    "uzak": 600,
+    "sure": 1.4,
+    "vur": [
+     0.94,
+     0.97
+    ],
+    "kutu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hasar": 12,
+    "itme": [
+     200,
+     0
+    ],
+    "ileri": [
+     0,
+     0,
+     0
+    ],
+    "guc": 1,
+    "don": 0.05,
+    "agir": 1,
+    "mermi": {
+     "hiz": 760,
+     "x": 44,
+     "y": 86
+    }
+   }
+  ]
+ },
+ "goz": {
+  "ad": "Kanatlı Göz",
+  "can": 70,
+  "hiz": 170,
+  "en": 36,
+  "boy": 74,
+  "gor": 620,
+  "agirlik": 0.9,
+  "zirh": 0,
+  "dogusSure": 1,
+  "olumSure": 1.2,
+  "kor": 3,
+  "bekle": [
+   1.0,
+   2.0
+  ],
+  "xp": 18,
+  "altin": [
+   2,
+   5
+  ],
+  "ucar": 122,
+  "mesafe": 270,
+  "dy": 320,
+  "saldiri": [
+   {
+    "ad": "isin",
+    "yakin": 120,
+    "uzak": 520,
+    "sure": 1.9,
+    "vur": [
+     0.95,
+     1.35
+    ],
+    "kutu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "hasar": 17,
+    "itme": [
+     260,
+     0
+    ],
+    "ileri": [
+     0,
+     0,
+     0
+    ],
+    "guc": 2,
+    "don": 0.07,
+    "agir": 3,
+    "isin": 560
+   },
+   {
+    "ad": "dalma",
+    "yakin": 40,
+    "uzak": 420,
+    "sure": 1.35,
+    "vur": [
+     0.5,
+     0.95
+    ],
+    "kutu": [
+     -30,
+     -6,
+     70,
+     92
+    ],
+    "hasar": 15,
+    "itme": [
+     320,
+     160
+    ],
+    "ileri": [
+     0.48,
+     0.95,
+     560
+    ],
+    "guc": 2,
+    "don": 0.08,
+    "agir": 2,
+    "tekVur": true
+   }
+  ]
+ },
+ "komutan": {
+  "ad": "Goblin Beyi Kargaz",
+  "can": 720,
+  "hiz": 120,
+  "en": 38,
+  "boy": 190,
+  "gor": 700,
+  "agirlik": 0.3,
+  "zirh": 90,
+  "uyan": "kukre",
+  "dogusSure": 1.3,
+  "olumSure": 2.2,
+  "kor": 14,
+  "bekle": [
+   0.55,
+   1.15
+  ],
+  "xp": 140,
+  "altin": [
+   22,
+   30
+  ],
+  "bey": true,
+  "cagir": [
+   0.66,
+   0.33
+  ],
+  "saldiri": [
+   {
+    "ad": "savur",
+    "yakin": 0,
+    "uzak": 170,
     "sure": 1.2,
     "vur": [
      0.58,
@@ -112,8 +353,8 @@
     "kutu": [
      -10,
      0,
-     172,
-     160
+     186,
+     176
     ],
     "hasar": 20,
     "itme": [
@@ -123,16 +364,45 @@
     "ileri": [
      0.5,
      0.68,
-     260
+     280
     ],
     "guc": 2,
     "don": 0.08,
     "agir": 3
    },
    {
+    "ad": "ters",
+    "yakin": 0,
+    "uzak": 150,
+    "sure": 0.95,
+    "vur": [
+     0.32,
+     0.46
+    ],
+    "kutu": [
+     -10,
+     0,
+     180,
+     184
+    ],
+    "hasar": 16,
+    "itme": [
+     240,
+     260
+    ],
+    "ileri": [
+     0.26,
+     0.42,
+     320
+    ],
+    "guc": 2,
+    "don": 0.07,
+    "agir": 2
+   },
+   {
     "ad": "ez",
     "yakin": 0,
-    "uzak": 190,
+    "uzak": 210,
     "sure": 1.6,
     "vur": [
      0.9,
@@ -141,8 +411,8 @@
     "kutu": [
      -60,
      -10,
-     260,
-     110
+     280,
+     120
     ],
     "hasar": 30,
     "itme": [
@@ -152,17 +422,17 @@
     "ileri": [
      0.74,
      0.9,
-     200
+     240
     ],
     "guc": 4,
     "don": 0.12,
-    "kirici": true,
-    "agir": 2
+    "agir": 2,
+    "kirici": true
    },
    {
     "ad": "hucum",
-    "yakin": 230,
-    "uzak": 620,
+    "yakin": 220,
+    "uzak": 700,
     "sure": 1.9,
     "vur": [
      0.7,
@@ -171,8 +441,8 @@
     "kutu": [
      -10,
      0,
-     120,
-     140
+     150,
+     150
     ],
     "hasar": 24,
     "itme": [
@@ -182,18 +452,13 @@
     "ileri": [
      0.68,
      1.42,
-     610
+     640
     ],
     "guc": 3,
     "don": 0.1,
     "agir": 2,
     "tekVur": true
    }
-  ],
-  "xp": 38,
-  "altin": [
-   6,
-   10
   ]
  }
 }
