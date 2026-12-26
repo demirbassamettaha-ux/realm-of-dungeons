@@ -67,10 +67,23 @@ Dünya içeriği veri dosyalarında dursun (bölge, düşman, eşya, görev). Ye
 **1. aşama bitti; 2. aşamanın ilk dilimi (kasaba ve orman) var.** Bütün görseller kullanıcının ChatGPT resimlerinden kesilip hareketlendiriliyor. Kullanıcı gerçekçi resimleri beğendi, eskileri "realistik değil" buldu: şövalye, goblinler, goblin beyi, kanatlı göz ve orman yeni gerçekçi resimlerden yapıldı; eski kale ve iskeletler oyundan çıktı. Liman, Reis Halvar ve at hâlâ eski resimlerden, çünkü gerçekçisi verilmedi; `cevre.py` içindeki `gercek()` reisi ve atı soldurup dokulandırarak şövalyeye yaklaştırır. Kasabanın delikli ağaçları çıktı, yerine ormandaki ağaç, sandık, araba ve kaya kondu (`kas` ile `orm` atlası birlikte yüklenir).
 Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata binilir, sağ uçtan "Külçam Ormanı"na geçilir (köprü, goblin kampı, yıkık kapıda 4 dalgalı arena, sonda Goblin Beyi Kargaz). Seviye, deneyim, altın ve otomatik kayıt var. Eski kayıttaki `kale` bölgesi `orman` olarak açılır. Gerçek telefonda (A13) denenmedi; ekran kartı hızı ve seslerin kulağa nasıl geldiği bilinmiyor.
 **Animasyonlar baştan yazıldı** (kullanıcı eskisini "aşırı kötü" buldu): oyuncu, dört goblin türü, göz ve at. Kare arası yumuşak eğri, hareketten harekete hızını koruyan geçiş, yaylı kafa/kol/kılıç, hıza uyan adım, bükülen at bacağı ve kuyruk. Ölen herkes ragdoll olur, silahı elinden düşer.
-**Sıradaki iş:** Kullanıcının yeni animasyonlar hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: `siniflar` resmindeki öbür 5 sınıfı oynanır yapmak; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
+**Altı sınıf oynanıyor:** Savaşçı, Okçu (kodda `nisanci`), Büyücü, Suikastçı, Barbar, Paladin. Her birinin kendi gövdesi, silahı, 3-4 vuruşluk kombosu, havadan vuruşu, savunması ve özel gücü var:
+| Sınıf | Savunma tuşu | Özel güç |
+|---|---|---|
+| Savaşçı | kalkan, tam anında savuşturma | yer sarsıntısı |
+| Okçu | geri takla (ok atar, darbe almaz) | ok yağmuru |
+| Büyücü | her yönü tutan küre | yıldırım fırtınası |
+| Suikastçı | düşmanın arkasına gölge adımı, sonraki vuruş çok sert | gölge dansı |
+| Barbar | nara: sersemletir, 5 sn öfke | dönerek kasırga |
+| Paladin | çok dayanıklı kalkan | düşmanı yakan, can veren ışık |
+
+Sınıf "Kahramanını seç" ekranından seçilir (ilk açılışta, başlıkta ve Duraklat'ta). Her kahramanın seviyesi, altını, görevi ve yeri ayrı kaydedilir. Oyundaki Paladin çekiç taşır (`silahlar` resmi), seçim resminde kılıç var (`siniflar` resmi böyle).
+**Sıradaki iş:** Kullanıcının sınıflar hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: yetenek ağacı; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
 
 **Ders (animasyon):** Kılıç yürürken ve koşarken hep öne bakar, asla ters dönmez. Sağa sola dönerken karakteri inceltme veya çömeltme, küçülmüş görünüyor; dönüş tek karede olur. Tek kareye bakıp karar verme: art arda kareleri şerit yapıp bak. Ceset yalnız görüntüdür, mantığı etkilemez. Ragdoll'da eklem düzeltmesi iki yana kütleye göre paylaştırılmazsa ceset kendiliğinden fırlar; yere değme sınaması platformun altındaki uzvu yukarı ışınlamamalı.
+
+**Ders (sınıflar):** Kol vuruş hazırlığında yüzün önünden geçmesin (üst kol 160 derecenin üstü ya da 60'ın altı). Cüppe genişliği dizlere ve ayaklara göre her karede hesaplanır (`B.en`, `B.kay`). Yeni bir hareketi her sınıfta kare şeridi yapıp bak; aynı açı farklı silahta kötü durabilir.
 
 **Kullanıcının kararları:** ad Realm of Dungeons; görsel hava karanlık fantezi (sisli, loş, meşale ışıklı); ilk sınıf Savaşçı.
 
@@ -84,14 +97,15 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 | `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
 | `site/veri/` | Sınıf, düşman, görev (`gorevler.json`) ve bölge (`bolge/kasaba.json`, `orman.json`) verileri. `parcalar.json` üretilir, elle değiştirilmez |
 | `araclar/kaynak/` | Kullanıcının resimleri. Kullanılanlar: `siniflar, silahlar, goblinler, goz, orman`, ayrıca eski `liman`, `at`, `reis`. `b_*` büyütülmüş, `a_*` kenar maskesi. Eski kale ve iskelet resimleri kullanılmıyor |
-| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `orman.py` orman parçaları, zemin, gökyüzü; `cevre.py` ortak yardımcılar. `kasaba.py` liman parçaları, reis, yüzler. Üretmek için: `python3 araclar/ciz/paket.py kar kasaba orman` (yalnız değişen de yazılabilir). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
+| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `orman.py` orman parçaları, zemin, gökyüzü; `cevre.py` ortak yardımcılar. `kasaba.py` liman parçaları, reis, yüzler. Öbür beş sınıf `kesim.SINIF` içinde, her biri ayrı `g/k_*.webp` atlasıdır ve yalnız seçilince yüklenir; simgeler ve seçim resimleri `simge` ile çıkar (`g/s/<önek>_yuz|vur|sav|boy`). Üretmek için: `python3 araclar/ciz/paket.py kar sinif kasaba orman` (yalnız değişen de yazılabilir). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
 
 ### Deneme ve yayın
-- `node araclar/dene_mantik.mjs`: ekransız, bot bölgeyi oynar.
+- `node araclar/dene_mantik.mjs [sınıf]`: ekransız, bot bölgeyi oynar.
 - `node araclar/dene.cjs <çıktı klasörü> <senaryo.js>`: tarayıcıda dener, resim çeker. `TEL=1` telefon, `DIK=1` dik ekran, `KLASOR=docs` yayın sürümü. Sayfada `ROD` deneme kapısı var.
 - `python3 araclar/site_yap.py`: `site/` → `docs/`, sürüm damgası. Sonra `main`e gönder. `docs/` elle değiştirilmez.
 
 ### Teknik kurallar
+- Sınıf verisi `siniflar.json`: `saldiri` içinde `mermi`, `sutun`, `yagmur`, `yildirim`, `sifa`, `golge`, `tekrar`, `yuru` alanları vuruşun türünü söyler; `savun.tur` kalkan, geri, golge ya da kukre. İskelet ve duruşlar `hareket.js` içindeki `ISKELET` ve `D/H` tablolarında: `ikiel` iki elle tutar, `cift` ikinci hançer, `yay` kiriş ve ok, `cuppe` etek.
 - Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır. Parça adları bütün atlaslarda tek olmalı (`kaya1` çakışmıştı, ormanınki `okaya1`).
 - Ağaç, dal ve gövde tepeleri yumuşak silinir; yoksa dik ekranda düz kesik görünür. Aynı dalı aynalayıp yan yana koyma, yüz gibi duruyor.
 - Öne konan büyük gölge ağaç ve eğrelti dövüşü kapatıyor, kullanma.
@@ -109,5 +123,5 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 - Fare: sol tık vurur, sağ tık kalkan. Klavye ve fare tuşları Duraklat > Tuşları değiştir'den seçilir (`rod-ayar.tus`, liste `girdi.js` içindeki `EYLEM`).
 - Ayrı bekleyen işler: dokunmatik tuşların yerini oyuncunun seçmesi, atın ormana girmesi (şimdi limanda kalıyor).
 - Bölge dosyasındaki `gor` o yerin resimlerini, sis ve ışık rengini, görüş yüksekliğini söyler. Bölge değişince eski resimler bellekten atılır; `kar`, `sis`, `alev` ortaktır.
-- Kayıt `rod-kayit` içindedir (seviye, deneyim, altın, görev, bölge; biçim numarası `v`). Yeni alan eklerken eski kaydı bozma. Arayüzün oyunu değiştiren istekleri `D.komut` ile gider; online'da da bu yol kullanılacak.
+- Son oynanan kahramanın kaydı `rod-kayit`, her kahramanınki ayrıca `rod-kayit-<sınıf kodu>` içindedir (seviye, deneyim, altın, görev, bölge; biçim numarası `v`). Yeni alan eklerken eski kaydı bozma. Arayüzün oyunu değiştiren istekleri `D.komut` ile gider; online'da da bu yol kullanılacak.
 - Zeminde eğim kullan, liman gibi rahat yerlerde basamak koyma; at basamakta takılır.

@@ -27,7 +27,7 @@ const V = new Float32Array(16);
 export function esnekCiz(Z, p, B, x, y, sx, I, c, parla = 0) {
   const { K, A, X, Y, yan } = B, n = K.length, yon = sx < 0 ? -1 : 1, W = p.x1 - p.x0, H = p.y1 - p.y0, dv = p.v1 - p.v0, du = p.u1 - p.u0;
   const e0 = yan ? p.x0 : p.y0, e1 = yan ? p.x1 : p.y1; // uç duraklar resmin kenarına kadar uzar
-  const kose = (j, i, u, v) => { const k = cos(A[i]), s = sin(A[i]), d = u - K[i]; const lx = X[i] + (yan ? k * d - s * v : -s * d + k * v), ly = Y[i] + (yan ? s * d + k * v : k * d + s * v); V[j] = x + lx * sx; V[j + 1] = y + ly; const px = yan ? u : v, py = yan ? v : u; V[j + 2] = p.u0 + (px - p.x0) / W * du; V[j + 3] = p.v0 + (p.y1 - py) / H * dv; };
+  const kose = (j, i, u, v) => { const k = cos(A[i]), s = sin(A[i]), d = u - K[i]; const w = v * (B.en ? B.en[i] : 1) + (B.kay ? B.kay[i] : 0), lx = X[i] + (yan ? k * d - s * w : -s * d + k * w), ly = Y[i] + (yan ? s * d + k * w : k * d + s * w); V[j] = x + lx * sx; V[j + 1] = y + ly; const px = yan ? u : v, py = yan ? v : u; V[j + 2] = p.u0 + (px - p.x0) / W * du; V[j + 3] = p.v0 + (p.y1 - py) / H * dv; };
   for (let i = 1; i < n; i++) { const a = i == 1 ? e0 : K[i - 1], b = i == n - 1 ? e1 : K[i], m = (A[i] + A[i - 1]) / 2, v0 = yan ? p.y0 : p.x0, v1 = yan ? p.y1 : p.x1; kose(0, i - 1, a, v0); kose(4, i - 1, a, v1); kose(8, i, b, v1); kose(12, i, b, v0); Z.isikli4(p.d, V, cos(m), sin(m) * yon, yon, I, c, parla); }
 }
 /* Yay: ikinci dereceden takip. w hız (rad/sn), z sönüm (1 = taşmasız). s = [değer, hız] */

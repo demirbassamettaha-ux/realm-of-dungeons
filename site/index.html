@@ -10,7 +10,7 @@
 <canvas id="oyun"></canvas>
 <div id="hud">
  <div class="solalan"></div>
- <div class="kunye"><div class="yuz"><img src="g/s/s_yuz.webp" alt=""><b id="sv">1</b></div>
+ <div class="kunye"><div class="yuz"><img id="hYuz" src="g/s/s_yuz.webp" alt=""><b id="sv">1</b></div>
   <div class="cbk"><div class="cub can"><b id="canG"></b><b id="can"></b><span id="canY"></span></div><div class="cub en"><b id="en"></b></div><div class="alt2"><div class="cub xp"><b id="xp"></b></div><span class="altin"><i></i><span id="altin">0</span></span></div></div></div>
  <div class="gorev"><span id="gorev"></span></div>
  <button id="molaT" class="tas" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
@@ -20,24 +20,28 @@
  <div id="oldun"><strong>Düştün</strong><span>Kor seni geri çağırıyor</span></div>
  <div class="cubuk"><i></i></div>
  <div class="tuslar">
-  <button data-k="32" class="t vur" tabindex="-1"><img src="g/s/s_vur.webp" alt="Vur"></button>
+  <button data-k="32" class="t vur" tabindex="-1"><img id="hVur" src="g/s/s_vur.webp" alt="Vur"></button>
   <button data-k="16" class="t zip" tabindex="-1"><img src="g/s/s_zipla.webp" alt="Zıpla"></button>
   <button data-k="64" class="t atil" id="tAtil" tabindex="-1"><img src="g/s/s_atil.webp" alt="Atıl"></button>
-  <button data-k="128" class="t kal" tabindex="-1"><img src="g/s/s_kalkan.webp" alt="Kalkan"></button>
+  <button data-k="128" class="t kal" id="tKal" tabindex="-1"><img id="hSav" src="g/s/s_sav.webp" alt="Savunma"></button>
   <button data-k="256" class="t oz" id="tOzel" tabindex="-1"><img src="g/s/s_ozel.webp" alt="Özel güç"></button>
  </div>
  <button id="etki" tabindex="-1"><kbd id="etkiT">E</kbd><span id="etkiY"></span></button>
  <div id="konus" role="dialog" aria-labelledby="konusAd"><div class="kyuz"><img id="konusYuz" alt=""></div><h2 id="konusAd"></h2><div class="kmet"><p id="konusG" aria-hidden="true"></p><p id="konusY"></p></div><div id="konusOdul" hidden></div><div class="kalt" id="konusB" hidden><button id="konusS" class="bt ik kc">Sonra</button><button id="konusT" class="bt kc"></button></div></div>
  <div id="fps" hidden></div>
 </div>
-<div id="baslik" class="ekr"><h1>Realm <small>of</small> Dungeons</h1><div class="bas"><button id="basla" class="bt">Başla</button><p class="ip" id="kayitY"></p><button id="yeniO" class="bt ik kc" hidden>Yeni oyun</button></div><p class="ip pc" id="ipucu"></p><p class="ip mob">En iyi görünüm için telefonu yan çevir</p></div>
+<div id="baslik" class="ekr"><h1>Realm <small>of</small> Dungeons</h1><div class="bas"><button id="basla" class="bt">Başla</button><p class="ip" id="kayitY"></p><button id="kahrT" class="bt ik kc" hidden>Kahraman değiştir</button></div><p class="ip pc" id="ipucu"></p><p class="ip mob">En iyi görünüm için telefonu yan çevir</p></div>
+<div id="sec" class="ekr"><h2>Kahramanını seç</h2><div class="kahr" id="secL" role="radiogroup" aria-label="Kahramanlar"></div>
+ <div class="kbil"><div class="kust"><img id="secVi" alt=""><h3 id="secAd"></h3><p id="secRol"></p><p id="secV"></p></div><div class="olc" id="secO"></div>
+  <ul class="guc"><li><img id="secSi" alt=""><div><strong id="secSa"></strong><p id="secS"></p></div></li><li><img src="g/s/s_ozel.webp" alt=""><div><strong id="secGa"></strong><p id="secG"></p></div></li></ul>
+  <div class="alt"><button id="secGeri" class="bt ik">Geri</button><button id="secOyna" class="bt">Oyna</button></div><button id="secYeni" class="bt ik kc">Baştan başla</button></div></div>
 <div id="mola" class="ekr"><div class="pnl"><h2>Duraklatıldı</h2>
  <div class="ayr"><label for="a_ses">Ses</label><input type="range" id="a_ses" min="0" max="100" step="5"><label for="a_muzik">Müzik</label><input type="range" id="a_muzik" min="0" max="100" step="5">
   <span>Grafik</span><div class="sec" id="a_gr"><button data-v="-1">Otomatik</button><button data-v="0">Düşük</button><button data-v="1">Orta</button><button data-v="2">Yüksek</button><button data-v="3">Destansı</button></div>
   <span>Sarsıntı</span><div class="sec" id="a_sar"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div><span>FPS göster</span><div class="sec" id="a_fps"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div></div>
  <details class="pc" id="tusD"><summary>Tuşları değiştir</summary><p>Değiştirmek istediğin tuşa tıkla, sonra yeni tuşa ya da fare düğmesine bas. Vazgeçmek için Esc.</p><div class="tus" id="a_tus"></div><button id="tusSifir" class="bt ik kc">Varsayılana dön</button></details>
- <details><summary>Nasıl dövüşülür?</summary><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın.</li><li>Kalkanı tam vuruş anında kaldır: savuşturur, düşman sersemler.</li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç ya da tam anında savuştur.</li><li>Öfke dolunca özel güç açılır.</li></ul></details>
- <div class="alt"><button id="basaDon" class="bt ik">Bölgenin başına dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
+ <details><summary>Nasıl dövüşülür?</summary><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın. Okçu aşağı ok saçar.</li><li id="yardS"></li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç.</li><li>Öfke dolunca özel güç açılır.</li></ul></details>
+ <div class="alt"><button id="kahrM" class="bt ik">Kahraman değiştir</button><button id="basaDon" class="bt ik">Bölgenin başına dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
 <div id="perde"><strong id="perdeY"></strong></div>
 <div id="yukle"><h1>Realm <small>of</small> Dungeons</h1><div class="cub"><b id="dolum"></b></div><p id="yukYazi">Meşaleler yakılıyor…</p></div>
 <script type="module" src="js/ana.js"></script>
