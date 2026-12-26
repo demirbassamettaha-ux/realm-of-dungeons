@@ -11,9 +11,17 @@ const VURUS = new Set(['v1', 'v2', 'v3', 'yukari', 'h1', 'h2', 'dalis', 'dalisHa
 export class Kukla {
   constructor(tur, P) {
     this.tur = tur; this.i = ISKELET[tur]; this.P = {}; for (const o of [this.i.yedek, this.i.on]) if (o) for (const k in P) if (k.startsWith(o)) this.P[k.slice(3)] = P[k];
+    this.uc = this.i.uc; this.ip = [-8.6, 28, -8.8, -20, -9]; this.oz = { ...this.P };
     const k = this.i; this.L = k.but + k.baldir + k.bilek; this.p = Float32Array.from(DUR[tur]); this.b = Float32Array.from(this.p); this.bV = new Float32Array(N); this.fark = new Float32Array(N); this.farkV = new Float32Array(N);
     this.ad = ''; this.faz = Math.random(); this.nefes = Math.random() * 6; this.izL = []; this.J = {}; this.parla = this.kizar = 0; this.yon = 1; this.sx = 1; for (const a in ANA) this['_' + a] = { ...ANA[a], ...k[a] }; this.adim = 0; this.q = 0; this.hz = 0; this.eg = 0; this.yerdeydi = true; this.vy = 0; this.bekle = 0; this.takla = 0; this.dizT = 0; this.binT = 9;
     this.Y = { kf: [this.p[kf], 0], ao: [this.p[ao], 0], si: [this.p[si], 0], aa: [this.p[aa], 0], et: [0, 0], cok: [0, 0], dar: [0, 0], yal: [0, 0] }; this.D = {};
+  }
+  /* elindeki eşyalar: silah ve yan kod, yoksa sınıfın kendi silahı. E: esyalar.json, ip: yayların kiriş uçları */
+  kusan(P, E, ip, silah, yan) {
+    const S = this.P, O = this.oz, kn = a => E.esya[a], koy = (ad, kod) => { for (const u of ['', '_k']) { const q = kod ? P['e_' + kod + u] : O[(ad == 'kilicA' ? 'kilic' : ad) + u]; if (q) S[ad + u] = q; } };
+    const ana = this.i.yay ? 'kalkan' : 'kilic'; koy(ana, silah); if (this.i.cift) koy('kilicA', yan); else if (this.i.kalkan && !this.i.yay) koy('kalkan', yan);
+    const y = silah && S[ana].y1; this.uc = !silah || this.i.yay ? this.i.uc : [y * (kn(silah).tur == 'asa' ? .6 : .24), y - (kn(silah).tur == 'asa' ? 9 : 2)]; const q = silah && ip?.[silah]; this.ip = q ? [q[0], q[1], q[2], q[3], q[0]] : [-8.6, 28, -8.8, -20, -9];
+    this.parilti = silah && kn(silah).isik || null; this.asa = silah ? kn(silah).tur == 'asa' : !!this.i.isik; this.izR = this.parilti && kn(silah).n > 3 ? this.parilti.map(v => .35 + v * .65) : null;
   }
   hareket(c) { return c.hal == 'saldir' ? c.sal.ad : c.hal; }
   // darbe: gövde vuruş yönüne yaylanır (düşman sarsılmasa da vuruşun ağırlığı görünür)
@@ -102,7 +110,7 @@ export class Kukla {
   // yerel noktayı dünyaya taşır (gövde dönüşü kalçanın çevresinde)
   dunya(lx, ly, x, y, p, a) { const d = p[dn] * R, hx = p[kx], hy = this.i.kalca + p[ky] + p[yy], u = lx - hx, v = ly - hy, c = cos(d), s = sin(d); a[0] = x + this.yon * this.sx * (hx + u * c - v * s); a[1] = y + (hy + u * s + v * c); return a; }
   izNokta(p, x, y, uz) { // silahın iki ucu
-    const J = this.eklem(p, this.J2 || (this.J2 = {})), k = this.i, h = uz ? J.kA : J.kO, s = k.silah ? p[uz ? ka : si] * R : h[5], dx = k.silah ? -sin(s) : sin(s), dy = k.silah ? cos(s) : -cos(s), a = this.dunya(h[2] + dx * k.uc[0], h[3] + dy * k.uc[0], x, y, p, []), b = this.dunya(h[2] + dx * k.uc[1], h[3] + dy * k.uc[1], x, y, p, []); return [a[0], a[1], b[0], b[1], 0];
+    const J = this.eklem(p, this.J2 || (this.J2 = {})), k = this.i, h = uz ? J.kA : J.kO, s = k.silah ? p[uz ? ka : si] * R : h[5], dx = k.silah ? -sin(s) : sin(s), dy = k.silah ? cos(s) : -cos(s), a = this.dunya(h[2] + dx * this.uc[0], h[3] + dy * this.uc[0], x, y, p, []), b = this.dunya(h[2] + dx * this.uc[1], h[3] + dy * this.uc[1], x, y, p, []); return [a[0], a[1], b[0], b[1], 0];
   }
   renk(Z, I, q, a) { return Z.pak(I.c[0] * q, I.c[1] * q, I.c[2] * q, a); }
   // tek parça (yere düşen silah): x,y dünyada, açı kameraya göre
@@ -114,7 +122,7 @@ export class Kukla {
     const L = this.liste || (this.liste = []); L.length = 0; const ek = (ad, lx, ly, a, uz, sx = 1) => { const q = P[ad]; if (q) L.push(q, P[ad + '_k'], lx, ly, a, uz, sx); };
     const koy = (q, lx, ly, a, c, e, sx) => { const u = lx - hx, v = ly - hy, X = x + (hx + u * cd - v * sd) * Yn, Y = y + hy + u * sd + v * cd; if (typeof a == 'object') { esnekCiz(Z, q, a, X, Y, Yn, I, c, e); return; } const t = a + d, ct = cos(t), st = sin(t); Z.isikli(q, ct * Yn * sx, st * sx, -st * Yn, ct, X, Y, yon, I, e, c); };
     const g = p[gv] * R, kO = J.kO, kA = J.kA, gu = o.kalkan, bin = o.bin;
-    const uzKol = () => { if (k.cift && !o.silahsiz) ek('kilic', kA[2], kA[3], p[ka] * R, 1); ek(P.ustkolA ? 'ustkolA' : 'ustkol', J.oA[0], J.oA[1], kA[4], 1); ek(P.altkolA ? 'altkolA' : 'altkol', kA[0], kA[1], kA[5], 1); };
+    const uzKol = () => { if (k.cift && !o.silahsiz) ek(P.kilicA ? 'kilicA' : 'kilic', kA[2], kA[3], p[ka] * R, 1); ek(P.ustkolA ? 'ustkolA' : 'ustkol', J.oA[0], J.oA[1], kA[4], 1); ek(P.altkolA ? 'altkolA' : 'altkol', kA[0], kA[1], kA[5], 1); };
     const klk = u => { if (k.yay && !o.silahsiz) { ek('kalkan', kA[2], kA[3], p[ka] * R, 0); this.yayI = L.length - 7; } else if (k.kalkan && !o.silahsiz) ek('kalkan', kA[2] + 3, kA[3] + 3, g * .3 + p[ka] * R, u, gu ? .62 : .84); };
     // sıra: uzak kol, uzak bacak, yakın bacak, gövde, etek, baş, (kalkan), yakın kol. Atta kalkan sırtta, uzak bacak atın arkasında
     if (bin && k.kalkan) { const c = cos(g), s = sin(g), y = k.yay ? 17 : 27; ek('kalkan', hx - y * c - 20 * s, hy - y * s + 20 * c, g + (k.yay ? -.5 : .16), 1, .9); }
@@ -133,7 +141,7 @@ export class Kukla {
   }
   // yay kirişi: gerilmişken iki ucu yakın ele bağlanır, bırakılınca düzelir
   kiris(Z, x, y, C, I, kA, kO) {
-    const p = this.p, a = p[ka] * R, c = cos(a), s = sin(a), u = (X, Y) => this.dunya(kA[2] + X * c - Y * s, kA[3] + X * s + Y * c, x, y, p, []), A = u(-8.6, 28), B = u(-8.8, -20), g = this.gerik || 0, d = u(-9, 4), e = this.dunya(kO[2], kO[3], x, y, p, []), M = [d[0] + (e[0] - d[0]) * g, d[1] + (e[1] - d[1]) * g], q = this.P.ip, yn = this.yon;
+    const p = this.p, a = p[ka] * R, c = cos(a), s = sin(a), u = (X, Y) => this.dunya(kA[2] + X * c - Y * s, kA[3] + X * s + Y * c, x, y, p, []), q0 = this.ip, A = u(q0[0], q0[1]), B = u(q0[2], q0[3]), g = this.gerik || 0, d = u(q0[4], 4), e = this.dunya(kO[2], kO[3], x, y, p, []), M = [d[0] + (e[0] - d[0]) * g, d[1] + (e[1] - d[1]) * g], q = this.P.ip, yn = this.yon;
     for (const E of [A, B]) { const dx = E[0] - M[0], dy = E[1] - M[1], L = hypot(dx, dy) || 1; Z.isikli(q, dy / L, -dx / L, dx / 10, dy / 10, M[0], M[1], yn, I, 0, C); } this.kirisM = M;
   }
   /* pelerin: ipe dizili parçalar. zem: altına inemeyeceği yükseklik (yer ya da atın sağrısı); oraya değen kumaş yatar */

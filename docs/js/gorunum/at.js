@@ -1,6 +1,6 @@
 /* AT: yürüyüş (dört vuruş), tırıs (çapraz çiftler) ve dörtnal (arka-arka-ön-ön, sonra havada asılı an) hıza göre birbirine karışır.
    Bacak üç parça bükülür (diz, bilek, toynak), sırt ve boyun esner, kuyruk halka halka savrulur. Binici eyer ve üzengi yerini buradan alır. */
-import { egri, hermit, omurga, uzerinde, esnekCiz, yay, taban } from './esnek.js?v=f3c5561217';
+import { egri, hermit, omurga, uzerinde, esnekCiz, yay, taban } from './esnek.js?v=0beb30cf5c';
 const { cos, sin, abs, min, max, hypot, atan2, acos, PI, exp } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v, kar = (a, b, u) => a + (b - a) * u, yum = u => u * u * (3 - 2 * u), R = PI / 180;
 const GX = 90.2; // gövde ekleminin yerden yüksekliği
 // ayak bileği (fy) alt parçanın içindedir; tx toynağın orta yeri, b: diz-bilek boyu, e: o kemiğin resimdeki eğikliği
