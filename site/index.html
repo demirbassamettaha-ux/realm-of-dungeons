@@ -12,6 +12,7 @@
  <div class="solalan"></div>
  <div class="kunye"><div class="yuz"><img id="hYuz" src="g/s/s_yuz.webp" alt=""><b id="sv">1</b></div>
   <div class="cbk"><div class="cub can"><b id="canG"></b><b id="can"></b><span id="canY"></span></div><div class="cub en"><b id="en"></b></div><div class="alt2"><div class="cub xp"><b id="xp"></b></div><span class="altin"><i></i><span id="altin">0</span></span></div></div></div>
+ <button id="yetT" class="tas" aria-label="Yetenekler"><i id="yetTi"></i><b id="yetTn" hidden></b></button>
  <div class="gorev"><span id="gorev"></span></div>
  <button id="molaT" class="tas" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
  <div id="bey"><strong id="beyAd"></strong><div class="cub can"><b id="beyG"></b><b id="beyC"></b></div></div>
@@ -35,13 +36,16 @@
  <div class="kbil"><div class="kust"><img id="secVi" alt=""><h3 id="secAd"></h3><p id="secRol"></p><p id="secV"></p></div><div class="olc" id="secO"></div>
   <ul class="guc"><li><img id="secSi" alt=""><div><strong id="secSa"></strong><p id="secS"></p></div></li><li><img src="g/s/s_ozel.webp" alt=""><div><strong id="secGa"></strong><p id="secG"></p></div></li></ul>
   <div class="alt"><button id="secGeri" class="bt ik">Geri</button><button id="secOyna" class="bt">Oyna</button></div><button id="secYeni" class="bt ik kc">Baştan başla</button></div></div>
+<div id="yet" class="ekr"><div class="yust"><h2>Yetenekler</h2><p id="yetP" aria-live="polite"></p></div><div class="agac" id="yetA"></div>
+ <div class="kbil"><div class="yad"><i id="yetSi"></i><div><h3 id="yetAd"></h3><p id="yetK"></p></div></div><p id="yetY"></p><p id="yetN"></p>
+  <div class="alt"><button id="yetGeri" class="bt ik">Geri</button><button id="yetAl" class="bt">Öğren</button></div><button id="yetS" class="bt ik kc"></button></div></div>
 <div id="mola" class="ekr"><div class="pnl"><h2>Duraklatıldı</h2>
  <div class="ayr"><label for="a_ses">Ses</label><input type="range" id="a_ses" min="0" max="100" step="5"><label for="a_muzik">Müzik</label><input type="range" id="a_muzik" min="0" max="100" step="5">
   <span>Grafik</span><div class="sec" id="a_gr"><button data-v="-1">Otomatik</button><button data-v="0">Düşük</button><button data-v="1">Orta</button><button data-v="2">Yüksek</button><button data-v="3">Destansı</button></div>
   <span>Sarsıntı</span><div class="sec" id="a_sar"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div><span>FPS göster</span><div class="sec" id="a_fps"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div></div>
  <details class="pc" id="tusD"><summary>Tuşları değiştir</summary><p>Değiştirmek istediğin tuşa tıkla, sonra yeni tuşa ya da fare düğmesine bas. Vazgeçmek için Esc.</p><div class="tus" id="a_tus"></div><button id="tusSifir" class="bt ik kc">Varsayılana dön</button></details>
- <details><summary>Nasıl dövüşülür?</summary><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın. Okçu aşağı ok saçar.</li><li id="yardS"></li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç.</li><li>Öfke dolunca özel güç açılır.</li></ul></details>
- <div class="alt"><button id="kahrM" class="bt ik">Kahraman değiştir</button><button id="basaDon" class="bt ik">Bölgenin başına dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
+ <details><summary>Nasıl dövüşülür?</summary><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın. Okçu aşağı ok saçar.</li><li id="yardS"></li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç.</li><li>Öfke dolunca özel güç açılır.</li><li>Her seviyede bir yetenek puanı kazanırsın. Yetenekler ekranını Y tuşu ya da sağ üstteki simge açar.</li></ul></details>
+ <div class="alt"><button id="yetM" class="bt ik">Yetenekler</button><button id="kahrM" class="bt ik">Kahraman değiştir</button><button id="basaDon" class="bt ik">Bölgenin başına dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
 <div id="perde"><strong id="perdeY"></strong></div>
 <div id="yukle"><h1>Realm <small>of</small> Dungeons</h1><div class="cub"><b id="dolum"></b></div><p id="yukYazi">Meşaleler yakılıyor…</p></div>
 <script type="module" src="js/ana.js"></script>

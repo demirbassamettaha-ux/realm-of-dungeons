@@ -1,9 +1,9 @@
-// Oyun mantığını ekransız dener: node araclar/dene_mantik.mjs [sınıf] (basit bot 3 tohumla bölgeyi oynar; 1, 2 ve 3. görevlerin sayacı da burada denenir)
+// Oyun mantığını ekransız dener: node araclar/dene_mantik.mjs [sınıf] [tam] (tam: bütün yetenekler açık; basit bot 3 tohumla bölgeyi oynar; 1, 2 ve 3. görevlerin sayacı da burada denenir)
 import fs from 'fs';import {dunyaKur} from '../site/js/mantik/dunya.js';const K=new URL('../site/veri/',import.meta.url).pathname,j=a=>JSON.parse(fs.readFileSync(K+a+'.json'));
-const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar'),gorevler:j('gorevler')},B=j('bolge/orman');
+const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar'),gorevler:j('gorevler'),yetenekler:j('yetenekler')},B=j('bolge/orman');
 // basit bot: sağa yürür, yakındaki düşmana vurur, arada kalkan/atılma/zıplama
 const SN=process.argv[2]||'savasci',UZ={nisanci:430,buyucu:430}[SN]||95;
-for(const T of [1,2,3]){const D=dunyaKur(B,veri,T),b=D.oyuncuEkle(SN,undefined,{gorev:{no:T-1,hal:'aktif',say:0}});const ol={};let nan=0,ts=0,r=T*7919;const R=()=>(r=(r*1103515245+12345)&0x7fffffff)/0x7fffffff;let k=0,sure=0,takx=0,tak=0,enk=0;const t0=process.hrtime.bigint();
+for(const T of [1,2,3]){const D=dunyaKur(B,veri,T),b=D.oyuncuEkle(SN,undefined,{gorev:{no:T-1,hal:'aktif',say:0},...process.argv[3]=='tam'?{sv:25,yet:[3,2,2,1,3,2,2,1,3,2,2,1]}:{}});const ol={};let nan=0,ts=0,r=T*7919;const R=()=>(r=(r*1103515245+12345)&0x7fffffff)/0x7fffffff;let k=0,sure=0,takx=0,tak=0,enk=0;const t0=process.hrtime.bigint();
  for(let i=0;i<60*60*6;i++){if(sure--<=0){const y=D.dusmanlar.filter(e=>e.can>0&&Math.abs(e.x-b.x)<(UZ>95?640:420)).sort((a,c)=>Math.abs(a.x-b.x)-Math.abs(c.x-b.x))[0];k=0;sure=6;if(y){const dx=y.x-b.x;if(Math.abs(dx)>UZ)k=dx>0?2:1;else{const z=R();k=(dx>0?2:1);if(z<.62)k|=32;else if(z<.72)k|=36;else if(z<.86)k=128;else if(z<.94)k|=64;else k=256;sure=z>.72&&z<.86?22:3}if(b.x==takx&&R()<.1)k|=16}else{k=2;if(Math.abs(b.x-takx)<1&&i%36<18)k|=16}takx=b.x}else if(k&(32|64|256)&&sure<1)k&=~(32|64|256);
   D.adim([k]);for(const o of D.olay){ol[o.t]=(ol[o.t]||0)+1}enk=Math.max(enk,b.kombo||0);if(!Number.isFinite(b.x+b.y+b.vx+b.vy)||D.dusmanlar.some(e=>!Number.isFinite(e.x+e.y)))nan++;if(D.arena.hal=='bitti'){ts=i/60;break}}
  console.log(SN,T,'x',b.x|0,'arena',D.arena.hal,'sn',ts,'can',b.can|0,'sv',b.sv,'xp',b.xp,'altin',b.altin,'gorev',JSON.stringify(b.gorev),'öl',D.say.olen,'enkombo',enk,'nan',nan,'ms',Number(process.hrtime.bigint()-t0)/1e6|0,JSON.stringify(ol))}

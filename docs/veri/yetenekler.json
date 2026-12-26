@@ -1,0 +1,97 @@
+{"gerek":[0,2,4,6],"agac":{
+"savasci":[
+{"ad":"Kılıç","dugum":[
+  {"ad":"Keskin çelik","yazi":"Bütün vuruşların kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Geniş savuruş","yazi":"Kılıcın kademe başına %10 daha uzağa yetişir.","en":2,"et":[["saldiri.*.kutu","%",10]]},
+  {"ad":"Kanayan yara","yazi":"Üçüncü vuruş düşmanı 3 saniye kanatır. İkinci kademede daha çok kanatır.","en":2,"et":[["saldiri.v3.yak","r",[{"tur":"kan","hasar":4,"sure":3},{"tur":"kan","hasar":7,"sure":3}]],["saldiri.h2.yak","r",[{"tur":"kan","hasar":4,"sure":3},{"tur":"kan","hasar":7,"sure":3}]]]},
+  {"ad":"Çelik dalga","yazi":"Üçüncü vuruş, önündeki herkesi biçip geçen bir dalga yollar.","en":1,"et":[["saldiri.v3.dalga","=",{"hasar":20,"itme":[220,120],"don":0.03,"sers":0.4,"guc":2,"mermi":{"tur":"dalga","x":70,"y":62,"hiz":820,"cekim":0,"omur":0.5,"del":9,"sabit":1}}]]}]},
+{"ad":"Kalkan","dugum":[
+  {"ad":"Sağlam duruş","yazi":"Canın kademe başına %7 artar.","en":3,"et":[["ek.canK","+",0.07]]},
+  {"ad":"Demir kol","yazi":"Kalkanın kademe başına %25 daha çok dayanır ve çabuk toparlar.","en":2,"et":[["kalkan.dayan","%",25],["kalkan.dolum","%",25]]},
+  {"ad":"Kalkan hücumu","yazi":"Atılırken çarptığın düşmanı yere devirir. İkinci kademe daha sert çarpar.","en":2,"et":[["saldiri.atilV","r",[{"kutu":[-24,0,92,116],"hasar":14,"itme":[330,240],"don":0.04,"sers":0.6,"guc":3},{"kutu":[-24,0,92,116],"hasar":26,"itme":[420,300],"don":0.05,"sers":0.7,"guc":4}]]]},
+  {"ad":"Karşı darbe","yazi":"Tam zamanında savuşturunca kalkandan bir şok dalgası yayılır, çevrendeki herkes savrulur.","en":1,"et":[["ek.savDalga","=",{"r":250,"hasar":38,"itme":[420,320],"don":0.08,"sers":0.7,"guc":4,"olay":"ez"}]]}]},
+{"ad":"Öfke","dugum":[
+  {"ad":"Kızışan kan","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Ağır sarsıntı","yazi":"Yer sarsıntısı kademe başına %20 güçlenir, %10 genişler.","en":2,"et":[["saldiri.ozel.hasar","%",20],["saldiri.ozel.kutu","%",10]]},
+  {"ad":"Zafer tadı","yazi":"Düşürdüğün her düşman canının %3 kadarını geri verir.","en":2,"et":[["ek.oldurCan","+",0.03]]},
+  {"ad":"Artçı sarsıntı","yazi":"Yer sarsıntısının ardından yer iki kez daha sarsılır.","en":1,"et":[["saldiri.ozel.art","=",[{"t":0.38,"x":0,"r":300,"olay":"ez","s":{"hasar":24,"itme":[200,380],"don":0.05,"sers":0.6,"guc":3,"oz":1}},{"t":0.76,"x":0,"r":380,"olay":"patla","s":{"hasar":34,"itme":[420,420],"don":0.07,"sers":0.7,"guc":4,"oz":1}}]]]}]}],
+"nisanci":[
+{"ad":"Yay","dugum":[
+  {"ad":"Gergin kiriş","yazi":"Bütün okların kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Delici uç","yazi":"Okların kademe başına bir düşman daha deler.","en":2,"et":[["saldiri.*.mermi.del","+",1]]},
+  {"ad":"Alevli ok","yazi":"Üçüncü ok düşmanı tutuşturur. İkinci kademede daha uzun yakar.","en":2,"et":[["saldiri.v3.yak","r",[{"tur":"ates","hasar":5,"sure":2.5},{"tur":"ates","hasar":7,"sure":4}]]]},
+  {"ad":"Çift ok","yazi":"Her atışta yaydan iki ok birden çıkar.","en":1,"et":[["saldiri.v1.mermi.aci","=",[-1.2,3.4]],["saldiri.v2.mermi.aci","=",[-1.2,3.4]],["saldiri.h1.mermi.aci","=",[-1.2,3.4]],["saldiri.h2.mermi.aci","=",[-1.2,3.4]],["saldiri.v1.hasar","%",-30],["saldiri.v2.hasar","%",-30],["saldiri.h1.hasar","%",-30],["saldiri.h2.hasar","%",-30]]}]},
+{"ad":"Çeviklik","dugum":[
+  {"ad":"Tilki ayağı","yazi":"Kademe başına koşun %4 hızlanır, canın %4 artar.","en":3,"et":[["hiz","%",4],["ek.canK","+",0.04]]},
+  {"ad":"Çabuk takla","yazi":"Geri takla kademe başına %20 daha çabuk hazır olur.","en":2,"et":[["savun.bekle","%",-20]]},
+  {"ad":"Saçma oklar","yazi":"Geri takla kademe başına bir ok daha atar.","en":2,"et":[["saldiri.geri.mermi.aci","r",[[0,9],[-8,0,9]]]]},
+  {"ad":"Patlayan ok","yazi":"Geri taklada attığın oklar çarptığı yerde patlar.","en":1,"et":[["saldiri.geri.mermi.alan","=",92],["saldiri.geri.mermi.tur","=","patlar"],["saldiri.geri.guc","=",3],["saldiri.geri.itme","=",[320,300]]]}]},
+{"ad":"Ok yağmuru","dugum":[
+  {"ad":"Avcı sabrı","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Sağanak","yazi":"Ok yağmuru kademe başına 5 ok daha indirir.","en":2,"et":[["saldiri.ozel.yagmur.n","+",5]]},
+  {"ad":"Şahin gözü","yazi":"Ağır vuruş şansın kademe başına %6 artar.","en":2,"et":[["ek.kritik","+",0.06]]},
+  {"ad":"Ateş yağmuru","yazi":"Yağan her ok alev alır, çarptığını yakar.","en":1,"et":[["saldiri.ozel.yagmur.s.yak","=",{"tur":"ates","hasar":6,"sure":3}],["saldiri.ozel.yagmur.s.mermi.alev","=",1]]}]}],
+"buyucu":[
+{"ad":"Kristal","dugum":[
+  {"ad":"Saf kristal","yazi":"Bütün büyülerin kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Arayan büyü","yazi":"Büyü topların düşmana doğru kıvrılır. İkinci kademede daha keskin döner.","en":2,"et":[["saldiri.v1.mermi.gudum","+",2.4],["saldiri.v2.mermi.gudum","+",2.4],["saldiri.v3.mermi.gudum","+",2.4],["saldiri.h1.mermi.gudum","+",2.4],["saldiri.h2.mermi.gudum","+",2.4]]},
+  {"ad":"Büyük patlama","yazi":"Üçüncü büyünün patlaması kademe başına %22 genişler ve güçlenir.","en":2,"et":[["saldiri.v3.mermi.alan","%",22],["saldiri.v3.hasar","%",14]]},
+  {"ad":"Zincir şimşek","yazi":"Büyü topların çarptığı düşmandan iki düşmana daha sıçrar.","en":1,"et":[["saldiri.v1.sicra","=",2],["saldiri.v2.sicra","=",2],["saldiri.h1.sicra","=",2],["saldiri.h2.sicra","=",2]]}]},
+{"ad":"Buz ve küre","dugum":[
+  {"ad":"Dingin zihin","yazi":"Kademe başına canın %5, kürenin gücü %15 artar.","en":3,"et":[["ek.canK","+",0.05],["kalkan.dayan","%",15]]},
+  {"ad":"Buz dokunuşu","yazi":"Büyü topların düşmanı dondurup yavaşlatır. Kademe başına 1,2 saniye sürer.","en":2,"et":[["saldiri.v1.yavas","+",1.2],["saldiri.v2.yavas","+",1.2],["saldiri.h1.yavas","+",1.2],["saldiri.h2.yavas","+",1.2],["saldiri.yukari.yavas","+",1.2]]},
+  {"ad":"Buz izi","yazi":"Atıldığın yerde buz patlar, yakındakiler yavaşlar. İkinci kademe daha güçlü.","en":2,"et":[["ek.atilPatla","r",[{"r":130,"hasar":14,"itme":[200,160],"don":0.03,"sers":0.5,"guc":2,"yavas":2,"olay":"buz"},{"r":165,"hasar":26,"itme":[260,220],"don":0.04,"sers":0.6,"guc":3,"yavas":3,"olay":"buz"}]]]},
+  {"ad":"Ayna küre","yazi":"Küreye çarpan ok atana geri döner, küreye vuran düşman donar.","en":1,"et":[["ek.ayna","=",2.5]]}]},
+{"ad":"Fırtına","dugum":[
+  {"ad":"Kabaran fırtına","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Sık yıldırım","yazi":"Fırtınaya kademe başına 3 yıldırım daha eklenir.","en":2,"et":[["saldiri.ozel.yildirim.n","+",3]]},
+  {"ad":"Kıvılcım mirası","yazi":"Düşürdüğün düşmandan kademe başına bir düşmana şimşek sıçrar.","en":2,"et":[["ek.oldurSimsek","+",1]]},
+  {"ad":"Göğün öfkesi","yazi":"Fırtına, bulunduğun yere inen dev bir yıldırımla biter.","en":1,"et":[["saldiri.ozel.art","=",[{"t":1.02,"x":150,"r":250,"olay":"devYildirim","s":{"hasar":95,"itme":[480,480],"don":0.12,"sers":0.9,"guc":5,"oz":1}}]]]}]}],
+"suikastci":[
+{"ad":"Hançer","dugum":[
+  {"ad":"Bilenmiş ağız","yazi":"Bütün vuruşların kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Ölümcül nokta","yazi":"Ağır vuruş şansın kademe başına %6 artar.","en":2,"et":[["ek.kritik","+",0.06]]},
+  {"ad":"Zehirli ağız","yazi":"Üçüncü ve dördüncü vuruş düşmanı zehirler. İkinci kademede zehir ağırlaşır.","en":2,"et":[["saldiri.v3.yak","r",[{"tur":"zehir","hasar":4,"sure":4},{"tur":"zehir","hasar":6,"sure":5}]],["saldiri.v4.yak","r",[{"tur":"zehir","hasar":4,"sure":4},{"tur":"zehir","hasar":6,"sure":5}]],["saldiri.h2.yak","r",[{"tur":"zehir","hasar":4,"sure":4},{"tur":"zehir","hasar":6,"sure":5}]]]},
+  {"ad":"Hançer yağdır","yazi":"Dördüncü vuruşta ileriye üç hançer fırlatırsın.","en":1,"et":[["saldiri.v4.dalga","=",{"hasar":13,"itme":[120,60],"don":0.03,"sers":0.35,"guc":1,"mermi":{"tur":"hancer","x":60,"y":74,"hiz":1150,"cekim":120,"omur":0.6,"del":1,"aci":[-5,2,9],"sabit":1}}]]}]},
+{"ad":"Gölge","dugum":[
+  {"ad":"Hafif adım","yazi":"Kademe başına koşun %4 hızlanır, canın %4 artar.","en":3,"et":[["hiz","%",4],["ek.canK","+",0.04]]},
+  {"ad":"Gölge ustası","yazi":"Gölge adımı kademe başına %20 daha çabuk hazır olur.","en":2,"et":[["savun.bekle","%",-20]]},
+  {"ad":"Rüzgâr kesiği","yazi":"Atılırken içinden geçtiğin düşmanı biçersin. İkinci kademe daha derin keser.","en":2,"et":[["saldiri.atilV","r",[{"kutu":[-34,0,96,112],"hasar":12,"itme":[40,0],"don":0.02,"sers":0.4,"guc":1},{"kutu":[-34,0,96,112],"hasar":20,"itme":[40,0],"don":0.02,"sers":0.5,"guc":2,"yak":{"tur":"kan","hasar":4,"sure":2}}]]]},
+  {"ad":"İz bırakmaz","yazi":"Bir düşmanı düşürünce Gölge adımı hemen hazır olur ve sıradaki vuruşun keskinleşir.","en":1,"et":[["ek.oldurTaze","=",2.5]]}]},
+{"ad":"Gölge dansı","dugum":[
+  {"ad":"Soğuk kan","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Çevik dans","yazi":"Gölge dansında kademe başına %14 daha sık vurursun.","en":2,"et":[["saldiri.ozel.tekrar","%",-12]]},
+  {"ad":"Kan borcu","yazi":"Her ağır vuruş canının %2 kadarını geri verir.","en":2,"et":[["ek.krCan","+",0.02]]},
+  {"ad":"Son perde","yazi":"Dans biterken dokunduğun herkes aynı anda bir kez daha biçilir.","en":1,"et":[["saldiri.ozel.art","=",[{"t":0.9,"x":0,"takip":1,"r":450,"olay":"sonPerde","s":{"hasar":48,"itme":[260,340],"don":0.1,"sers":0.8,"guc":4,"oz":1}}]]]}]}],
+"barbar":[
+{"ad":"Balta","dugum":[
+  {"ad":"Ağır kol","yazi":"Bütün vuruşların kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Kemik kıran","yazi":"Zırhlı düşmanları kademe başına %30 daha çabuk sarsarsın.","en":2,"et":[["ek.zirhK","+",0.3]]},
+  {"ad":"Kanlı ağız","yazi":"Verdiğin hasarın kademe başına %4 kadarı sana can olur.","en":2,"et":[["ek.emme","+",0.04]]},
+  {"ad":"Toprak yaran","yazi":"Üçüncü vuruş yeri ileriye doğru boydan boya yarar.","en":1,"et":[["saldiri.v3.art","=",[{"t":0.03,"x":190,"r":56,"olay":"yarik","s":{"hasar":17,"itme":[120,330],"don":0.03,"sers":0.5,"guc":3}},{"t":0.1,"x":274,"r":56,"olay":"yarik","s":{"hasar":17,"itme":[120,330],"don":0.03,"sers":0.5,"guc":3}},{"t":0.17,"x":358,"r":56,"olay":"yarik","s":{"hasar":17,"itme":[120,330],"don":0.03,"sers":0.5,"guc":3}},{"t":0.24000000000000002,"x":442,"r":56,"olay":"yarik","s":{"hasar":17,"itme":[120,330],"don":0.03,"sers":0.5,"guc":3}},{"t":0.31000000000000005,"x":526,"r":56,"olay":"yarik","s":{"hasar":17,"itme":[120,330],"don":0.03,"sers":0.5,"guc":3}}]]]}]},
+{"ad":"Nara","dugum":[
+  {"ad":"Kalın deri","yazi":"Canın kademe başına %7 artar.","en":3,"et":[["ek.canK","+",0.07]]},
+  {"ad":"Uzun öfke","yazi":"Naranın verdiği öfke kademe başına 1,5 saniye uzar.","en":2,"et":[["savun.ofke","+",1.5]]},
+  {"ad":"Korku salan","yazi":"Nara kademe başına %18 geniş duyulur ve iki kat hasar verir.","en":2,"et":[["saldiri.kukre.kutu","%",18],["saldiri.kukre.hasar","%",100]]},
+  {"ad":"Ölüme meydan","yazi":"Ölümcül darbede ayakta kalır ve öfkelenirsin. Dakikada bir olur.","en":1,"et":[["ek.sonNefes","=",{"bekle":60,"can":0.2,"ofke":6}]]}]},
+{"ad":"Kasırga","dugum":[
+  {"ad":"Kan kokusu","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Hızlı dönüş","yazi":"Kasırga kademe başına %13 daha sık vurur.","en":2,"et":[["saldiri.ozel.tekrar","%",-11]]},
+  {"ad":"Girdap","yazi":"Kasırga çevredeki düşmanları içine çeker. İkinci kademe daha uzaktan çeker.","en":2,"et":[["saldiri.ozel.cek","r",[260,380]]]},
+  {"ad":"Fırtınanın sonu","yazi":"Kasırga biterken yer patlar, herkes havaya uçar.","en":1,"et":[["saldiri.ozel.art","=",[{"t":1.36,"x":0,"takip":1,"r":290,"olay":"patla","s":{"hasar":58,"itme":[420,620],"don":0.12,"sers":0.9,"guc":5,"oz":1}}]]]}]}],
+"paladin":[
+{"ad":"Çekiç","dugum":[
+  {"ad":"Kutlu çekiç","yazi":"Bütün vuruşların kademe başına %7 güçlenir.","en":3,"et":[["saldiri.*.hasar","%",7]]},
+  {"ad":"Kutsal ateş","yazi":"Üçüncü vuruş düşmanı kutsal ateşle yakar. İkinci kademede daha uzun sürer.","en":2,"et":[["saldiri.v3.yak","r",[{"tur":"isik","hasar":5,"sure":3},{"tur":"isik","hasar":7,"sure":4}]],["saldiri.dalis.yak","r",[{"tur":"isik","hasar":5,"sure":3},{"tur":"isik","hasar":7,"sure":4}]]]},
+  {"ad":"Son hüküm","yazi":"Canı üçte birin altına inen düşmana kademe başına %20 fazla vurursun.","en":2,"et":[["ek.infaz","+",0.2]]},
+  {"ad":"Gök çekici","yazi":"Üçüncü vuruşta çekicin değdiği yere gökten ışık iner.","en":1,"et":[["saldiri.v3.art","=",[{"t":0.16,"x":120,"r":105,"olay":"isikSutun","s":{"hasar":30,"itme":[80,420],"don":0.06,"sers":0.6,"guc":3}}]]]}]},
+{"ad":"Kutsal kalkan","dugum":[
+  {"ad":"İnanç","yazi":"Canın kademe başına %7 artar.","en":3,"et":[["ek.canK","+",0.07]]},
+  {"ad":"Sarsılmaz","yazi":"Kalkanın kademe başına %22 daha çok dayanır ve çabuk toparlar.","en":2,"et":[["kalkan.dayan","%",22],["kalkan.dolum","%",22]]},
+  {"ad":"Yakan kalkan","yazi":"Kalkanına vuran düşman kendi canından olur. İkinci kademe iki kat yakar.","en":2,"et":[["ek.diken","+",11]]},
+  {"ad":"İlahi koruma","yazi":"Ölümcül darbede ışık seni ayağa kaldırır, canının %40 kadarı döner. Dakikada bir olur.","en":1,"et":[["ek.sonNefes","=",{"bekle":60,"can":0.4}]]}]},
+{"ad":"Işık","dugum":[
+  {"ad":"Dua","yazi":"Öfken kademe başına %12 daha hızlı dolar.","en":3,"et":[["ek.enerji","+",0.12]]},
+  {"ad":"Şifalı ışık","yazi":"Kutsal ışık kademe başına %8 daha çok can verir.","en":2,"et":[["saldiri.ozel.sifa","+",0.08]]},
+  {"ad":"Kor bereketi","yazi":"Topladığın her kor kademe başına 3 can daha verir.","en":2,"et":[["ek.korCan","+",3]]},
+  {"ad":"Kutsal toprak","yazi":"Kutsal ışığın indiği yer 6 saniye parlar: düşmanı yakar, dostlara can verir.","en":1,"et":[["saldiri.ozel.art","=",[{"t":1,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}},{"t":2,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}},{"t":3,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}},{"t":4,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}},{"t":5,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}},{"t":6,"x":0,"r":210,"olay":"toprak","sifa":0.04,"s":{"hasar":11,"itme":[0,0],"don":0,"sers":0.2,"guc":1,"oz":1}}]]]}]}]}}

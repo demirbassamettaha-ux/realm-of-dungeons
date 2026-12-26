@@ -1,5 +1,5 @@
 /* KANATLI GÖZ: gövde ve esneyen iki kanat. Kukla ile aynı arayüzü sunar, oynanışa karışmaz. Ölünce CesetGoz olarak yuvarlanır. */
-import { omurga, esnekCiz, yay } from './esnek.js?v=8f5ff6806d';
+import { omurga, esnekCiz, yay } from './esnek.js?v=f3c5561217';
 const { cos, sin, max, min, exp, abs, PI } = Math;
 export class Goz {
   constructor(tur, P) { this.tur = tur; this.i = { golge: 46 }; this.P = {}; for (const k in P) if (k.startsWith('ey_')) this.P[k.slice(3)] = P[k]; this.p = new Float32Array(1); this.izL = []; this.parla = this.kizar = 0; this.yon = 1; this.sx = 1; this.don = 0; this.faz = Math.random() * 6; this.a = 0; this.cirp = 1; this.adim = 0; this.kiz = 0; this.Ye = [0, 0]; this.Yb = [0, 0]; this.Yd = [0, 0]; this.O = { X: [], Y: [] }; this.O2 = { X: [], Y: [] }; }

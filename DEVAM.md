@@ -78,7 +78,8 @@ Oyun "Kuzgun Limanı"nda başlar: Reis Halvar üç görev verir, ağıldaki ata 
 | Paladin | çok dayanıklı kalkan | düşmanı yakan, can veren ışık |
 
 Sınıf "Kahramanını seç" ekranından seçilir (ilk açılışta, başlıkta ve Duraklat'ta). Her kahramanın seviyesi, altını, görevi ve yeri ayrı kaydedilir. Oyundaki Paladin çekiç taşır (`silahlar` resmi), seçim resminde kılıç var (`siniflar` resmi böyle).
-**Sıradaki iş:** Kullanıcının sınıflar hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Sonra: yetenek ağacı; gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
+**Yetenek ağacı var:** her sınıfta 3 dal, dal başına 4 yetenek (en son olan "usta" yetenek dövüşü değiştirir), toplam 72. Her seviye 1 puan verir; bütün ağaç 24 puan, yani 25. seviyede dolar. Bir dalın 2., 3. ve 4. yeteneği o dala 2, 4, 6 puan verilince açılır. Ekran sağ üstteki simgeyle, Y tuşuyla ya da Duraklat'tan açılır; oyun o sırada durur. Puanları geri almak puan başına 10 altın ister (altının ilk kullanımı). Eski kayıtlar puanlarını seviyesine göre kendiliğinden alır.
+**Sıradaki iş:** Kullanıcının sınıflar ve yetenekler hakkındaki yorumunu ve A13'teki FPS'i al (Duraklat > FPS göster). Yetenek gücü 25. seviyede botla denendi (arena 36-67 sn); düşmanlar sabit seviyede olduğu için yüksek seviyede oyun kolay, yeni bölgelerde düşman seviyesi gerekecek. Sonra: gerçekçi reis, at ve liman resmi gelirse onları değiştirmek; yıkık kapının ardında zindan ve boss, eşya düşmesi, envanter, altının harcanacağı yer.
 **Ders:** Yeni görsel, kullanıcının verdiği resimlerin tarzında olmalı; koddan 3B görsel üretmeye dönme.
 
 **Ders (animasyon):** Kılıç yürürken ve koşarken hep öne bakar, asla ters dönmez. Sağa sola dönerken karakteri inceltme veya çömeltme, küçülmüş görünüyor; dönüş tek karede olur. Tek kareye bakıp karar verme: art arda kareleri şerit yapıp bak. Ceset yalnız görüntüdür, mantığı etkilemez. Ragdoll'da eklem düzeltmesi iki yana kütleye göre paylaştırılmazsa ceset kendiliğinden fırlar; yere değme sınaması platformun altındaki uzvu yukarı ışınlamamalı.
@@ -90,21 +91,25 @@ Sınıf "Kahramanını seç" ekranından seçilir (ilk açılışta, başlıkta 
 ### Dosyalar
 | Yer | İş |
 |---|---|
-| `site/js/mantik/` | Saf oyun mantığı: `dunya.js` (oyuncu, düşman, arena, at, kişi, kapı, seviye, görev, kayıt özeti, olay listesi), `alan.js` (zemin, platform), `rasgele.js` (tohumlu). Ekranı, sesi, ağı bilmez; online'a hazır: her oyuncunun girdisi tek sayı (tuş maskesi) |
+| `site/js/mantik/` | Saf oyun mantığı: `dunya.js` (oyuncu, düşman, arena, at, kişi, kapı, seviye, görev, kayıt özeti, olay listesi), `alan.js` (zemin, platform), `rasgele.js` (tohumlu), `yetenek.js` (ağaç kuralları, sınıf verisine işleme). Ekranı, sesi, ağı bilmez; online'a hazır: her oyuncunun girdisi tek sayı (tuş maskesi) |
 | `site/js/gorunum/` | `sahne.js` (kamera, katmanlar, ışık, olaydan efekte), `kukla.js` (iskelet, yaylar, biniş duruşu, pelerin, kılıç izi), `ceset.js` (ragdoll), `esnek.js` (eğri, yay ve bükülen parça yardımcıları), `at.js` (dört bacaklı at: yürüyüş, tırıs, dörtnal, atlayış), `goz.js` (uçan göz ve cesedi), `hareket.js` (animasyon kareleri; kılıç açısı 0 yukarı, −90 ileri), `efekt.js` |
 | `site/js/cizici.js` | WebGL2 toplu çizici, karede 30-40 çağrı |
 | `site/js/ses.js` | Bütün efektler ve müzik kodla üretilir, ses dosyası yok |
 | `site/js/girdi.js`, `ana.js`, `index.html`, `stil.css` | Klavye, dokunmatik, oyun kolu; döngü, göstergeler, ayarlar |
-| `site/veri/` | Sınıf, düşman, görev (`gorevler.json`) ve bölge (`bolge/kasaba.json`, `orman.json`) verileri. `parcalar.json` üretilir, elle değiştirilmez |
+| `site/js/yetenek_ekran.js` | Yetenekler ekranı (yatayda dallar satır, dikeyde sütun) |
+| `site/veri/` | Sınıf, düşman, yetenek (`yetenekler.json`), görev (`gorevler.json`) ve bölge (`bolge/kasaba.json`, `orman.json`) verileri. `parcalar.json` üretilir, elle değiştirilmez |
 | `araclar/kaynak/` | Kullanıcının resimleri. Kullanılanlar: `siniflar, silahlar, goblinler, goz, orman`, ayrıca eski `liman`, `at`, `reis`. `b_*` büyütülmüş, `a_*` kenar maskesi. Eski kale ve iskelet resimleri kullanılmıyor |
-| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `orman.py` orman parçaları, zemin, gökyüzü; `cevre.py` ortak yardımcılar. `kasaba.py` liman parçaları, reis, yüzler. Öbür beş sınıf `kesim.SINIF` içinde, her biri ayrı `g/k_*.webp` atlasıdır ve yalnız seçilince yüklenir; simgeler ve seçim resimleri `simge` ile çıkar (`g/s/<önek>_yuz|vur|sav|boy`). Üretmek için: `python3 araclar/ciz/paket.py kar sinif kasaba orman` (yalnız değişen de yazılabilir). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
+| `araclar/ciz/` | `kesim.py` karakter parçaları (çokgen ve eklem noktaları), `orman.py` orman parçaları, zemin, gökyüzü; `cevre.py` ortak yardımcılar. `kasaba.py` liman parçaları, reis, yüzler. Öbür beş sınıf `kesim.SINIF` içinde, her biri ayrı `g/k_*.webp` atlasıdır ve yalnız seçilince yüklenir; simgeler ve seçim resimleri `simge` ile çıkar (`g/s/<önek>_yuz|vur|sav|boy`). Üretmek için: `python3 araclar/ciz/paket.py kar sinif kasaba orman` (yalnız değişen de yazılabilir). `yetenek.py` yetenek simgeleri (`g/s/yet_<önek>.webp`, resimlerden kesit ve fırça darbesi gibi mat işaret; parlak düz çizgi neon duruyor, yapma). `arka.cjs` sis, alev, duman. `arac/` yeni resim büyütme ve maske çıkarma (modeller depoda değil) |
 
 ### Deneme ve yayın
-- `node araclar/dene_mantik.mjs [sınıf]`: ekransız, bot bölgeyi oynar.
+- `node araclar/dene_mantik.mjs [sınıf] [tam]`: ekransız, bot bölgeyi oynar; `tam` bütün yetenekleri açar.
+- `node araclar/dene_yetenek.mjs`: her yeteneğin etkisini, kuralları ve kaydı ekransız sınar.
 - `node araclar/dene.cjs <çıktı klasörü> <senaryo.js>`: tarayıcıda dener, resim çeker. `TEL=1` telefon, `DIK=1` dik ekran, `KLASOR=docs` yayın sürümü. Sayfada `ROD` deneme kapısı var.
 - `python3 araclar/site_yap.py`: `site/` → `docs/`, sürüm damgası. Sonra `main`e gönder. `docs/` elle değiştirilmez.
 
 ### Teknik kurallar
+- Yetenek: `yetenekler.json` içinde `et: [[yol, işlem, değer]]`. İşlem `%` kademe başına yüzde, `+` ekle, `=` koy, `r` kademeye göre seç; yolda `*` hepsi. `sinifYap` sınıf verisinin oyuncuya özel kopyasını kurar, dövüş kodu yalnız `p.s` okur (genel etkiler `p.s.ek`). Vuruşa eklenebilenler: `yak` (yanma, zehir, kanama, ışık), `yavas`, `sicra` (zincir şimşek), `dalga` (ek mermi), `art` (ardından gelen alan etkisi), `cek`; mermiye `gudum`, `del`, `aci`, `alan`. Kayıtta `yet` 12 sayılık listedir; bozuksa ya da puanı aşıyorsa sıfırlanır. Düğüm sırasını değiştirme, eski kayıtlar kayar.
+- `E.halka` son değeri verilmezse dik, dolu balon gibi görünür; yerdeki halkalar için .24-.3 ver.
 - Sınıf verisi `siniflar.json`: `saldiri` içinde `mermi`, `sutun`, `yagmur`, `yildirim`, `sifa`, `golge`, `tekrar`, `yuru` alanları vuruşun türünü söyler; `savun.tur` kalkan, geri, golge ya da kukre. İskelet ve duruşlar `hareket.js` içindeki `ISKELET` ve `D/H` tablolarında: `ikiel` iki elle tutar, `cift` ikinci hançer, `yay` kiriş ve ok, `cuppe` etek.
 - Resimde alevi olan eşyanın alev yeri `parcalar.json` içindeki `alev` listesine kendiliğinden yazılır. Parça adları bütün atlaslarda tek olmalı (`kaya1` çakışmıştı, ormanınki `okaya1`).
 - Ağaç, dal ve gövde tepeleri yumuşak silinir; yoksa dik ekranda düz kesik görünür. Aynı dalı aynalayıp yan yana koyma, yüz gibi duruyor.
