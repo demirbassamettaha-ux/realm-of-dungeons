@@ -4,18 +4,19 @@
 <meta name="theme-color" content="#0c0d15"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Karanlık fantezi dünyasında yandan görünüşlü aksiyon oyunu">
 <title>Realm of Dungeons</title>
-<link rel="icon" href="g/s/s_yuz.webp?v=0beb30cf5c"><link rel="preload" href="f/grenze-gotisch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=0beb30cf5c"></head>
+<link rel="icon" href="g/s/s_yuz.webp?v=88d7f38e45"><link rel="preload" href="f/grenze-gotisch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=88d7f38e45"></head>
 <body data-ekran="yukle">
 <canvas id="oyun"></canvas>
 <div id="hud">
  <div class="solalan"></div>
- <div class="kunye"><div class="yuz"><img id="hYuz" src="g/s/s_yuz.webp?v=0beb30cf5c" alt=""><b id="sv">1</b></div>
+ <div class="kunye"><div class="yuz"><img id="hYuz" src="g/s/s_yuz.webp?v=88d7f38e45" alt=""><b id="sv">1</b></div>
   <div class="cbk"><div class="cub can"><b id="canG"></b><b id="can"></b><span id="canY"></span></div><div class="cub en"><b id="en"></b></div><div class="alt2"><div class="cub xp"><b id="xp"></b></div><span class="altin"><i></i><span id="altin">0</span></span></div></div></div>
  <button id="yetT" class="tas" aria-label="Yetenekler"><i id="yetTi"></i><b id="yetTn" hidden></b></button>
  <button id="canTa" class="tas" aria-label="Çanta"><i></i><b hidden></b></button>
  <div id="ganim" aria-live="polite"></div>
- <div class="gorev"><span id="gorev"></span></div>
+ <button id="harT" class="tas" aria-label="Harita ve görevler"><svg viewBox="0 0 24 24"><path d="M3 6.2 8.6 4l6.8 2.3L21 4v13.8L15.4 20l-6.8-2.3L3 20zM8.6 6.1v9.5m6.8-7.2v9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
+ <button class="gorev" id="gorevT" tabindex="-1"><b id="gorevA"></b><span id="gorev"></span><em id="gorevU"><i></i><span></span></em></button>
  <button id="molaT" class="tas" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
  <div id="bey"><strong id="beyAd"></strong><div class="cub can"><b id="beyG"></b><b id="beyC"></b></div></div>
  <div id="kombo"><strong id="komboN">0</strong><span>vuruş</span></div>
@@ -23,26 +24,34 @@
  <div id="oldun"><strong>Düştün</strong><span>Kor seni geri çağırıyor</span></div>
  <div class="cubuk"><i></i></div>
  <div class="tuslar">
-  <button data-k="32" class="t vur" tabindex="-1"><img id="hVur" src="g/s/s_vur.webp?v=0beb30cf5c" alt="Vur"></button>
-  <button data-k="16" class="t zip" tabindex="-1"><img src="g/s/s_zipla.webp?v=0beb30cf5c" alt="Zıpla"></button>
-  <button data-k="64" class="t atil" id="tAtil" tabindex="-1"><img src="g/s/s_atil.webp?v=0beb30cf5c" alt="Atıl"></button>
-  <button data-k="128" class="t kal" id="tKal" tabindex="-1"><img id="hSav" src="g/s/s_sav.webp?v=0beb30cf5c" alt="Savunma"></button>
-  <button data-k="256" class="t oz" id="tOzel" tabindex="-1"><img src="g/s/s_ozel.webp?v=0beb30cf5c" alt="Özel güç"></button>
+  <button data-k="32" class="t vur" tabindex="-1"><img id="hVur" src="g/s/s_vur.webp?v=88d7f38e45" alt="Vur"></button>
+  <button data-k="16" class="t zip" tabindex="-1"><img src="g/s/s_zipla.webp?v=88d7f38e45" alt="Zıpla"></button>
+  <button data-k="64" class="t atil" id="tAtil" tabindex="-1"><img src="g/s/s_atil.webp?v=88d7f38e45" alt="Atıl"></button>
+  <button data-k="128" class="t kal" id="tKal" tabindex="-1"><img id="hSav" src="g/s/s_sav.webp?v=88d7f38e45" alt="Savunma"></button>
+  <button data-k="256" class="t oz" id="tOzel" tabindex="-1"><img src="g/s/s_ozel.webp?v=88d7f38e45" alt="Özel güç"></button>
+  <button data-k="2048" class="t g1 bec" id="tG1" tabindex="-1" aria-label="Birinci beceri"><i></i></button>
+  <button data-k="4096" class="t g2 bec" id="tG2" tabindex="-1" aria-label="İkinci beceri"><i></i></button>
+  <button data-k="1024" class="t iks_ bec" id="tIk" tabindex="-1" aria-label="İksir iç"><i class="iks"></i><b></b></button>
  </div>
+ <div class="beceri" id="becS" aria-hidden="true"><div id="pG1"><i></i><kbd></kbd></div><div id="pG2"><i></i><kbd></kbd></div><div id="pIk"><i class="iks"></i><b></b><kbd></kbd></div></div>
  <button id="etki" tabindex="-1"><kbd id="etkiT">E</kbd><span id="etkiY"></span></button>
- <div id="konus" role="dialog" aria-labelledby="konusAd"><div class="kyuz"><img id="konusYuz" alt=""></div><h2 id="konusAd"></h2><div class="kmet"><p id="konusG" aria-hidden="true"></p><p id="konusY"></p></div><div id="konusOdul" hidden></div><div class="kalt" id="konusB" hidden><button id="konusS" class="bt ik kc">Sonra</button><button id="konusT" class="bt kc"></button></div></div>
+ <div id="konus" role="dialog" aria-labelledby="konusAd"><div class="kyuz"><img id="konusYuz" alt=""></div><h2 id="konusAd"></h2><div class="kmet"><p id="konusG" aria-hidden="true"></p><p id="konusY"></p></div><div id="konusOdul" hidden></div><div id="konusL" hidden></div><div class="kalt" id="konusB" hidden><button id="konusS" class="bt ik kc">Sonra</button><button id="konusT" class="bt kc"></button></div></div>
  <div id="fps" hidden></div>
 </div>
 <div id="baslik" class="ekr"><h1>Realm <small>of</small> Dungeons</h1><div class="bas"><button id="basla" class="bt">Başla</button><p class="ip" id="kayitY"></p><button id="kahrT" class="bt ik kc" hidden>Kahraman değiştir</button></div><p class="ip pc" id="ipucu"></p><p class="ip mob">En iyi görünüm için telefonu yan çevir</p></div>
 <div id="sec" class="ekr"><h2>Kahramanını seç</h2><div class="kahr" id="secL" role="radiogroup" aria-label="Kahramanlar"></div>
  <div class="kbil"><div class="kust"><img id="secVi" alt=""><h3 id="secAd"></h3><p id="secRol"></p><p id="secV"></p></div><div class="olc" id="secO"></div>
-  <ul class="guc"><li><img id="secSi" alt=""><div><strong id="secSa"></strong><p id="secS"></p></div></li><li><img src="g/s/s_ozel.webp?v=0beb30cf5c" alt=""><div><strong id="secGa"></strong><p id="secG"></p></div></li></ul>
+  <ul class="guc"><li><img id="secSi" alt=""><div><strong id="secSa"></strong><p id="secS"></p></div></li><li><img src="g/s/s_ozel.webp?v=88d7f38e45" alt=""><div><strong id="secGa"></strong><p id="secG"></p></div></li></ul>
   <div class="alt"><button id="secGeri" class="bt ik">Geri</button><button id="secOyna" class="bt">Oyna</button></div><button id="secYeni" class="bt ik kc">Baştan başla</button></div></div>
 <div id="can_" class="ekr"><div class="yust"><h2>Çanta</h2><p id="cnS"></p><p class="para" id="cnA"></p></div>
  <div class="kusam"><div class="kboy"><img id="cnB" alt=""></div><div id="cnY"></div><dl id="cnD"></dl></div>
  <div class="torba"><div id="cnG"></div><button id="cnT" class="bt ik kc"></button></div>
  <div class="kbil"><div class="yad"><div id="esR"><i id="esS"></i></div><div><h3 id="esAd"></h3><p id="esK"></p><p id="esG"></p></div></div><p id="esK2"></p><ul id="esO"></ul><p id="esY"></p>
   <div class="alt"><button id="esTak" class="bt">Tak</button><button id="esGel" class="bt ik"></button><button id="esSat" class="bt ik"></button></div><button id="cnGeri" class="bt ik kc">Geri</button></div></div>
+<div id="har" class="ekr"><div class="yust"><h2>Harita ve görevler</h2><p id="gSay"></p></div><div id="hSer"></div><div id="gLis" class="torba"></div>
+ <div class="kbil"><div><h3 id="gAd2"></h3><p id="gYer"></p></div><div id="gDet"></div><div class="alt"><button id="gBt" class="bt"></button><button id="gBr" class="bt ik"></button></div><button id="gGeri" class="bt ik kc">Geri</button></div></div>
+<div id="duk" class="ekr"><div class="yust"><h2 id="dkS"></h2><p class="para" id="dkA"></p></div><div class="torba"><div id="dkG"></div><button id="dkC" class="bt ik kc">Çantanı aç, eşya sat</button></div>
+ <div class="kbil"><div class="yad"><div id="dkR" class="sim esim"><i id="dkI"></i></div><div><h3 id="dkAd"></h3><p id="dkK"></p><p id="dkP"></p></div></div><ul id="dkO"></ul><div class="alt"><button id="dkGeri" class="bt ik">Geri</button><button id="dkAl" class="bt"></button></div></div></div>
 <div id="yet" class="ekr"><div class="yust"><h2>Yetenekler</h2><p id="yetP" aria-live="polite"></p></div><div class="agac" id="yetA"></div>
  <div class="kbil"><div class="yad"><i id="yetSi"></i><div><h3 id="yetAd"></h3><p id="yetK"></p></div></div><p id="yetY"></p><p id="yetN"></p>
   <div class="alt"><button id="yetGeri" class="bt ik">Geri</button><button id="yetAl" class="bt">Öğren</button></div><button id="yetS" class="bt ik kc"></button></div></div>
@@ -51,9 +60,9 @@
   <span>Grafik</span><div class="sec" id="a_gr"><button data-v="-1">Otomatik</button><button data-v="0">Düşük</button><button data-v="1">Orta</button><button data-v="2">Yüksek</button><button data-v="3">Destansı</button></div>
   <span>Sarsıntı</span><div class="sec" id="a_sar"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div><span>FPS göster</span><div class="sec" id="a_fps"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div></div>
  <details class="pc" id="tusD"><summary>Tuşları değiştir</summary><p>Değiştirmek istediğin tuşa tıkla, sonra yeni tuşa ya da fare düğmesine bas. Vazgeçmek için Esc.</p><div class="tus" id="a_tus"></div><button id="tusSifir" class="bt ik kc">Varsayılana dön</button></details>
- <details><summary>Nasıl dövüşülür?</summary><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın. Okçu aşağı ok saçar.</li><li id="yardS"></li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç.</li><li>Öfke dolunca özel güç açılır.</li><li>Her seviyede bir yetenek puanı kazanırsın. Yetenekler ekranını Y tuşu ya da sağ üstteki simge açar.</li><li>Düşmanlar eşya düşürür, üstünden geçince alırsın. Çantayı I tuşu ya da sağ üstteki kese açar.</li></ul></details>
- <div class="alt"><button id="canM" class="bt ik">Çanta</button><button id="yetM" class="bt ik">Yetenekler</button><button id="kahrM" class="bt ik">Kahraman değiştir</button><button id="basaDon" class="bt ik">Bölgenin başına dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
+ <details><summary>Nasıl oynanır?</summary><ul id="yardB"></ul><ul><li>Vur, vur, vur: üçüncü vuruş savurur.</li><li>Yukarı + vur: düşmanı havaya kaldırır, zıplayıp havada devam et.</li><li>Havada aşağı + vur: yere çakılırsın. Okçu aşağı ok saçar.</li><li id="yardS"></li><li>Kızıl parlayan saldırı kalkanı deler, atılarak kaç.</li><li>Öfke dolunca özel güç açılır.</li><li>Her seviyede bir yetenek puanı kazanırsın. Yetenekler ekranını Y tuşu ya da sağ üstteki simge açar.</li><li>Mağara ağzına, kapıya ya da insanlara yaklaşınca çıkan yazıya basarsan içeri girer ya da konuşursun. Ana yol hep açıktır, zindana girmek sana kalmış.</li><li>İki becerin ve can iksirin var. İkinci beceri 5. seviyede açılır.</li><li>Harita ve görevler M tuşuyla açılır. Dokunduğun kor ateşlerine haritadan dönebilirsin.</li><li>Düşmanlar eşya düşürür, üstünden geçince alırsın. Çantayı I tuşu ya da sağ üstteki kese açar.</li></ul></details>
+ <div class="alt"><button id="harM" class="bt ik">Harita ve görevler</button><button id="canM" class="bt ik">Çanta</button><button id="yetM" class="bt ik">Yetenekler</button><button id="kahrM" class="bt ik">Kahraman değiştir</button><button id="basaDon" class="bt ik">Son kor ateşine dön</button><button id="devam" class="bt">Devam et</button></div></div></div>
 <div id="perde"><strong id="perdeY"></strong></div>
 <div id="yukle"><h1>Realm <small>of</small> Dungeons</h1><div class="cub"><b id="dolum"></b></div><p id="yukYazi">Meşaleler yakılıyor…</p></div>
-<script type="module" src="js/ana.js?v=0beb30cf5c"></script>
+<script type="module" src="js/ana.js?v=88d7f38e45"></script>
 </body></html>

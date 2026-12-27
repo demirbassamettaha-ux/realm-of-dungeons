@@ -1,13 +1,13 @@
 /* GİRDİ: klavye, dokunmatik ve oyun kolu tek sayıya (tuş maskesi) iner; mantık yalnız bunu görür. */
-import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI } from './mantik/dunya.js?v=0beb30cf5c';
+import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI, IKSIR, GUC1, GUC2 } from './mantik/dunya.js?v=88d7f38e45';
 // [ad, görünen ad, tuş biti, varsayılan iki tuş] · Fare0 sol, Fare1 orta, Fare2 sağ
-export const EYLEM = [['sol', 'Sola git', SOL, 'KeyA', 'ArrowLeft'], ['sag', 'Sağa git', SAG, 'KeyD', 'ArrowRight'], ['yuk', 'Yukarı', YUK, 'KeyW', 'ArrowUp'], ['asa', 'Aşağı', ASA, 'KeyS', 'ArrowDown'], ['zipla', 'Zıpla', ZIPLA, 'Space', 'KeyC'], ['vur', 'Vur', VUR, 'Fare0', 'KeyJ'], ['atil', 'Atıl', ATIL, 'ShiftLeft', 'KeyK'], ['kalkan', 'Savunma', KALKAN, 'Fare2', 'KeyL'], ['ozel', 'Özel güç', OZEL, 'KeyF', 'KeyU'], ['etki', 'Konuş / Bin', ETKI, 'KeyE', 'KeyG']];
+export const EYLEM = [['sol', 'Sola git', SOL, 'KeyA', 'ArrowLeft'], ['sag', 'Sağa git', SAG, 'KeyD', 'ArrowRight'], ['yuk', 'Yukarı', YUK, 'KeyW', 'ArrowUp'], ['asa', 'Aşağı', ASA, 'KeyS', 'ArrowDown'], ['zipla', 'Zıpla', ZIPLA, 'Space', 'KeyC'], ['vur', 'Vur', VUR, 'Fare0', 'KeyJ'], ['atil', 'Atıl', ATIL, 'ShiftLeft', 'KeyK'], ['kalkan', 'Savunma', KALKAN, 'Fare2', 'KeyL'], ['ozel', 'Özel güç', OZEL, 'KeyF', 'KeyU'], ['etki', 'Konuş / Gir / Bin', ETKI, 'KeyE', 'KeyG'], ['g1', 'Birinci beceri', GUC1, 'KeyR', 'Digit1'], ['g2', 'İkinci beceri', GUC2, 'KeyT', 'Digit2'], ['iksir', 'İksir iç', IKSIR, 'KeyQ', 'Digit3']];
 export const varsayilan = () => Object.fromEntries(EYLEM.map(e => [e[0], [e[3], e[4]]]));
 export const gecerli = t => !!t && EYLEM.every(([a]) => Array.isArray(t[a]) && t[a].length == 2 && t[a].every(k => typeof k == 'string')); // bozuk kayıt varsayılana döner
 let harita = null; navigator.keyboard?.getLayoutMap?.().then(m => harita = m).catch(() => { });
 const OZ = { Fare0: 'Sol tık', Fare1: 'Orta tık', Fare2: 'Sağ tık', Fare3: 'Fare yan 1', Fare4: 'Fare yan 2', Space: 'Boşluk', ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ShiftLeft: 'Sol Shift', ShiftRight: 'Sağ Shift', ControlLeft: 'Sol Ctrl', ControlRight: 'Sağ Ctrl', AltLeft: 'Alt', AltRight: 'AltGr', Backspace: 'Silme', CapsLock: 'Caps Lock' };
 export const tusAdi = k => OZ[k] || harita?.get(k)?.toLocaleUpperCase('tr') || k.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Sayı ');
-const KOL = [[0, ZIPLA], [2, VUR], [1, ATIL], [3, ETKI], [5, OZEL], [4, KALKAN], [6, KALKAN], [7, ATIL], [12, YUK], [13, ASA], [14, SOL], [15, SAG]];
+const KOL = [[0, ZIPLA], [2, VUR], [1, ATIL], [3, ETKI], [5, OZEL], [4, KALKAN], [6, KALKAN], [7, ATIL], [12, YUK], [13, ASA], [14, SOL], [15, SAG], [10, GUC1], [11, GUC2], [8, IKSIR]];
 export function girdiKur(kok, { mola, dokunVar }) {
   let KL = {}, klv = 0, dok = 0, kisa = 0, dokZ = -1e9; const par = new Map(); const cub = kok.querySelector('.cubuk'), top = cub.querySelector('i'); let cid = null, cx = 0, cy = 0, yonM = 0, kolE = 0;
   const G = { ac: true, tuslar(t) { KL = {}; klv = 0; for (const [a, , b] of EYLEM) for (const k of t[a]) KL[k] = b; }, dokun: matchMedia('(pointer:coarse)').matches, sifir() { klv = dok = yonM = kisa = 0; par.clear(); cid = null; cub.classList.remove('tut'); top.style.transform = ''; kok.querySelectorAll('.bas').forEach(e => e.classList.remove('bas')); } };

@@ -1,8 +1,8 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini yürütür. Oynanışa karışmaz.
    Duruş üç kattan oluşur: 1) hâle göre hedef duruş, 2) hâl değişince eski duruş ile hızını sürdürüp eriten geçiş (atlama yok),
    3) yaylı ekler: baş, ön kol ve kılıç gövdeyi geriden izler; iniş, darbe, hızlanma ve eğim üstüne biner. */
-import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=0beb30cf5c';
-import { omurga, esnekCiz, yay, taban } from './esnek.js?v=0beb30cf5c';
+import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=88d7f38e45';
+import { omurga, esnekCiz, yay, taban } from './esnek.js?v=88d7f38e45';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI, exp, sign } = Math, sinir = (v, a, b) => v < a ? a : v > b ? b : v, kar = (a, b, u) => a + (b - a) * u, yum = u => u * u * (3 - 2 * u);
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy, tw, hw } = IX;
 const T1 = new Float32Array(N), ACI = [gv, kf, uo, ao, si, ua, aa, ka, oa, ab, dn], AY = [0, 0, 0];
@@ -23,7 +23,7 @@ export class Kukla {
     const y = silah && S[ana].y1; this.uc = !silah || this.i.yay ? this.i.uc : [y * (kn(silah).tur == 'asa' ? .6 : .24), y - (kn(silah).tur == 'asa' ? 9 : 2)]; const q = silah && ip?.[silah]; this.ip = q ? [q[0], q[1], q[2], q[3], q[0]] : [-8.6, 28, -8.8, -20, -9];
     this.parilti = silah && kn(silah).isik || null; this.asa = silah ? kn(silah).tur == 'asa' : !!this.i.isik; this.izR = this.parilti && kn(silah).n > 3 ? this.parilti.map(v => .35 + v * .65) : null;
   }
-  hareket(c) { return c.hal == 'saldir' ? c.sal.ad : c.hal; }
+  hareket(c) { return c.hal == 'saldir' ? c.sal.ad : c.hal == 'g1' || c.hal == 'g2' ? c.s.saldiri[c.hal].anim : c.hal; }
   // darbe: gövde vuruş yönüne yaylanır (düşman sarsılmasa da vuruşun ağırlığı görünür)
   sarsil(yon, guc) { this.Y.dar[1] += -yon * this.yon * (this.i.agir ? 90 : 170) * min(3, guc) * -1; }
   durus(c, t, o) {

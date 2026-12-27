@@ -1,8 +1,9 @@
 /* ÇANTA EKRANI: solda takılı eşyalar, ortada çanta, sağda seçilen eşya. Dikeyde alt alta. İstekler D.komut'tan geçer. */
 import { esyaBul, esyaGuc, esyaYer, takDurum, satis, gelisBedel, ozYazi, CANTA, GELIS } from './mantik/esya.js';
-import { guc } from './mantik/dunya.js';
+import { guc, ucuz } from './mantik/dunya.js';
 const SUTUN = 5;
-export function esyaEkran({ $, SURUM, ONEK, veri, ben, komut, geri, tik }) {
+export function esyaEkran({ $, SURUM, ONEK, veri, ben, dunya, komut, geri, tik }) {
+  const bedel = e => Math.round(gelisBedel(V(), e) * ucuz(dunya(), ben())); // demircinin yanında ucuzdur
   let sec = null, L = [], T = [], emin = '', zaman = 0; const V = () => veri().esyalar, yeni = (t, c, y) => { const e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; };
   const yer = kod => { const tur = V().esya[kod].tur, i = +kod.slice(1) - 1, n = Object.values(V().esya).filter(q => q.tur == tur).length; return [tur, i % SUTUN, i / SUTUN | 0, Math.ceil(n / SUTUN)]; };
   const simge = (e, kod) => { const [tur, x, y, s] = yer(kod); e.style.background = `url(g/s/e_${tur}.webp${SURUM}) ${x / (SUTUN - 1) * 100}% ${s > 1 ? y / (s - 1) * 100 : 0}%/${SUTUN * 100}% ${s * 100}% no-repeat`; };
@@ -30,7 +31,7 @@ export function esyaEkran({ $, SURUM, ONEK, veri, ben, komut, geri, tik }) {
       G.replaceChildren(`Güç ${esyaGuc(v, e)}`); if (f && !d) G.append(yeni('span', f > 0 ? 'iyi' : 'kotu', f > 0 ? ` ▲ ${f}` : ` ▼ ${-f}`)); if (d == 'seviye') $('esK2').textContent = `Takmak için seviye ${e.sv} olmalısın.`;
       O.replaceChildren(...ozYazi(v, e).map(t => yeni('li', '', t))); if (B.guc) { const q = yeni('li', 'ozg'); q.append(yeni('b', '', v.guc[B.guc].ad + ': '), v.guc[B.guc].yazi); O.append(q); } $('esY').textContent = B.yazi; $('esY').hidden = O.children.length > 3;
     }
-    const tb = $('esTak'), gb = $('esGel'), sb = $('esSat'); tb.textContent = tk ? 'Çıkar' : 'Tak'; tb.disabled = !e || (tk ? L.length >= CANTA : !!takDurum(v, p, e)); gb.disabled = !e || e.g >= GELIS || p.altin < gelisBedel(v, e); gb.replaceChildren(!e ? 'Geliştir' : e.g >= GELIS ? 'En üst' : 'Geliştir', ...e && e.g < GELIS ? [yeni('small', 'para', gelisBedel(v, e))] : []);
+    const tb = $('esTak'), gb = $('esGel'), sb = $('esSat'); tb.textContent = tk ? 'Çıkar' : 'Tak'; tb.disabled = !e || (tk ? L.length >= CANTA : !!takDurum(v, p, e)); gb.disabled = !e || e.g >= GELIS || p.altin < bedel(e); gb.replaceChildren(!e ? 'Geliştir' : e.g >= GELIS ? 'En üst' : 'Geliştir', ...e && e.g < GELIS ? [yeni('small', 'para', bedel(e))] : []);
     sb.disabled = !e || tk; const pah = e && !tk && (esyaBul(v, e).n > 1 || e.g); sb.replaceChildren(emin == 'sat' ? 'Emin misin?' : 'Sat', ...e && !tk && emin != 'sat' ? [yeni('small', 'para', satis(v, e))] : []); sb.dataset.sor = pah ? 1 : '';
     const U = L.filter(q => esyaBul(v, q).n < 2 && !q.g), u = U.reduce((a, q) => a + satis(v, q), 0); $('cnT').classList.toggle('yok', U.length < 2); $('cnT').textContent = emin == 'toplu' ? `Emin misin? ${U.length} eşya gider` : `Sıradan ve Seyrek olanları sat (${u} altın)`;
   }
@@ -42,7 +43,7 @@ export function esyaEkran({ $, SURUM, ONEK, veri, ben, komut, geri, tik }) {
   $('esTak').onclick = tak; $('esGel').onclick = () => { komut(sec.y ? { t: 'gelistir', y: sec.y } : { t: 'gelistir', n: n() }); emin = ''; ciz(); parla($('esR')); };
   $('esSat').onclick = () => { const f = () => { komut({ t: 'sat', n: n() }); ciz(); }; if ($('esSat').dataset.sor) sor('sat', f); else f(); }; $('cnT').onclick = () => sor('toplu', () => { komut({ t: 'topluSat' }); }); $('cnGeri').onclick = geri;
   return {
-    simge, adres, adet, ad: e => [esyaBul(V(), e).ad, `${N(e).ad} ${V().tur[esyaBul(V(), e).tur].toLocaleLowerCase('tr')}`, N(e).renk], iyi: () => ben().canta.some(e => e.y && !takDurum(V(), ben(), e) && fark(e) > 0),
+    simge, adres, adet, fark, ad: e => [esyaBul(V(), e).ad, `${N(e).ad} ${V().tur[esyaBul(V(), e).tur].toLocaleLowerCase('tr')}`, N(e).renk], iyi: () => ben().canta.some(e => e.y && !takDurum(V(), ben(), e) && fark(e) > 0),
     ac() { sirala(); emin = ''; sec0 = 0; const y = L.find(e => e.y); sec = y ? { e: y } : null; kur(); ciz(); },
     kapat() { clearTimeout(zaman); if (adet()) komut({ t: 'goruldu' }); },
     tus(e) {

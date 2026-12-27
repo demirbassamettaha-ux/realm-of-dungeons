@@ -1,7 +1,7 @@
 /* İskelet ölçüleri ve hareketler. Açılar derece ve dünyaya göredir: kol/bacak 0 = aşağı, 90 = ileri, 180 = yukarı;
    kılıç (si) 0 = yukarı, -90 = ileri, -180 = aşağı, 90 = geri. Ayaklar (ox,oy yakın · ax,ay uzak) yere göre konumdur, diz kendi hesaplanır.
    tw/hw: omuz ve kalçanın çapraz dönmesi (artı = yakın taraf öne). Her saldırı: hazırlık → vuruş → savrulup toparlanma. */
-import { egim, hermit, egri } from './esnek.js?v=0beb30cf5c';
+import { egim, hermit, egri } from './esnek.js?v=88d7f38e45';
 export const ALAN = ['kx', 'ky', 'gv', 'kf', 'uo', 'ao', 'si', 'ua', 'aa', 'ka', 'ox', 'oy', 'oa', 'ax', 'ay', 'ab', 'dn', 'yy', 'tw', 'hw'];
 const N = ALAN.length, IX = Object.fromEntries(ALAN.map((a, i) => [a, i]));
 export const ISKELET = {

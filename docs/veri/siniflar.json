@@ -8,30 +8,376 @@
   "zipla": 830,
   "en": 24,
   "boy": 128,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.3, "hiz": 820, "bekle": 0.55, "dokunulmaz": 0.26},
-  "kalkan": {"savustur": 0.17, "sizan": 0.12, "dayan": 100, "bedel": 34, "dolum": 28},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.3,
+   "hiz": 820,
+   "bekle": 0.55,
+   "dokunulmaz": 0.26
+  },
+  "kalkan": {
+   "savustur": 0.17,
+   "sizan": 0.12,
+   "dayan": 100,
+   "bedel": 34,
+   "dolum": 28
+  },
   "saldiri": {
-   "v1": {"sure": 0.38, "vur": [0.09, 0.17], "kutu": [-10, 18, 132, 92], "hasar": 11, "itme": [150, 0], "ileri": 210, "zincir": 0.2, "don": 0.05, "sers": 0.34, "guc": 1, "sonra": "v2"},
-   "v2": {"sure": 0.4, "vur": [0.09, 0.18], "kutu": [-10, 10, 136, 104], "hasar": 12, "itme": [150, 0], "ileri": 210, "zincir": 0.22, "don": 0.055, "sers": 0.34, "guc": 1, "sonra": "v3"},
-   "v3": {"sure": 0.58, "vur": [0.17, 0.27], "kutu": [-20, -6, 158, 156], "hasar": 24, "itme": [420, 230], "ileri": 330, "zincir": 0.46, "don": 0.1, "sers": 0.5, "guc": 3, "sonra": "v1"},
-   "yukari": {"sure": 0.5, "vur": [0.1, 0.21], "kutu": [-14, 0, 118, 190], "hasar": 14, "itme": [50, 760], "ileri": 90, "zincir": 0.26, "don": 0.08, "sers": 0.7, "guc": 2, "sonra": "v1"},
-   "h1": {"sure": 0.34, "vur": [0.07, 0.16], "kutu": [-14, -4, 128, 122], "hasar": 10, "itme": [70, 250], "ileri": 0, "zincir": 0.17, "don": 0.05, "sers": 0.5, "guc": 1, "sonra": "h2"},
-   "h2": {"sure": 0.38, "vur": [0.08, 0.18], "kutu": [-24, -14, 142, 140], "hasar": 14, "itme": [320, 170], "ileri": 0, "zincir": 0.3, "don": 0.07, "sers": 0.5, "guc": 2, "sonra": "h1"},
-   "dalis": {"sure": 0.42, "vur": [0, 0.08], "kutu": [-120, -14, 240, 92], "hasar": 20, "itme": [240, 420], "ileri": 0, "zincir": 0.3, "don": 0.08, "sers": 0.6, "guc": 3},
-   "ozel": {"sure": 1.12, "vur": [0.42, 0.52], "kutu": [-290, -30, 580, 210], "hasar": 62, "itme": [460, 560], "ileri": 0, "zincir": 0.95, "don": 0.14, "sers": 0.9, "guc": 5}
+   "v1": {
+    "sure": 0.38,
+    "vur": [
+     0.09,
+     0.17
+    ],
+    "kutu": [
+     -10,
+     18,
+     132,
+     92
+    ],
+    "hasar": 11,
+    "itme": [
+     150,
+     0
+    ],
+    "ileri": 210,
+    "zincir": 0.2,
+    "don": 0.05,
+    "sers": 0.34,
+    "guc": 1,
+    "sonra": "v2"
+   },
+   "v2": {
+    "sure": 0.4,
+    "vur": [
+     0.09,
+     0.18
+    ],
+    "kutu": [
+     -10,
+     10,
+     136,
+     104
+    ],
+    "hasar": 12,
+    "itme": [
+     150,
+     0
+    ],
+    "ileri": 210,
+    "zincir": 0.22,
+    "don": 0.055,
+    "sers": 0.34,
+    "guc": 1,
+    "sonra": "v3"
+   },
+   "v3": {
+    "sure": 0.58,
+    "vur": [
+     0.17,
+     0.27
+    ],
+    "kutu": [
+     -20,
+     -6,
+     158,
+     156
+    ],
+    "hasar": 24,
+    "itme": [
+     420,
+     230
+    ],
+    "ileri": 330,
+    "zincir": 0.46,
+    "don": 0.1,
+    "sers": 0.5,
+    "guc": 3,
+    "sonra": "v1"
+   },
+   "yukari": {
+    "sure": 0.5,
+    "vur": [
+     0.1,
+     0.21
+    ],
+    "kutu": [
+     -14,
+     0,
+     118,
+     190
+    ],
+    "hasar": 14,
+    "itme": [
+     50,
+     760
+    ],
+    "ileri": 90,
+    "zincir": 0.26,
+    "don": 0.08,
+    "sers": 0.7,
+    "guc": 2,
+    "sonra": "v1"
+   },
+   "h1": {
+    "sure": 0.34,
+    "vur": [
+     0.07,
+     0.16
+    ],
+    "kutu": [
+     -14,
+     -4,
+     128,
+     122
+    ],
+    "hasar": 10,
+    "itme": [
+     70,
+     250
+    ],
+    "ileri": 0,
+    "zincir": 0.17,
+    "don": 0.05,
+    "sers": 0.5,
+    "guc": 1,
+    "sonra": "h2"
+   },
+   "h2": {
+    "sure": 0.38,
+    "vur": [
+     0.08,
+     0.18
+    ],
+    "kutu": [
+     -24,
+     -14,
+     142,
+     140
+    ],
+    "hasar": 14,
+    "itme": [
+     320,
+     170
+    ],
+    "ileri": 0,
+    "zincir": 0.3,
+    "don": 0.07,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "h1"
+   },
+   "dalis": {
+    "sure": 0.42,
+    "vur": [
+     0,
+     0.08
+    ],
+    "kutu": [
+     -120,
+     -14,
+     240,
+     92
+    ],
+    "hasar": 20,
+    "itme": [
+     240,
+     420
+    ],
+    "ileri": 0,
+    "zincir": 0.3,
+    "don": 0.08,
+    "sers": 0.6,
+    "guc": 3
+   },
+   "ozel": {
+    "sure": 1.12,
+    "vur": [
+     0.42,
+     0.52
+    ],
+    "kutu": [
+     -290,
+     -30,
+     580,
+     210
+    ],
+    "hasar": 62,
+    "itme": [
+     460,
+     560
+    ],
+    "ileri": 0,
+    "zincir": 0.95,
+    "don": 0.14,
+    "sers": 0.9,
+    "guc": 5
+   },
+   "g1": {
+    "anim": "kalkan",
+    "ad": "Kalkan hücumu",
+    "yazi": "Kalkanıyla ileri atılır, önündekileri sersemletir.",
+    "simge": 6,
+    "bekle": 6,
+    "sure": 0.46,
+    "vur": [
+     0.03,
+     0.34
+    ],
+    "kutu": [
+     -16,
+     0,
+     120,
+     130
+    ],
+    "hasar": 20,
+    "itme": [
+     460,
+     0
+    ],
+    "ileri": 900,
+    "zincir": 0.36,
+    "don": 0.06,
+    "sers": 0.6,
+    "guc": 3,
+    "sersem": 1,
+    "koru": 0.36,
+    "kay": [
+     0,
+     0.32,
+     900
+    ],
+    "sonra": "v2"
+   },
+   "g2": {
+    "anim": "v3",
+    "ad": "Yer yaran",
+    "yazi": "Kılıcını yere vurur, önündeki toprak yarılıp düşmanları havaya kaldırır.",
+    "simge": 11,
+    "sv": 5,
+    "bekle": 10,
+    "sure": 0.62,
+    "vur": [
+     0.17,
+     0.27
+    ],
+    "kutu": [
+     -20,
+     -6,
+     158,
+     156
+    ],
+    "hasar": 30,
+    "itme": [
+     200,
+     420
+    ],
+    "ileri": 160,
+    "zincir": 0.5,
+    "don": 0.1,
+    "sers": 0.6,
+    "guc": 4,
+    "yer": 96,
+    "art": [
+     {
+      "t": 0.04,
+      "x": 130,
+      "r": 78,
+      "olay": "yarik",
+      "s": {
+       "hasar": 24,
+       "itme": [
+        120,
+        330
+       ],
+       "don": 0.04,
+       "sers": 0.6,
+       "guc": 2
+      }
+     },
+     {
+      "t": 0.13,
+      "x": 240,
+      "r": 78,
+      "olay": "yarik",
+      "s": {
+       "hasar": 24,
+       "itme": [
+        120,
+        330
+       ],
+       "don": 0.04,
+       "sers": 0.6,
+       "guc": 2
+      }
+     },
+     {
+      "t": 0.22,
+      "x": 350,
+      "r": 78,
+      "olay": "yarik",
+      "s": {
+       "hasar": 24,
+       "itme": [
+        120,
+        330
+       ],
+       "don": 0.04,
+       "sers": 0.6,
+       "guc": 2
+      }
+     },
+     {
+      "t": 0.31,
+      "x": 460,
+      "r": 78,
+      "olay": "yarik",
+      "s": {
+       "hasar": 24,
+       "itme": [
+        120,
+        330
+       ],
+       "don": 0.04,
+       "sers": 0.6,
+       "guc": 2
+      }
+     }
+    ]
+   }
   },
   "rol": "Dengeli yakın dövüşçü",
   "silah": "Kılıç ve kalkan",
-  "savun": {"tur": "kalkan", "ad": "Kalkan", "yazi": "Darbeleri karşılar. Tam zamanında kaldırırsan düşman sersemler."},
-  "guc": {"ad": "Yer sarsıntısı", "yazi": "Kılıcını yere indirir, çevresindeki herkesi savurur."},
-  "olcu": [4, 3, 3, 1]
+  "savun": {
+   "tur": "kalkan",
+   "ad": "Kalkan",
+   "yazi": "Darbeleri karşılar. Tam zamanında kaldırırsan düşman sersemler."
+  },
+  "guc": {
+   "ad": "Yer sarsıntısı",
+   "yazi": "Kılıcını yere indirir, çevresindeki herkesi savurur."
+  },
+  "olcu": [
+   4,
+   3,
+   3,
+   1
+  ]
  },
  "nisanci": {
   "ad": "Okçu",
   "rol": "Uzaktan avlayan nişancı",
   "silah": "Uzun yay",
-  "olcu": [2, 3, 4, 5],
+  "olcu": [
+   2,
+   3,
+   4,
+   5
+  ],
   "can": 95,
   "hiz": 350,
   "ivme": 3000,
@@ -39,27 +385,350 @@
   "zipla": 840,
   "en": 22,
   "boy": 126,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.36, "hiz": 700, "bekle": 0.6, "dokunulmaz": 0.3},
-  "savun": {"tur": "geri", "ad": "Geri takla", "yazi": "Geriye sıçrarken ok atar. Bu sırada darbe almaz.", "bekle": 1.1, "koru": 0.38, "hiz": 470, "zipla": 430},
-  "guc": {"ad": "Ok yağmuru", "yazi": "Göğe attığı oklar düşmanın üstüne yağar."},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.36,
+   "hiz": 700,
+   "bekle": 0.6,
+   "dokunulmaz": 0.3
+  },
+  "savun": {
+   "tur": "geri",
+   "ad": "Geri takla",
+   "yazi": "Geriye sıçrarken ok atar. Bu sırada darbe almaz.",
+   "bekle": 1.1,
+   "koru": 0.38,
+   "hiz": 470,
+   "zipla": 430
+  },
+  "guc": {
+   "ad": "Ok yağmuru",
+   "yazi": "Göğe attığı oklar düşmanın üstüne yağar."
+  },
   "saldiri": {
-   "v1": {"sure": 0.36, "vur": [0.14, 0.16], "hasar": 10, "itme": [110, 0], "ileri": -20, "zincir": 0.25, "don": 0.03, "sers": 0.28, "guc": 1, "sonra": "v2", "mermi": {"x": 62, "y": 112, "hiz": 1250}},
-   "v2": {"sure": 0.36, "vur": [0.13, 0.15], "hasar": 10, "itme": [110, 0], "ileri": -20, "zincir": 0.25, "don": 0.03, "sers": 0.28, "guc": 1, "sonra": "v3", "mermi": {"x": 62, "y": 96, "hiz": 1250}},
-   "v3": {"sure": 0.62, "vur": [0.3, 0.32], "hasar": 22, "itme": [380, 160], "ileri": -190, "zincir": 0.5, "don": 0.07, "sers": 0.5, "guc": 3, "sonra": "v1", "mermi": {"x": 62, "y": 112, "hiz": 1500, "del": 3}},
-   "yukari": {"sure": 0.46, "vur": [0.15, 0.17], "hasar": 11, "itme": [60, 420], "ileri": 0, "zincir": 0.32, "don": 0.05, "sers": 0.5, "guc": 2, "sonra": "v1", "mermi": {"x": 44, "y": 122, "hiz": 1250, "aci": [16, 34, 52], "sabit": 1}},
-   "h1": {"sure": 0.34, "vur": [0.12, 0.14], "hasar": 10, "itme": [90, 150], "ileri": 0, "zincir": 0.22, "don": 0.03, "sers": 0.4, "guc": 1, "sonra": "h2", "mermi": {"x": 62, "y": 112, "hiz": 1250}},
-   "h2": {"sure": 0.34, "vur": [0.12, 0.14], "hasar": 10, "itme": [90, 150], "ileri": 0, "zincir": 0.22, "don": 0.03, "sers": 0.4, "guc": 1, "sonra": "h1", "mermi": {"x": 62, "y": 112, "hiz": 1250}},
-   "asagi": {"sure": 0.42, "vur": [0.13, 0.15], "hasar": 10, "itme": [120, 260], "ileri": 0, "zincir": 0.32, "don": 0.04, "sers": 0.5, "guc": 2, "sonra": "h1", "mermi": {"x": 30, "y": 60, "hiz": 1250, "aci": [-38, -58, -78], "sabit": 1}},
-   "geri": {"sure": 0.62, "vur": [0.2, 0.22], "hasar": 12, "itme": [200, 120], "ileri": 0, "zincir": 0.4, "don": 0.05, "sers": 0.4, "guc": 2, "sonra": "v1", "mermi": {"x": 62, "y": 100, "hiz": 1250}},
-   "ozel": {"sure": 1.0, "vur": [0.46, 0.48], "hasar": 10, "itme": [0, 0], "ileri": 0, "zincir": 0.8, "don": 0, "sers": 0.3, "guc": 1, "koru": 0.9, "patla": 0, "yagmur": {"bas": 0.3, "ara": 0.055, "n": 22, "x": 270, "en": 250, "s": {"hasar": 17, "itme": [70, 210], "don": 0.03, "sers": 0.5, "guc": 2, "mermi": {"hiz": 1350, "cekim": 200, "del": 1, "omur": 2}}}}
+   "v1": {
+    "sure": 0.36,
+    "vur": [
+     0.14,
+     0.16
+    ],
+    "hasar": 10,
+    "itme": [
+     110,
+     0
+    ],
+    "ileri": -20,
+    "zincir": 0.25,
+    "don": 0.03,
+    "sers": 0.28,
+    "guc": 1,
+    "sonra": "v2",
+    "mermi": {
+     "x": 62,
+     "y": 112,
+     "hiz": 1250
+    }
+   },
+   "v2": {
+    "sure": 0.36,
+    "vur": [
+     0.13,
+     0.15
+    ],
+    "hasar": 10,
+    "itme": [
+     110,
+     0
+    ],
+    "ileri": -20,
+    "zincir": 0.25,
+    "don": 0.03,
+    "sers": 0.28,
+    "guc": 1,
+    "sonra": "v3",
+    "mermi": {
+     "x": 62,
+     "y": 96,
+     "hiz": 1250
+    }
+   },
+   "v3": {
+    "sure": 0.62,
+    "vur": [
+     0.3,
+     0.32
+    ],
+    "hasar": 22,
+    "itme": [
+     380,
+     160
+    ],
+    "ileri": -190,
+    "zincir": 0.5,
+    "don": 0.07,
+    "sers": 0.5,
+    "guc": 3,
+    "sonra": "v1",
+    "mermi": {
+     "x": 62,
+     "y": 112,
+     "hiz": 1500,
+     "del": 3
+    }
+   },
+   "yukari": {
+    "sure": 0.46,
+    "vur": [
+     0.15,
+     0.17
+    ],
+    "hasar": 11,
+    "itme": [
+     60,
+     420
+    ],
+    "ileri": 0,
+    "zincir": 0.32,
+    "don": 0.05,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "v1",
+    "mermi": {
+     "x": 44,
+     "y": 122,
+     "hiz": 1250,
+     "aci": [
+      16,
+      34,
+      52
+     ],
+     "sabit": 1
+    }
+   },
+   "h1": {
+    "sure": 0.34,
+    "vur": [
+     0.12,
+     0.14
+    ],
+    "hasar": 10,
+    "itme": [
+     90,
+     150
+    ],
+    "ileri": 0,
+    "zincir": 0.22,
+    "don": 0.03,
+    "sers": 0.4,
+    "guc": 1,
+    "sonra": "h2",
+    "mermi": {
+     "x": 62,
+     "y": 112,
+     "hiz": 1250
+    }
+   },
+   "h2": {
+    "sure": 0.34,
+    "vur": [
+     0.12,
+     0.14
+    ],
+    "hasar": 10,
+    "itme": [
+     90,
+     150
+    ],
+    "ileri": 0,
+    "zincir": 0.22,
+    "don": 0.03,
+    "sers": 0.4,
+    "guc": 1,
+    "sonra": "h1",
+    "mermi": {
+     "x": 62,
+     "y": 112,
+     "hiz": 1250
+    }
+   },
+   "asagi": {
+    "sure": 0.42,
+    "vur": [
+     0.13,
+     0.15
+    ],
+    "hasar": 10,
+    "itme": [
+     120,
+     260
+    ],
+    "ileri": 0,
+    "zincir": 0.32,
+    "don": 0.04,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "h1",
+    "mermi": {
+     "x": 30,
+     "y": 60,
+     "hiz": 1250,
+     "aci": [
+      -38,
+      -58,
+      -78
+     ],
+     "sabit": 1
+    }
+   },
+   "geri": {
+    "sure": 0.62,
+    "vur": [
+     0.2,
+     0.22
+    ],
+    "hasar": 12,
+    "itme": [
+     200,
+     120
+    ],
+    "ileri": 0,
+    "zincir": 0.4,
+    "don": 0.05,
+    "sers": 0.4,
+    "guc": 2,
+    "sonra": "v1",
+    "mermi": {
+     "x": 62,
+     "y": 100,
+     "hiz": 1250
+    }
+   },
+   "ozel": {
+    "sure": 1.0,
+    "vur": [
+     0.46,
+     0.48
+    ],
+    "hasar": 10,
+    "itme": [
+     0,
+     0
+    ],
+    "ileri": 0,
+    "zincir": 0.8,
+    "don": 0,
+    "sers": 0.3,
+    "guc": 1,
+    "koru": 0.9,
+    "patla": 0,
+    "yagmur": {
+     "bas": 0.3,
+     "ara": 0.055,
+     "n": 22,
+     "x": 270,
+     "en": 250,
+     "s": {
+      "hasar": 17,
+      "itme": [
+       70,
+       210
+      ],
+      "don": 0.03,
+      "sers": 0.5,
+      "guc": 2,
+      "mermi": {
+       "hiz": 1350,
+       "cekim": 200,
+       "del": 1,
+       "omur": 2
+      }
+     }
+    }
+   },
+   "g1": {
+    "anim": "v3",
+    "ad": "Yelpaze atış",
+    "yazi": "Beş oku aynı anda yelpaze gibi salar.",
+    "simge": 7,
+    "bekle": 6,
+    "sure": 0.6,
+    "vur": [
+     0.3,
+     0.32
+    ],
+    "hasar": 15,
+    "itme": [
+     260,
+     120
+    ],
+    "ileri": -160,
+    "zincir": 0.48,
+    "don": 0.04,
+    "sers": 0.45,
+    "guc": 2,
+    "mermi": {
+     "x": 62,
+     "y": 108,
+     "hiz": 1350,
+     "del": 1,
+     "aci": [
+      -13,
+      -6.5,
+      0,
+      6.5,
+      13
+     ]
+    }
+   },
+   "g2": {
+    "anim": "v3",
+    "ad": "Don oku",
+    "yazi": "Değdiği yerde patlar, çevresindeki herkesi dondurup yavaşlatır.",
+    "simge": 1,
+    "sv": 5,
+    "bekle": 10,
+    "sure": 0.62,
+    "vur": [
+     0.3,
+     0.32
+    ],
+    "hasar": 34,
+    "itme": [
+     160,
+     180
+    ],
+    "ileri": -190,
+    "zincir": 0.5,
+    "don": 0.07,
+    "sers": 0.8,
+    "guc": 3,
+    "yavas": 4,
+    "mermi": {
+     "tur": "buz",
+     "x": 62,
+     "y": 112,
+     "hiz": 1150,
+     "cekim": 60,
+     "alan": 130,
+     "omur": 1.2
+    }
+   }
   }
  },
  "buyucu": {
   "ad": "Büyücü",
   "rol": "Uzaktan yıkım saçan bilge",
   "silah": "Kristal asa",
-  "olcu": [2, 5, 2, 5],
+  "olcu": [
+   2,
+   5,
+   2,
+   5
+  ],
   "can": 88,
   "hiz": 318,
   "ivme": 3000,
@@ -67,27 +736,351 @@
   "zipla": 810,
   "en": 22,
   "boy": 128,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.28, "hiz": 900, "bekle": 0.75, "dokunulmaz": 0.28},
-  "savun": {"tur": "kalkan", "ad": "Büyü küresi", "yazi": "Her yönden darbeyi tutar. Tam anında açarsan düşman sersemler."},
-  "kalkan": {"savustur": 0.17, "sizan": 0.1, "dayan": 75, "bedel": 34, "dolum": 24, "her": 1},
-  "guc": {"ad": "Yıldırım fırtınası", "yazi": "Yakındaki düşmanların tepesine art arda yıldırım düşer."},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.28,
+   "hiz": 900,
+   "bekle": 0.75,
+   "dokunulmaz": 0.28
+  },
+  "savun": {
+   "tur": "kalkan",
+   "ad": "Büyü küresi",
+   "yazi": "Her yönden darbeyi tutar. Tam anında açarsan düşman sersemler."
+  },
+  "kalkan": {
+   "savustur": 0.17,
+   "sizan": 0.1,
+   "dayan": 75,
+   "bedel": 34,
+   "dolum": 24,
+   "her": 1
+  },
+  "guc": {
+   "ad": "Yıldırım fırtınası",
+   "yazi": "Yakındaki düşmanların tepesine art arda yıldırım düşer."
+  },
   "saldiri": {
-   "v1": {"sure": 0.4, "vur": [0.15, 0.17], "hasar": 11, "itme": [110, 0], "ileri": 10, "zincir": 0.28, "don": 0.03, "sers": 0.3, "guc": 1, "sonra": "v2", "mermi": {"tur": "buyu", "x": 78, "y": 122, "hiz": 780, "cekim": 0, "omur": 0.95, "uzak": 700}},
-   "v2": {"sure": 0.4, "vur": [0.14, 0.16], "hasar": 11, "itme": [110, 0], "ileri": 10, "zincir": 0.28, "don": 0.03, "sers": 0.3, "guc": 1, "sonra": "v3", "mermi": {"tur": "buyu", "x": 78, "y": 106, "hiz": 780, "cekim": 0, "omur": 0.95, "uzak": 700}},
-   "v3": {"sure": 0.7, "vur": [0.33, 0.35], "hasar": 25, "itme": [320, 300], "ileri": -60, "zincir": 0.56, "don": 0.08, "sers": 0.6, "guc": 3, "sonra": "v1", "mermi": {"tur": "ates", "x": 78, "y": 122, "hiz": 620, "cekim": 0, "omur": 1.1, "uzak": 700, "alan": 96}},
-   "yukari": {"sure": 0.56, "vur": [0.17, 0.3], "kutu": [20, -10, 130, 240], "hasar": 16, "itme": [30, 760], "ileri": 0, "zincir": 0.38, "don": 0.07, "sers": 0.7, "guc": 2, "sonra": "v1", "sutun": 84},
-   "h1": {"sure": 0.38, "vur": [0.13, 0.15], "hasar": 11, "itme": [90, 160], "ileri": 0, "zincir": 0.26, "don": 0.03, "sers": 0.4, "guc": 1, "sonra": "h2", "mermi": {"tur": "buyu", "x": 78, "y": 122, "hiz": 780, "cekim": 0, "omur": 0.95, "uzak": 700}},
-   "h2": {"sure": 0.38, "vur": [0.13, 0.15], "hasar": 11, "itme": [90, 160], "ileri": 0, "zincir": 0.26, "don": 0.03, "sers": 0.4, "guc": 1, "sonra": "h1", "mermi": {"tur": "buyu", "x": 78, "y": 122, "hiz": 780, "cekim": 0, "omur": 0.95, "uzak": 700}},
-   "dalis": {"sure": 0.46, "vur": [0, 0.08], "kutu": [-140, -14, 280, 110], "hasar": 19, "itme": [300, 380], "ileri": 0, "zincir": 0.34, "don": 0.08, "sers": 0.6, "guc": 3},
-   "ozel": {"sure": 1.35, "vur": [0.4, 0.42], "hasar": 30, "itme": [90, 260], "ileri": 0, "zincir": 1.15, "don": 0.05, "sers": 0.7, "guc": 4, "koru": 1.3, "patla": 0, "yildirim": {"n": 9, "ara": 0.085, "uzak": 460, "r": 58}}
+   "v1": {
+    "sure": 0.4,
+    "vur": [
+     0.15,
+     0.17
+    ],
+    "hasar": 11,
+    "itme": [
+     110,
+     0
+    ],
+    "ileri": 10,
+    "zincir": 0.28,
+    "don": 0.03,
+    "sers": 0.3,
+    "guc": 1,
+    "sonra": "v2",
+    "mermi": {
+     "tur": "buyu",
+     "x": 78,
+     "y": 122,
+     "hiz": 780,
+     "cekim": 0,
+     "omur": 0.95,
+     "uzak": 700
+    }
+   },
+   "v2": {
+    "sure": 0.4,
+    "vur": [
+     0.14,
+     0.16
+    ],
+    "hasar": 11,
+    "itme": [
+     110,
+     0
+    ],
+    "ileri": 10,
+    "zincir": 0.28,
+    "don": 0.03,
+    "sers": 0.3,
+    "guc": 1,
+    "sonra": "v3",
+    "mermi": {
+     "tur": "buyu",
+     "x": 78,
+     "y": 106,
+     "hiz": 780,
+     "cekim": 0,
+     "omur": 0.95,
+     "uzak": 700
+    }
+   },
+   "v3": {
+    "sure": 0.7,
+    "vur": [
+     0.33,
+     0.35
+    ],
+    "hasar": 25,
+    "itme": [
+     320,
+     300
+    ],
+    "ileri": -60,
+    "zincir": 0.56,
+    "don": 0.08,
+    "sers": 0.6,
+    "guc": 3,
+    "sonra": "v1",
+    "mermi": {
+     "tur": "ates",
+     "x": 78,
+     "y": 122,
+     "hiz": 620,
+     "cekim": 0,
+     "omur": 1.1,
+     "uzak": 700,
+     "alan": 96
+    }
+   },
+   "yukari": {
+    "sure": 0.56,
+    "vur": [
+     0.17,
+     0.3
+    ],
+    "kutu": [
+     20,
+     -10,
+     130,
+     240
+    ],
+    "hasar": 16,
+    "itme": [
+     30,
+     760
+    ],
+    "ileri": 0,
+    "zincir": 0.38,
+    "don": 0.07,
+    "sers": 0.7,
+    "guc": 2,
+    "sonra": "v1",
+    "sutun": 84
+   },
+   "h1": {
+    "sure": 0.38,
+    "vur": [
+     0.13,
+     0.15
+    ],
+    "hasar": 11,
+    "itme": [
+     90,
+     160
+    ],
+    "ileri": 0,
+    "zincir": 0.26,
+    "don": 0.03,
+    "sers": 0.4,
+    "guc": 1,
+    "sonra": "h2",
+    "mermi": {
+     "tur": "buyu",
+     "x": 78,
+     "y": 122,
+     "hiz": 780,
+     "cekim": 0,
+     "omur": 0.95,
+     "uzak": 700
+    }
+   },
+   "h2": {
+    "sure": 0.38,
+    "vur": [
+     0.13,
+     0.15
+    ],
+    "hasar": 11,
+    "itme": [
+     90,
+     160
+    ],
+    "ileri": 0,
+    "zincir": 0.26,
+    "don": 0.03,
+    "sers": 0.4,
+    "guc": 1,
+    "sonra": "h1",
+    "mermi": {
+     "tur": "buyu",
+     "x": 78,
+     "y": 122,
+     "hiz": 780,
+     "cekim": 0,
+     "omur": 0.95,
+     "uzak": 700
+    }
+   },
+   "dalis": {
+    "sure": 0.46,
+    "vur": [
+     0,
+     0.08
+    ],
+    "kutu": [
+     -140,
+     -14,
+     280,
+     110
+    ],
+    "hasar": 19,
+    "itme": [
+     300,
+     380
+    ],
+    "ileri": 0,
+    "zincir": 0.34,
+    "don": 0.08,
+    "sers": 0.6,
+    "guc": 3
+   },
+   "ozel": {
+    "sure": 1.35,
+    "vur": [
+     0.4,
+     0.42
+    ],
+    "hasar": 30,
+    "itme": [
+     90,
+     260
+    ],
+    "ileri": 0,
+    "zincir": 1.15,
+    "don": 0.05,
+    "sers": 0.7,
+    "guc": 4,
+    "koru": 1.3,
+    "patla": 0,
+    "yildirim": {
+     "n": 9,
+     "ara": 0.085,
+     "uzak": 460,
+     "r": 58
+    }
+   },
+   "g1": {
+    "anim": "yukari",
+    "ad": "Buz halkası",
+    "yazi": "Çevresini dondurur, yakındaki düşmanlar uzun süre yavaşlar.",
+    "simge": 5,
+    "bekle": 8,
+    "sure": 0.56,
+    "vur": [
+     0.17,
+     0.3
+    ],
+    "kutu": [
+     -210,
+     -20,
+     420,
+     200
+    ],
+    "hasar": 22,
+    "itme": [
+     300,
+     120
+    ],
+    "ileri": 0,
+    "zincir": 0.42,
+    "don": 0.06,
+    "sers": 0.8,
+    "guc": 3,
+    "yavas": 4,
+    "koru": 0.4,
+    "art": [
+     {
+      "t": 0,
+      "x": 0,
+      "r": 170,
+      "olay": "buz",
+      "s": {
+       "hasar": 6,
+       "itme": [
+        40,
+        0
+       ],
+       "don": 0.02,
+       "sers": 0.3,
+       "guc": 1
+      }
+     }
+    ]
+   },
+   "g2": {
+    "anim": "v3",
+    "ad": "Yıldız yağmuru",
+    "yazi": "Önündeki alana gökten büyülü taşlar yağar.",
+    "simge": 2,
+    "sv": 5,
+    "bekle": 12,
+    "sure": 0.7,
+    "vur": [
+     0.33,
+     0.35
+    ],
+    "hasar": 10,
+    "itme": [
+     0,
+     0
+    ],
+    "ileri": 0,
+    "zincir": 0.56,
+    "don": 0,
+    "sers": 0.3,
+    "guc": 1,
+    "yagmur": {
+     "bas": 0.15,
+     "ara": 0.13,
+     "n": 9,
+     "x": 300,
+     "en": 210,
+     "s": {
+      "hasar": 21,
+      "itme": [
+       120,
+       260
+      ],
+      "don": 0.03,
+      "sers": 0.5,
+      "guc": 2,
+      "mermi": {
+       "tur": "ates",
+       "hiz": 1050,
+       "cekim": 200,
+       "alan": 84,
+       "omur": 2
+      }
+     }
+    }
+   }
   }
  },
  "suikastci": {
   "ad": "Suikastçı",
   "rol": "Hızlı ve ölümcül gölge",
   "silah": "Çift hançer",
-  "olcu": [2, 4, 5, 1],
+  "olcu": [
+   2,
+   4,
+   5,
+   1
+  ],
   "can": 98,
   "hiz": 385,
   "ivme": 3000,
@@ -95,27 +1088,340 @@
   "zipla": 860,
   "en": 21,
   "boy": 122,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.24, "hiz": 1000, "bekle": 0.42, "dokunulmaz": 0.24},
-  "savun": {"tur": "golge", "ad": "Gölge adımı", "yazi": "Düşmanın arkasında belirir. Sonraki vuruşu iki kattan çok acıtır.", "bekle": 1.3, "koru": 0.42, "uzak": 330, "ileri": 210, "keskin": 1.4},
-  "guc": {"ad": "Gölge dansı", "yazi": "Düşmandan düşmana sıçrayıp hepsini biçer."},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.24,
+   "hiz": 1000,
+   "bekle": 0.42,
+   "dokunulmaz": 0.24
+  },
+  "savun": {
+   "tur": "golge",
+   "ad": "Gölge adımı",
+   "yazi": "Düşmanın arkasında belirir. Sonraki vuruşu iki kattan çok acıtır.",
+   "bekle": 1.3,
+   "koru": 0.42,
+   "uzak": 330,
+   "ileri": 210,
+   "keskin": 1.4
+  },
+  "guc": {
+   "ad": "Gölge dansı",
+   "yazi": "Düşmandan düşmana sıçrayıp hepsini biçer."
+  },
   "saldiri": {
-   "v1": {"sure": 0.27, "vur": [0.06, 0.12], "kutu": [-8, 20, 108, 88], "hasar": 8, "itme": [90, 0], "ileri": 230, "zincir": 0.145, "don": 0.035, "sers": 0.28, "guc": 1, "sonra": "v2"},
-   "v2": {"sure": 0.27, "vur": [0.06, 0.12], "kutu": [-8, 16, 110, 92], "hasar": 8, "itme": [90, 0], "ileri": 230, "zincir": 0.145, "don": 0.035, "sers": 0.28, "guc": 1, "sonra": "v3"},
-   "v3": {"sure": 0.36, "vur": [0.08, 0.2], "kutu": [-30, 0, 140, 140], "hasar": 10, "itme": [110, 0], "ileri": 260, "zincir": 0.23, "don": 0.045, "sers": 0.34, "guc": 2, "sonra": "v4"},
-   "v4": {"sure": 0.44, "vur": [0.11, 0.18], "kutu": [-6, 20, 142, 86], "hasar": 17, "itme": [380, 120], "ileri": 430, "zincir": 0.33, "don": 0.08, "sers": 0.45, "guc": 3, "sonra": "v1"},
-   "yukari": {"sure": 0.42, "vur": [0.08, 0.18], "kutu": [-14, 0, 104, 180], "hasar": 12, "itme": [50, 740], "ileri": 90, "zincir": 0.24, "don": 0.07, "sers": 0.7, "guc": 2, "sonra": "v1"},
-   "h1": {"sure": 0.26, "vur": [0.05, 0.12], "kutu": [-14, -4, 112, 118], "hasar": 8, "itme": [60, 240], "ileri": 0, "zincir": 0.14, "don": 0.04, "sers": 0.5, "guc": 1, "sonra": "h2"},
-   "h2": {"sure": 0.36, "vur": [0.06, 0.2], "kutu": [-40, -20, 150, 150], "hasar": 12, "itme": [220, 170], "ileri": 0, "zincir": 0.26, "don": 0.06, "sers": 0.5, "guc": 2, "sonra": "h1"},
-   "dalis": {"sure": 0.34, "vur": [0, 0.08], "kutu": [-80, -14, 160, 90], "hasar": 20, "itme": [160, 400], "ileri": 0, "zincir": 0.22, "don": 0.08, "sers": 0.6, "guc": 3},
-   "ozel": {"sure": 1.12, "vur": [0.14, 0.98], "hasar": 17, "itme": [60, 120], "ileri": 0, "zincir": 1.02, "don": 0.02, "sers": 0.7, "guc": 2, "koru": 1.3, "patla": 0, "tekrar": 0.1, "golge": 430}
+   "v1": {
+    "sure": 0.27,
+    "vur": [
+     0.06,
+     0.12
+    ],
+    "kutu": [
+     -8,
+     20,
+     108,
+     88
+    ],
+    "hasar": 8,
+    "itme": [
+     90,
+     0
+    ],
+    "ileri": 230,
+    "zincir": 0.145,
+    "don": 0.035,
+    "sers": 0.28,
+    "guc": 1,
+    "sonra": "v2"
+   },
+   "v2": {
+    "sure": 0.27,
+    "vur": [
+     0.06,
+     0.12
+    ],
+    "kutu": [
+     -8,
+     16,
+     110,
+     92
+    ],
+    "hasar": 8,
+    "itme": [
+     90,
+     0
+    ],
+    "ileri": 230,
+    "zincir": 0.145,
+    "don": 0.035,
+    "sers": 0.28,
+    "guc": 1,
+    "sonra": "v3"
+   },
+   "v3": {
+    "sure": 0.36,
+    "vur": [
+     0.08,
+     0.2
+    ],
+    "kutu": [
+     -30,
+     0,
+     140,
+     140
+    ],
+    "hasar": 10,
+    "itme": [
+     110,
+     0
+    ],
+    "ileri": 260,
+    "zincir": 0.23,
+    "don": 0.045,
+    "sers": 0.34,
+    "guc": 2,
+    "sonra": "v4"
+   },
+   "v4": {
+    "sure": 0.44,
+    "vur": [
+     0.11,
+     0.18
+    ],
+    "kutu": [
+     -6,
+     20,
+     142,
+     86
+    ],
+    "hasar": 17,
+    "itme": [
+     380,
+     120
+    ],
+    "ileri": 430,
+    "zincir": 0.33,
+    "don": 0.08,
+    "sers": 0.45,
+    "guc": 3,
+    "sonra": "v1"
+   },
+   "yukari": {
+    "sure": 0.42,
+    "vur": [
+     0.08,
+     0.18
+    ],
+    "kutu": [
+     -14,
+     0,
+     104,
+     180
+    ],
+    "hasar": 12,
+    "itme": [
+     50,
+     740
+    ],
+    "ileri": 90,
+    "zincir": 0.24,
+    "don": 0.07,
+    "sers": 0.7,
+    "guc": 2,
+    "sonra": "v1"
+   },
+   "h1": {
+    "sure": 0.26,
+    "vur": [
+     0.05,
+     0.12
+    ],
+    "kutu": [
+     -14,
+     -4,
+     112,
+     118
+    ],
+    "hasar": 8,
+    "itme": [
+     60,
+     240
+    ],
+    "ileri": 0,
+    "zincir": 0.14,
+    "don": 0.04,
+    "sers": 0.5,
+    "guc": 1,
+    "sonra": "h2"
+   },
+   "h2": {
+    "sure": 0.36,
+    "vur": [
+     0.06,
+     0.2
+    ],
+    "kutu": [
+     -40,
+     -20,
+     150,
+     150
+    ],
+    "hasar": 12,
+    "itme": [
+     220,
+     170
+    ],
+    "ileri": 0,
+    "zincir": 0.26,
+    "don": 0.06,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "h1"
+   },
+   "dalis": {
+    "sure": 0.34,
+    "vur": [
+     0,
+     0.08
+    ],
+    "kutu": [
+     -80,
+     -14,
+     160,
+     90
+    ],
+    "hasar": 20,
+    "itme": [
+     160,
+     400
+    ],
+    "ileri": 0,
+    "zincir": 0.22,
+    "don": 0.08,
+    "sers": 0.6,
+    "guc": 3
+   },
+   "ozel": {
+    "sure": 1.12,
+    "vur": [
+     0.14,
+     0.98
+    ],
+    "hasar": 17,
+    "itme": [
+     60,
+     120
+    ],
+    "ileri": 0,
+    "zincir": 1.02,
+    "don": 0.02,
+    "sers": 0.7,
+    "guc": 2,
+    "koru": 1.3,
+    "patla": 0,
+    "tekrar": 0.1,
+    "golge": 430
+   },
+   "g1": {
+    "anim": "v2",
+    "ad": "Hançer yelpazesi",
+    "yazi": "Zehirli beş hançeri birden savurur.",
+    "simge": 3,
+    "bekle": 6,
+    "sure": 0.36,
+    "vur": [
+     0.08,
+     0.1
+    ],
+    "hasar": 9,
+    "itme": [
+     120,
+     60
+    ],
+    "ileri": 60,
+    "zincir": 0.26,
+    "don": 0.03,
+    "sers": 0.4,
+    "guc": 2,
+    "yak": {
+     "tur": "zehir",
+     "hasar": 5,
+     "sure": 4
+    },
+    "mermi": {
+     "tur": "hancer",
+     "x": 40,
+     "y": 78,
+     "hiz": 1050,
+     "cekim": 60,
+     "omur": 0.8,
+     "uzak": 560,
+     "aci": [
+      -14,
+      -7,
+      0,
+      7,
+      14
+     ]
+    }
+   },
+   "g2": {
+    "anim": "h2",
+    "ad": "Kan girdabı",
+    "yazi": "Dönerek ileri kayar, değdiği herkesi kanatır.",
+    "simge": 9,
+    "sv": 5,
+    "bekle": 9,
+    "sure": 0.62,
+    "vur": [
+     0.04,
+     0.52
+    ],
+    "kutu": [
+     -110,
+     -10,
+     220,
+     150
+    ],
+    "hasar": 11,
+    "itme": [
+     70,
+     90
+    ],
+    "ileri": 0,
+    "zincir": 0.5,
+    "don": 0.015,
+    "sers": 0.4,
+    "guc": 2,
+    "koru": 0.6,
+    "kay": [
+     0,
+     0.5,
+     560
+    ],
+    "tekrar": 0.12,
+    "yak": {
+     "tur": "kan",
+     "hasar": 6,
+     "sure": 4
+    }
+   }
   }
  },
  "barbar": {
   "ad": "Barbar",
   "rol": "Ağır vuran öfkeli savaşçı",
   "silah": "Çift ağızlı balta",
-  "olcu": [5, 5, 2, 1],
+  "olcu": [
+   5,
+   5,
+   2,
+   1
+  ],
   "can": 142,
   "hiz": 322,
   "ivme": 3000,
@@ -123,27 +1429,330 @@
   "zipla": 800,
   "en": 27,
   "boy": 136,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.32, "hiz": 740, "bekle": 0.7, "dokunulmaz": 0.24},
-  "savun": {"tur": "kukre", "ad": "Savaş narası", "yazi": "Yakındaki düşmanlar sersemler. Beş saniye daha sert vurur.", "bekle": 5, "koru": 0.55, "ofke": 5},
-  "guc": {"ad": "Kasırga", "yazi": "Baltasıyla dönerken yürür, değdiği herkesi savurur."},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.32,
+   "hiz": 740,
+   "bekle": 0.7,
+   "dokunulmaz": 0.24
+  },
+  "savun": {
+   "tur": "kukre",
+   "ad": "Savaş narası",
+   "yazi": "Yakındaki düşmanlar sersemler. Beş saniye daha sert vurur.",
+   "bekle": 5,
+   "koru": 0.55,
+   "ofke": 5
+  },
+  "guc": {
+   "ad": "Kasırga",
+   "yazi": "Baltasıyla dönerken yürür, değdiği herkesi savurur."
+  },
   "saldiri": {
-   "v1": {"sure": 0.54, "vur": [0.15, 0.26], "kutu": [-20, 8, 164, 120], "hasar": 19, "itme": [220, 0], "ileri": 190, "zincir": 0.34, "don": 0.08, "sers": 0.42, "guc": 2, "sonra": "v2"},
-   "v2": {"sure": 0.55, "vur": [0.15, 0.26], "kutu": [-20, 4, 168, 130], "hasar": 21, "itme": [240, 0], "ileri": 190, "zincir": 0.36, "don": 0.08, "sers": 0.42, "guc": 2, "sonra": "v3"},
-   "v3": {"sure": 0.78, "vur": [0.27, 0.36], "kutu": [-20, -10, 190, 190], "hasar": 40, "itme": [480, 300], "ileri": 320, "zincir": 0.62, "don": 0.13, "sers": 0.6, "guc": 4, "sonra": "v1", "yer": 100},
-   "yukari": {"sure": 0.62, "vur": [0.15, 0.27], "kutu": [-14, 0, 140, 210], "hasar": 21, "itme": [60, 790], "ileri": 90, "zincir": 0.38, "don": 0.1, "sers": 0.7, "guc": 3, "sonra": "v1"},
-   "h1": {"sure": 0.44, "vur": [0.11, 0.22], "kutu": [-20, -8, 150, 140], "hasar": 17, "itme": [100, 240], "ileri": 0, "zincir": 0.26, "don": 0.07, "sers": 0.5, "guc": 2, "sonra": "h2"},
-   "h2": {"sure": 0.5, "vur": [0.12, 0.24], "kutu": [-30, -20, 166, 160], "hasar": 22, "itme": [340, 190], "ileri": 0, "zincir": 0.38, "don": 0.09, "sers": 0.5, "guc": 3, "sonra": "h1"},
-   "dalis": {"sure": 0.52, "vur": [0, 0.08], "kutu": [-160, -14, 320, 110], "hasar": 30, "itme": [300, 460], "ileri": 0, "zincir": 0.4, "don": 0.11, "sers": 0.7, "guc": 4},
-   "kukre": {"sure": 0.62, "vur": [0.18, 0.28], "kutu": [-210, -30, 420, 230], "hasar": 5, "itme": [330, 0], "ileri": 0, "zincir": 0.44, "don": 0.05, "sers": 0.9, "guc": 3, "sersem": 1},
-   "ozel": {"sure": 1.75, "vur": [0.2, 1.52], "kutu": [-140, -20, 280, 150], "hasar": 15, "itme": [130, 130], "ileri": 0, "zincir": 1.6, "don": 0.02, "sers": 0.5, "guc": 2, "koru": 1.75, "patla": 0, "tekrar": 0.17, "yuru": 0.85}
+   "v1": {
+    "sure": 0.54,
+    "vur": [
+     0.15,
+     0.26
+    ],
+    "kutu": [
+     -20,
+     8,
+     164,
+     120
+    ],
+    "hasar": 19,
+    "itme": [
+     220,
+     0
+    ],
+    "ileri": 190,
+    "zincir": 0.34,
+    "don": 0.08,
+    "sers": 0.42,
+    "guc": 2,
+    "sonra": "v2"
+   },
+   "v2": {
+    "sure": 0.55,
+    "vur": [
+     0.15,
+     0.26
+    ],
+    "kutu": [
+     -20,
+     4,
+     168,
+     130
+    ],
+    "hasar": 21,
+    "itme": [
+     240,
+     0
+    ],
+    "ileri": 190,
+    "zincir": 0.36,
+    "don": 0.08,
+    "sers": 0.42,
+    "guc": 2,
+    "sonra": "v3"
+   },
+   "v3": {
+    "sure": 0.78,
+    "vur": [
+     0.27,
+     0.36
+    ],
+    "kutu": [
+     -20,
+     -10,
+     190,
+     190
+    ],
+    "hasar": 40,
+    "itme": [
+     480,
+     300
+    ],
+    "ileri": 320,
+    "zincir": 0.62,
+    "don": 0.13,
+    "sers": 0.6,
+    "guc": 4,
+    "sonra": "v1",
+    "yer": 100
+   },
+   "yukari": {
+    "sure": 0.62,
+    "vur": [
+     0.15,
+     0.27
+    ],
+    "kutu": [
+     -14,
+     0,
+     140,
+     210
+    ],
+    "hasar": 21,
+    "itme": [
+     60,
+     790
+    ],
+    "ileri": 90,
+    "zincir": 0.38,
+    "don": 0.1,
+    "sers": 0.7,
+    "guc": 3,
+    "sonra": "v1"
+   },
+   "h1": {
+    "sure": 0.44,
+    "vur": [
+     0.11,
+     0.22
+    ],
+    "kutu": [
+     -20,
+     -8,
+     150,
+     140
+    ],
+    "hasar": 17,
+    "itme": [
+     100,
+     240
+    ],
+    "ileri": 0,
+    "zincir": 0.26,
+    "don": 0.07,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "h2"
+   },
+   "h2": {
+    "sure": 0.5,
+    "vur": [
+     0.12,
+     0.24
+    ],
+    "kutu": [
+     -30,
+     -20,
+     166,
+     160
+    ],
+    "hasar": 22,
+    "itme": [
+     340,
+     190
+    ],
+    "ileri": 0,
+    "zincir": 0.38,
+    "don": 0.09,
+    "sers": 0.5,
+    "guc": 3,
+    "sonra": "h1"
+   },
+   "dalis": {
+    "sure": 0.52,
+    "vur": [
+     0,
+     0.08
+    ],
+    "kutu": [
+     -160,
+     -14,
+     320,
+     110
+    ],
+    "hasar": 30,
+    "itme": [
+     300,
+     460
+    ],
+    "ileri": 0,
+    "zincir": 0.4,
+    "don": 0.11,
+    "sers": 0.7,
+    "guc": 4
+   },
+   "kukre": {
+    "sure": 0.62,
+    "vur": [
+     0.18,
+     0.28
+    ],
+    "kutu": [
+     -210,
+     -30,
+     420,
+     230
+    ],
+    "hasar": 5,
+    "itme": [
+     330,
+     0
+    ],
+    "ileri": 0,
+    "zincir": 0.44,
+    "don": 0.05,
+    "sers": 0.9,
+    "guc": 3,
+    "sersem": 1
+   },
+   "ozel": {
+    "sure": 1.75,
+    "vur": [
+     0.2,
+     1.52
+    ],
+    "kutu": [
+     -140,
+     -20,
+     280,
+     150
+    ],
+    "hasar": 15,
+    "itme": [
+     130,
+     130
+    ],
+    "ileri": 0,
+    "zincir": 1.6,
+    "don": 0.02,
+    "sers": 0.5,
+    "guc": 2,
+    "koru": 1.75,
+    "patla": 0,
+    "tekrar": 0.17,
+    "yuru": 0.85
+   },
+   "g1": {
+    "anim": "v3",
+    "ad": "Sıçrayan balta",
+    "yazi": "Havaya sıçrar, baltasını düşmanın tepesine indirir.",
+    "simge": 3,
+    "bekle": 7,
+    "sure": 0.8,
+    "vur": [
+     0.4,
+     0.52
+    ],
+    "kutu": [
+     -70,
+     -20,
+     250,
+     190
+    ],
+    "hasar": 46,
+    "itme": [
+     260,
+     440
+    ],
+    "ileri": 300,
+    "zincir": 0.66,
+    "don": 0.13,
+    "sers": 0.8,
+    "guc": 5,
+    "zipla": 420,
+    "kay": [
+     0,
+     0.38,
+     560
+    ],
+    "yer": 100,
+    "koru": 0.45
+   },
+   "g2": {
+    "anim": "kukre",
+    "ad": "Kan hırsı",
+    "yazi": "Canının dörtte birini geri alır, sekiz saniye öfkelenir.",
+    "simge": 5,
+    "sv": 5,
+    "bekle": 18,
+    "sure": 0.62,
+    "vur": [
+     0.18,
+     0.28
+    ],
+    "kutu": [
+     -180,
+     -30,
+     360,
+     220
+    ],
+    "hasar": 8,
+    "itme": [
+     360,
+     0
+    ],
+    "ileri": 0,
+    "zincir": 0.46,
+    "don": 0.05,
+    "sers": 0.6,
+    "guc": 3,
+    "sersem": 1,
+    "can": 0.25,
+    "ofke": 8,
+    "koru": 0.6
+   }
   }
  },
  "paladin": {
   "ad": "Paladin",
   "rol": "Kutsal koruyucu",
   "silah": "Çekiç ve kalkan",
-  "olcu": [5, 3, 2, 1],
+  "olcu": [
+   5,
+   3,
+   2,
+   1
+  ],
   "can": 152,
   "hiz": 312,
   "ivme": 3000,
@@ -151,20 +1760,356 @@
   "zipla": 800,
   "en": 26,
   "boy": 128,
-  "binek": {"hiz": 640, "ivme": 900, "zipla": 860},
-  "atil": {"sure": 0.32, "hiz": 720, "bekle": 0.65, "dokunulmaz": 0.26},
-  "savun": {"tur": "kalkan", "ad": "Kutsal kalkan", "yazi": "Çok dayanıklıdır. Tam zamanında kaldırırsan düşman sersemler."},
-  "kalkan": {"savustur": 0.19, "sizan": 0.06, "dayan": 150, "bedel": 32, "dolum": 34},
-  "guc": {"ad": "Kutsal ışık", "yazi": "Gökten inen ışık düşmanı yakar, kendisine ve yanındakilere can verir."},
+  "binek": {
+   "hiz": 640,
+   "ivme": 900,
+   "zipla": 860
+  },
+  "atil": {
+   "sure": 0.32,
+   "hiz": 720,
+   "bekle": 0.65,
+   "dokunulmaz": 0.26
+  },
+  "savun": {
+   "tur": "kalkan",
+   "ad": "Kutsal kalkan",
+   "yazi": "Çok dayanıklıdır. Tam zamanında kaldırırsan düşman sersemler."
+  },
+  "kalkan": {
+   "savustur": 0.19,
+   "sizan": 0.06,
+   "dayan": 150,
+   "bedel": 32,
+   "dolum": 34
+  },
+  "guc": {
+   "ad": "Kutsal ışık",
+   "yazi": "Gökten inen ışık düşmanı yakar, kendisine ve yanındakilere can verir."
+  },
   "saldiri": {
-   "v1": {"sure": 0.44, "vur": [0.12, 0.21], "kutu": [-14, 8, 134, 120], "hasar": 15, "itme": [180, 0], "ileri": 190, "zincir": 0.27, "don": 0.07, "sers": 0.38, "guc": 2, "sonra": "v2"},
-   "v2": {"sure": 0.4, "vur": [0.1, 0.18], "kutu": [0, 16, 112, 96], "hasar": 10, "itme": [300, 0], "ileri": 330, "zincir": 0.26, "don": 0.07, "sers": 0.5, "guc": 2, "sonra": "v3"},
-   "v3": {"sure": 0.68, "vur": [0.23, 0.32], "kutu": [-20, -10, 170, 170], "hasar": 31, "itme": [420, 260], "ileri": 240, "zincir": 0.54, "don": 0.11, "sers": 0.55, "guc": 4, "sonra": "v1", "yer": 88},
-   "yukari": {"sure": 0.54, "vur": [0.12, 0.23], "kutu": [-14, 0, 124, 196], "hasar": 17, "itme": [50, 760], "ileri": 90, "zincir": 0.32, "don": 0.09, "sers": 0.7, "guc": 3, "sonra": "v1"},
-   "h1": {"sure": 0.38, "vur": [0.08, 0.18], "kutu": [-14, -4, 130, 124], "hasar": 13, "itme": [80, 240], "ileri": 0, "zincir": 0.2, "don": 0.06, "sers": 0.5, "guc": 1, "sonra": "h2"},
-   "h2": {"sure": 0.44, "vur": [0.09, 0.2], "kutu": [-24, -14, 146, 146], "hasar": 17, "itme": [320, 180], "ileri": 0, "zincir": 0.33, "don": 0.08, "sers": 0.5, "guc": 2, "sonra": "h1"},
-   "dalis": {"sure": 0.46, "vur": [0, 0.08], "kutu": [-140, -14, 280, 100], "hasar": 25, "itme": [260, 430], "ileri": 0, "zincir": 0.34, "don": 0.1, "sers": 0.65, "guc": 4},
-   "ozel": {"sure": 1.15, "vur": [0.44, 0.56], "kutu": [-270, -30, 540, 330], "hasar": 48, "itme": [380, 420], "ileri": 0, "zincir": 0.98, "don": 0.13, "sers": 0.9, "guc": 5, "sifa": 0.35}
+   "v1": {
+    "sure": 0.44,
+    "vur": [
+     0.12,
+     0.21
+    ],
+    "kutu": [
+     -14,
+     8,
+     134,
+     120
+    ],
+    "hasar": 15,
+    "itme": [
+     180,
+     0
+    ],
+    "ileri": 190,
+    "zincir": 0.27,
+    "don": 0.07,
+    "sers": 0.38,
+    "guc": 2,
+    "sonra": "v2"
+   },
+   "v2": {
+    "sure": 0.4,
+    "vur": [
+     0.1,
+     0.18
+    ],
+    "kutu": [
+     0,
+     16,
+     112,
+     96
+    ],
+    "hasar": 10,
+    "itme": [
+     300,
+     0
+    ],
+    "ileri": 330,
+    "zincir": 0.26,
+    "don": 0.07,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "v3"
+   },
+   "v3": {
+    "sure": 0.68,
+    "vur": [
+     0.23,
+     0.32
+    ],
+    "kutu": [
+     -20,
+     -10,
+     170,
+     170
+    ],
+    "hasar": 31,
+    "itme": [
+     420,
+     260
+    ],
+    "ileri": 240,
+    "zincir": 0.54,
+    "don": 0.11,
+    "sers": 0.55,
+    "guc": 4,
+    "sonra": "v1",
+    "yer": 88
+   },
+   "yukari": {
+    "sure": 0.54,
+    "vur": [
+     0.12,
+     0.23
+    ],
+    "kutu": [
+     -14,
+     0,
+     124,
+     196
+    ],
+    "hasar": 17,
+    "itme": [
+     50,
+     760
+    ],
+    "ileri": 90,
+    "zincir": 0.32,
+    "don": 0.09,
+    "sers": 0.7,
+    "guc": 3,
+    "sonra": "v1"
+   },
+   "h1": {
+    "sure": 0.38,
+    "vur": [
+     0.08,
+     0.18
+    ],
+    "kutu": [
+     -14,
+     -4,
+     130,
+     124
+    ],
+    "hasar": 13,
+    "itme": [
+     80,
+     240
+    ],
+    "ileri": 0,
+    "zincir": 0.2,
+    "don": 0.06,
+    "sers": 0.5,
+    "guc": 1,
+    "sonra": "h2"
+   },
+   "h2": {
+    "sure": 0.44,
+    "vur": [
+     0.09,
+     0.2
+    ],
+    "kutu": [
+     -24,
+     -14,
+     146,
+     146
+    ],
+    "hasar": 17,
+    "itme": [
+     320,
+     180
+    ],
+    "ileri": 0,
+    "zincir": 0.33,
+    "don": 0.08,
+    "sers": 0.5,
+    "guc": 2,
+    "sonra": "h1"
+   },
+   "dalis": {
+    "sure": 0.46,
+    "vur": [
+     0,
+     0.08
+    ],
+    "kutu": [
+     -140,
+     -14,
+     280,
+     100
+    ],
+    "hasar": 25,
+    "itme": [
+     260,
+     430
+    ],
+    "ileri": 0,
+    "zincir": 0.34,
+    "don": 0.1,
+    "sers": 0.65,
+    "guc": 4
+   },
+   "ozel": {
+    "sure": 1.15,
+    "vur": [
+     0.44,
+     0.56
+    ],
+    "kutu": [
+     -270,
+     -30,
+     540,
+     330
+    ],
+    "hasar": 48,
+    "itme": [
+     380,
+     420
+    ],
+    "ileri": 0,
+    "zincir": 0.98,
+    "don": 0.13,
+    "sers": 0.9,
+    "guc": 5,
+    "sifa": 0.35
+   },
+   "g1": {
+    "anim": "v3",
+    "ad": "Işık çekici",
+    "yazi": "Kutsal bir çekiç fırlatır, düştüğü yeri aydınlatıp patlatır.",
+    "simge": 3,
+    "bekle": 7,
+    "sure": 0.62,
+    "vur": [
+     0.24,
+     0.26
+    ],
+    "hasar": 32,
+    "itme": [
+     260,
+     240
+    ],
+    "ileri": 0,
+    "zincir": 0.5,
+    "don": 0.07,
+    "sers": 0.7,
+    "guc": 3,
+    "mermi": {
+     "tur": "isik",
+     "x": 70,
+     "y": 104,
+     "hiz": 760,
+     "cekim": 120,
+     "alan": 120,
+     "omur": 1.3
+    }
+   },
+   "g2": {
+    "anim": "v3",
+    "ad": "Kutsal toprak",
+    "yazi": "Bastığı yeri kutsar: düşmanı yakar, içindeki dostlara can verir.",
+    "simge": 11,
+    "sv": 5,
+    "bekle": 14,
+    "sure": 0.68,
+    "vur": [
+     0.23,
+     0.32
+    ],
+    "kutu": [
+     -150,
+     -10,
+     300,
+     170
+    ],
+    "hasar": 20,
+    "itme": [
+     200,
+     240
+    ],
+    "ileri": 0,
+    "zincir": 0.54,
+    "don": 0.08,
+    "sers": 0.6,
+    "guc": 3,
+    "art": [
+     {
+      "t": 0.1,
+      "x": 0,
+      "r": 210,
+      "olay": "toprak",
+      "sifa": 0.045,
+      "s": {
+       "hasar": 9,
+       "itme": [
+        60,
+        60
+       ],
+       "don": 0.02,
+       "sers": 0.3,
+       "guc": 1
+      }
+     },
+     {
+      "t": 0.9,
+      "x": 0,
+      "r": 210,
+      "olay": "toprak",
+      "sifa": 0.045,
+      "s": {
+       "hasar": 9,
+       "itme": [
+        60,
+        60
+       ],
+       "don": 0.02,
+       "sers": 0.3,
+       "guc": 1
+      }
+     },
+     {
+      "t": 1.7,
+      "x": 0,
+      "r": 210,
+      "olay": "toprak",
+      "sifa": 0.045,
+      "s": {
+       "hasar": 9,
+       "itme": [
+        60,
+        60
+       ],
+       "don": 0.02,
+       "sers": 0.3,
+       "guc": 1
+      }
+     },
+     {
+      "t": 2.5,
+      "x": 0,
+      "r": 210,
+      "olay": "toprak",
+      "sifa": 0.045,
+      "s": {
+       "hasar": 9,
+       "itme": [
+        60,
+        60
+       ],
+       "don": 0.02,
+       "sers": 0.3,
+       "guc": 1
+      }
+     }
+    ]
+   }
   }
  }
 }

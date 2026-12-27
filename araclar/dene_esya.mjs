@@ -1,6 +1,6 @@
 // Eşya kurallarını ekransız dener: node araclar/dene_esya.mjs
 import fs from 'fs'; import assert from 'assert'; import { dunyaKur, kayitYap } from '../site/js/mantik/dunya.js'; import { esyaYap, esyaOku, esyaGuc, satis, gelisBedel, takDurum, CANTA, GELIS } from '../site/js/mantik/esya.js';
-const K = new URL('../site/veri/', import.meta.url).pathname, j = a => JSON.parse(fs.readFileSync(K + a + '.json')), veri = { siniflar: j('siniflar'), dusmanlar: j('dusmanlar'), gorevler: j('gorevler'), yetenekler: j('yetenekler'), esyalar: j('esyalar') }, V = veri.esyalar, B = j('bolge/orman'), P = j('parcalar');
+const K = new URL('../site/veri/', import.meta.url).pathname, j = a => JSON.parse(fs.readFileSync(K + a + '.json')), veri = { siniflar: j('siniflar'), dusmanlar: j('dusmanlar'), gorevler: j('gorevler'), yetenekler: j('yetenekler'), esyalar: j('esyalar') }, V = veri.esyalar, B = j('bolge/karaorman'), P = j('parcalar');
 let t = 5; const R = () => (t = (t * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff, SN = Object.keys(veri.siniflar);
 // veri: her eşyanın resmi, adı, sözü var; adlar tek
 const ad = new Set(); for (const [k, e] of Object.entries(V.esya)) { assert(P.p['e_' + k] && P.p[`e_${k}_k`] && P.p['e_' + k][0] == 'e_' + e.tur, k); assert(e.ad && e.yazi && V.nadir[e.n] && !ad.has(e.ad), k); ad.add(e.ad); if (e.n > 2) assert(V.guc[e.guc], k); if (e.tur == 'yay') assert(P.esya[k]?.length == 4, k); }
@@ -23,5 +23,5 @@ for (const s of SN) {
   while (p.canta.length < CANTA) p.canta.push(esyaYap(V, R, s, 1, [1])); D.korlar.push({ id: 9999, tur: 'esya', sahip: p.id, e: esyaYap(V, R, s, 1, [1]), x: p.x, y: p.y + 12, vx: 0, vy: 0, t: 1 }); D.adim([0]); assert(D.olay.some(o => o.t == 'cantaDolu') && p.canta.length == CANTA); p.canta.pop(); D.adim([0]); assert.equal(p.canta.length, CANTA); assert(!D.korlar.length);
 }
 // görev ödülü eşya da verir
-{ const D = dunyaKur(j('bolge/kasaba'), veri, 2), p = D.oyuncuEkle('barbar', undefined, { gorev: { no: 0, hal: 'tamam', say: 8 } }); D.komut(p, { t: 'gorevVer' }); assert.equal(p.canta.length, 1); assert.equal(V.esya[p.canta[0].k].n, 1); }
+{ const D = dunyaKur(j('bolge/dunya'), veri, 2), p = D.oyuncuEkle('barbar', 2560, { sv: 5, gz: { a: { ana3: { n: 1, t: [] } }, b: ['ana1', 'ana2'] } }); D.komut(p, { t: 'gorevVer', id: 'ana3' }); assert.equal(p.canta.length, 1); assert.ok(V.esya[p.canta[0].k].n >= 1); }
 console.log('eşya denemesi geçti:', Object.keys(V.esya).length, 'eşya,', SN.length, 'sınıf');

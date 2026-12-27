@@ -1,6 +1,6 @@
 /* CESET: ölen karakterin uzuvları serbest kalır. Noktalar Verlet ile yürür, kemikler boylarını korur, eklemler insan gibi bükülür;
    yere, basamağa ve duvara çarpar. Silah ve kalkan elden çıkar. Yalnız görüntüdür: oyun mantığını ve ağı etkilemez. */
-import { IX } from './hareket.js?v=0beb30cf5c';
+import { IX } from './hareket.js?v=88d7f38e45';
 const { cos, sin, abs, min, max, hypot, atan2, PI, sign, sqrt } = Math, R = PI / 180, { kx, ky, gv, kf, dn, yy, tw, hw } = IX, H = 1 / 120, CEK = 2000;
 const KA = [2, 3], OM = [0, 1], BS = [12], sar = (a, m) => { a -= m; return a - Math.round(a / (2 * PI)) * 2 * PI + m; };
 // nokta sırası: 0 1 omuz (yakın, uzak) · 2 3 kalça · 4 5 dirsek, el (yakın) · 6 7 (uzak) · 8 9 diz, bilek (yakın) · 10 11 (uzak) · 12 baş

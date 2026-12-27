@@ -1,6 +1,6 @@
 // Yetenek ağacını ekransız dener: node araclar/dene_yetenek.mjs (her yetenek bir şey değiştiriyor mu, kurallar ve kayıt doğru mu, usta yetenekler çalışıyor mu)
 import fs from 'fs';import assert from 'assert';import {dunyaKur,kayitYap,VUR,OZEL,KALKAN,ATIL} from '../site/js/mantik/dunya.js';import {sinifYap,yetOku,yetDurum,dugumBul,harcanan} from '../site/js/mantik/yetenek.js';
-const K=new URL('../site/veri/',import.meta.url).pathname,j=a=>JSON.parse(fs.readFileSync(K+a+'.json'));const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar'),gorevler:j('gorevler'),yetenekler:j('yetenekler')},B=j('bolge/orman'),Y=veri.yetenekler;
+const K=new URL('../site/veri/',import.meta.url).pathname,j=a=>JSON.parse(fs.readFileSync(K+a+'.json'));const veri={siniflar:j('siniflar'),dusmanlar:j('dusmanlar'),gorevler:j('gorevler'),yetenekler:j('yetenekler')},B=j('bolge/karaorman'),Y=veri.yetenekler;
 const TAM=[3,2,2,1,3,2,2,1,3,2,2,1],bir=(i,r)=>{const L=Array(12).fill(0);L[i]=r;return L};let say=0;
 for(const sn in Y.agac){assert(Y.agac[sn].length==3);const sade=JSON.stringify(sinifYap(veri,sn,Array(12).fill(0)));for(let i=0;i<12;i++){const q=dugumBul(Y,sn,i);let once=sade;for(let r=1;r<=q.en;r++){const v=JSON.stringify(sinifYap(veri,sn,bir(i,r)));assert(v!=once,`${sn} ${q.ad} kademe ${r} etkisiz`);assert(!/null|NaN/.test(v.replace(sade,'')),`${sn} ${q.ad} bozuk`);once=v;say++}
   for(const [yol] of q.et){let o=sinifYap(veri,sn,bir(i,1));const y=yol.split('.');if(y[0]=='saldiri'&&y[1]!='*')assert(o.saldiri[y[1]],`${sn} ${q.ad}: ${y[1]} yok`)}}}
