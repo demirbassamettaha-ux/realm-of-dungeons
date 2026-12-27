@@ -1,5 +1,5 @@
 /* GİRDİ: klavye, dokunmatik ve oyun kolu tek sayıya (tuş maskesi) iner; mantık yalnız bunu görür. */
-import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI, IKSIR, GUC1, GUC2 } from './mantik/dunya.js?v=88d7f38e45';
+import { SOL, SAG, YUK, ASA, ZIPLA, VUR, ATIL, KALKAN, OZEL, ETKI, IKSIR, GUC1, GUC2 } from './mantik/dunya.js?v=9cbb7a2afb';
 // [ad, görünen ad, tuş biti, varsayılan iki tuş] · Fare0 sol, Fare1 orta, Fare2 sağ
 export const EYLEM = [['sol', 'Sola git', SOL, 'KeyA', 'ArrowLeft'], ['sag', 'Sağa git', SAG, 'KeyD', 'ArrowRight'], ['yuk', 'Yukarı', YUK, 'KeyW', 'ArrowUp'], ['asa', 'Aşağı', ASA, 'KeyS', 'ArrowDown'], ['zipla', 'Zıpla', ZIPLA, 'Space', 'KeyC'], ['vur', 'Vur', VUR, 'Fare0', 'KeyJ'], ['atil', 'Atıl', ATIL, 'ShiftLeft', 'KeyK'], ['kalkan', 'Savunma', KALKAN, 'Fare2', 'KeyL'], ['ozel', 'Özel güç', OZEL, 'KeyF', 'KeyU'], ['etki', 'Konuş / Gir / Bin', ETKI, 'KeyE', 'KeyG'], ['g1', 'Birinci beceri', GUC1, 'KeyR', 'Digit1'], ['g2', 'İkinci beceri', GUC2, 'KeyT', 'Digit2'], ['iksir', 'İksir iç', IKSIR, 'KeyQ', 'Digit3']];
 export const varsayilan = () => Object.fromEntries(EYLEM.map(e => [e[0], [e[3], e[4]]]));

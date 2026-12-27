@@ -1,15 +1,15 @@
 /* SAHNE: bölgeyi, karakterleri ve efektleri çizer. Mantığı yalnız okur; olay listesini görüntü, sarsıntı ve sese çevirir. */
-import { cizici } from '../cizici.js?v=88d7f38e45';
-import { Kukla } from './kukla.js?v=88d7f38e45';
-import { ISKELET } from './hareket.js?v=88d7f38e45';
-import { Goz, CesetGoz } from './goz.js?v=88d7f38e45';
-import { Ceset } from './ceset.js?v=88d7f38e45';
-import { At } from './at.js?v=88d7f38e45';
-import { Canli, CesetCanli, model } from './canli.js?v=88d7f38e45';
-import { havaKur } from './hava.js?v=88d7f38e45';
-import { etkVar } from '../mantik/dunya.js?v=88d7f38e45';
-import { kisiIs } from '../mantik/gorev.js?v=88d7f38e45';
-import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=88d7f38e45';
+import { cizici } from '../cizici.js?v=9cbb7a2afb';
+import { Kukla } from './kukla.js?v=9cbb7a2afb';
+import { ISKELET } from './hareket.js?v=9cbb7a2afb';
+import { Goz, CesetGoz } from './goz.js?v=9cbb7a2afb';
+import { Ceset } from './ceset.js?v=9cbb7a2afb';
+import { At } from './at.js?v=9cbb7a2afb';
+import { Canli, CesetCanli, model } from './canli.js?v=9cbb7a2afb';
+import { havaKur } from './hava.js?v=9cbb7a2afb';
+import { etkVar } from '../mantik/dunya.js?v=9cbb7a2afb';
+import { kisiIs } from '../mantik/gorev.js?v=9cbb7a2afb';
+import { Efekt, efektDokusu, yaziDokusu, ara } from './efekt.js?v=9cbb7a2afb';
 const { max, min, abs, sin, cos, floor, ceil, PI, exp, hypot, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v;
 const resim = u => new Promise((r, h) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => r(i)); i.onerror = () => h(Error(u)); i.src = u; });
 const TEL = matchMedia('(pointer:coarse)').matches;

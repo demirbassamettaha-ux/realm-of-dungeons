@@ -1,13 +1,14 @@
 /* ANA: yükleme, döngü, göstergeler, ayarlar. Kayıt anahtarları "rod-" ile başlar (adres Tosla Arena ile ortak). */
-import { dunyaKur, DT, ETKI, kayitYap, xpGerek } from './mantik/dunya.js?v=88d7f38e45';
-import { sahneKur } from './gorunum/sahne.js?v=88d7f38e45';
-import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js?v=88d7f38e45';
-import { yetEkran } from './yetenek_ekran.js?v=88d7f38e45';
-import { esyaEkran } from './esya_ekran.js?v=88d7f38e45';
-import { gorevEkran } from './gorev_ekran.js?v=88d7f38e45';
-import { dukkanEkran } from './dukkan_ekran.js?v=88d7f38e45';
-import { kisiIs, durum } from './mantik/gorev.js?v=88d7f38e45';
-import { SES } from './ses.js?v=88d7f38e45';
+import { dunyaKur, DT, ETKI, kayitYap, xpGerek } from './mantik/dunya.js?v=9cbb7a2afb';
+import { sahneKur } from './gorunum/sahne.js?v=9cbb7a2afb';
+import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js?v=9cbb7a2afb';
+import { yetEkran } from './yetenek_ekran.js?v=9cbb7a2afb';
+import { esyaEkran } from './esya_ekran.js?v=9cbb7a2afb';
+import { YER } from './mantik/esya.js?v=9cbb7a2afb';
+import { gorevEkran } from './gorev_ekran.js?v=9cbb7a2afb';
+import { dukkanEkran } from './dukkan_ekran.js?v=9cbb7a2afb';
+import { kisiIs, durum } from './mantik/gorev.js?v=9cbb7a2afb';
+import { SES } from './ses.js?v=9cbb7a2afb';
 const SURUM = new URL(import.meta.url).search, $ = i => document.getElementById(i), json = u => fetch(u + SURUM).then(r => { if (!r.ok) throw Error(u); return r.json(); }), TEL = matchMedia('(pointer:coarse)').matches;
 const A = Object.assign({ ses: 80, muzik: 55, gr: -1, sarsinti: 1, fps: 0, olcek: 1 }, (() => { try { return JSON.parse(localStorage.getItem('rod-ayar')) || {}; } catch { return {}; } })());
 const sakla = () => { try { localStorage.setItem('rod-ayar', JSON.stringify(A)); } catch { } };
@@ -58,7 +59,7 @@ async function isinla(ad, x, istek) {
   if (gecT) return; gecT = true; const p = $('perde'), bek = n => new Promise(r => setTimeout(r, n)); p.classList.add('var'); $('perdeY').textContent = ad; try { await Promise.all([S.hazir(x), bek(380)]); D.komut(ben, istek); for (const o of D.olay) S.olay(o); kaydet(); } catch (e) { console.error(e); bildir('Yol kapalı', 'Bağlantını kontrol edip tekrar dene'); } acc = 0; await bek(120); p.classList.remove('var'); gecT = false;
 }
 const esyaIsit = K => Promise.all(['silah', 'yan'].map(y => K?.takili?.[y]?.k).filter(k => Object.hasOwn(veri.esyalar.esya, k || '')).map(k => S.esya(veri.esyalar.esya[k].tur)));
-const isit = () => setTimeout(() => { const s = veri.esyalar.sinif[ben.sinif]; for (const t of [s.silah, s.yan]) if (t) S.esya(t); }, 4000), kapiIsit = () => { for (const k of bolge.kapi || []) if (k.hedef != bolge.kod && !k.isi && Math.abs(k.x - ben.x) < 1300) { k.isi = 1; json(`veri/bolge/${k.hedef}.json`).then(b => S.isit(b, k.gx)).catch(() => { k.isi = 0; }); } };
+const isit = () => setTimeout(() => { const s = veri.esyalar.sinif[ben.sinif]; for (const t of new Set(YER.map(y => s[y]))) if (t) S.esya(t); }, 4000), kapiIsit = () => { for (const k of bolge.kapi || []) if (k.hedef != bolge.kod && !k.isi && Math.abs(k.x - ben.x) < 1300) { k.isi = 1; json(`veri/bolge/${k.hedef}.json`).then(b => S.isit(b, k.gx)).catch(() => { k.isi = 0; }); } };
 
 /* ---- görev göstergesi ve konuşma ---- */
 let arYazi = '', gorT = 0;

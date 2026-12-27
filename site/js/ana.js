@@ -4,6 +4,7 @@ import { sahneKur } from './gorunum/sahne.js';
 import { girdiKur, EYLEM, varsayilan, gecerli, tusAdi } from './girdi.js';
 import { yetEkran } from './yetenek_ekran.js';
 import { esyaEkran } from './esya_ekran.js';
+import { YER } from './mantik/esya.js';
 import { gorevEkran } from './gorev_ekran.js';
 import { dukkanEkran } from './dukkan_ekran.js';
 import { kisiIs, durum } from './mantik/gorev.js';
@@ -58,7 +59,7 @@ async function isinla(ad, x, istek) {
   if (gecT) return; gecT = true; const p = $('perde'), bek = n => new Promise(r => setTimeout(r, n)); p.classList.add('var'); $('perdeY').textContent = ad; try { await Promise.all([S.hazir(x), bek(380)]); D.komut(ben, istek); for (const o of D.olay) S.olay(o); kaydet(); } catch (e) { console.error(e); bildir('Yol kapalı', 'Bağlantını kontrol edip tekrar dene'); } acc = 0; await bek(120); p.classList.remove('var'); gecT = false;
 }
 const esyaIsit = K => Promise.all(['silah', 'yan'].map(y => K?.takili?.[y]?.k).filter(k => Object.hasOwn(veri.esyalar.esya, k || '')).map(k => S.esya(veri.esyalar.esya[k].tur)));
-const isit = () => setTimeout(() => { const s = veri.esyalar.sinif[ben.sinif]; for (const t of [s.silah, s.yan]) if (t) S.esya(t); }, 4000), kapiIsit = () => { for (const k of bolge.kapi || []) if (k.hedef != bolge.kod && !k.isi && Math.abs(k.x - ben.x) < 1300) { k.isi = 1; json(`veri/bolge/${k.hedef}.json`).then(b => S.isit(b, k.gx)).catch(() => { k.isi = 0; }); } };
+const isit = () => setTimeout(() => { const s = veri.esyalar.sinif[ben.sinif]; for (const t of new Set(YER.map(y => s[y]))) if (t) S.esya(t); }, 4000), kapiIsit = () => { for (const k of bolge.kapi || []) if (k.hedef != bolge.kod && !k.isi && Math.abs(k.x - ben.x) < 1300) { k.isi = 1; json(`veri/bolge/${k.hedef}.json`).then(b => S.isit(b, k.gx)).catch(() => { k.isi = 0; }); } };
 
 /* ---- görev göstergesi ve konuşma ---- */
 let arYazi = '', gorT = 0;

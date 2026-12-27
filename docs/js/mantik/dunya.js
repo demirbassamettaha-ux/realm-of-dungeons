@@ -1,10 +1,10 @@
 /* OYUN MANTIĞI: ekran, ses ve ağ bilmez; ileride olduğu gibi sunucuya taşınabilir. Saniyede 60 sabit adım.
    Dışarıya yalnız durum (oyuncular, dusmanlar, korlar) ve olay listesi verir. */
-import { alanKur, yurut } from './alan.js?v=88d7f38e45';
-import { rasgele } from './rasgele.js?v=88d7f38e45';
-import { sinifYap, yetOku, yetDurum, harcanan, sifirBedel, DUGUM } from './yetenek.js?v=88d7f38e45';
-import { gorevOku, gorevYazK, say as gorevSayV, durum as gorevDurum, adet as gorevAdet } from './gorev.js?v=88d7f38e45';
-import { esyaYap, esyaIsle, cantaOku, takiliOku, takDurum, esyaBul, esyaYer, satis, gelisBedel, CANTA, GELIS, YER } from './esya.js?v=88d7f38e45';
+import { alanKur, yurut } from './alan.js?v=9cbb7a2afb';
+import { rasgele } from './rasgele.js?v=9cbb7a2afb';
+import { sinifYap, yetOku, yetDurum, harcanan, sifirBedel, DUGUM } from './yetenek.js?v=9cbb7a2afb';
+import { gorevOku, gorevYazK, say as gorevSayV, durum as gorevDurum, adet as gorevAdet } from './gorev.js?v=9cbb7a2afb';
+import { esyaYap, esyaIsle, cantaOku, takiliOku, takDurum, esyaBul, esyaYer, satis, gelisBedel, CANTA, GELIS, YER } from './esya.js?v=9cbb7a2afb';
 export const DT = 1 / 60, SOL = 1, SAG = 2, YUK = 4, ASA = 8, ZIPLA = 16, VUR = 32, ATIL = 64, KALKAN = 128, OZEL = 256, ETKI = 512, IKSIR = 1024, GUC1 = 2048, GUC2 = 4096;
 export const IKSIRMAX = 5, iksirFiyat = sv => 12 + 3 * sv;
 /* seviye: gereken deneyim ve her seviyenin gücü */

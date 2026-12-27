@@ -1,6 +1,6 @@
 /* DÜKKÂN: tüccarın tezgâhı. Mal ve fiyat mantıktan gelir, satın alma D.komut'tan geçer. */
-import { dukkan, fiyat, iksirFiyat, IKSIRMAX } from './mantik/dunya.js?v=88d7f38e45';
-import { esyaBul, esyaGuc, takDurum, ozYazi, CANTA } from './mantik/esya.js?v=88d7f38e45';
+import { dukkan, fiyat, iksirFiyat, IKSIRMAX } from './mantik/dunya.js?v=9cbb7a2afb';
+import { esyaBul, esyaGuc, takDurum, ozYazi, CANTA } from './mantik/esya.js?v=9cbb7a2afb';
 export function dukkanEkran({ $, veri, ben, dunya, komut, geri, tik, CAN, canta }) {
   let k = null, sec = 0, L = []; const V = () => veri().esyalar, yeni = (t, c, y) => { const e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; };
   function ciz() {

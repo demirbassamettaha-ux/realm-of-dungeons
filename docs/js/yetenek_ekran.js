@@ -1,5 +1,5 @@
 /* YETENEK EKRANI: üç dal, dal başına dört yetenek. Yatayda dallar satır, dikeyde sütundur. */
-import { dugumBul, dalPuan, harcanan, puanTop, sifirBedel, yetDurum, DUGUM } from './mantik/yetenek.js?v=88d7f38e45';
+import { dugumBul, dalPuan, harcanan, puanTop, sifirBedel, yetDurum, DUGUM } from './mantik/yetenek.js?v=9cbb7a2afb';
 export function yetEkran({ $, SURUM, ONEK, veri, ben, komut, geri, tik }) {
   let i = 0, emin = 0, T = []; const Y = () => veri().yetenekler;
   const simge = (e, n) => { e.style.backgroundImage = `url(g/s/yet_${ONEK[ben().sinif]}.webp${SURUM})`; e.style.backgroundPosition = `${(n & 3) / 3 * 100}% ${(n >> 2) / 2 * 100}%`; };

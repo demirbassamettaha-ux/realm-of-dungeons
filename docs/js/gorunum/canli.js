@@ -1,6 +1,6 @@
 /* CANLI: tek resimden bükülen ağ (köylü, asker, haydut, iskelet, kurt, örümcek…). Kukla ile aynı arayüzü sunar, oynanışa karışmaz.
    Veri veri/canli/<ad>.json: kemik [ad, üst, x0,y0,x1,y1], v [x,y,u,v, kemik,ağırlık ×3], q dörtlüler. Açı derece, artı yön ileri/yukarı (saatin tersi). */
-import { yay } from './esnek.js?v=88d7f38e45';
+import { yay } from './esnek.js?v=9cbb7a2afb';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, PI, exp, sign } = Math, sin_ = (v, a, b) => v < a ? a : v > b ? b : v, yum = u => (u = sin_(u, 0, 1)) * u * (3 - 2 * u), hiz_ = u => 1 - (1 - sin_(u, 0, 1)) ** 3;
 export function model(j, P, d) { // yüklenen veriyi çizime hazırlar
   const n = j.v.length / 10, K = j.kemik, ad = {}; K.forEach((k, i) => ad[k[0]] = i); const m = { ...j, n, K, ad, V: Float32Array.from(j.v), Q: Uint16Array.from(j.q), doku: d, B: K.length }; let y0 = 1e9; for (let i = 0; i < n; i++) y0 = min(y0, m.V[i * 10 + 1]); m.y0 = y0; if (ad.kolS != null) ayir(m); return m;

@@ -1,8 +1,8 @@
 /* KUKLA: iskeleti hesaplar, parçaları ışıklı çizer, pelerini yürütür. Oynanışa karışmaz.
    Duruş üç kattan oluşur: 1) hâle göre hedef duruş, 2) hâl değişince eski duruş ile hızını sürdürüp eriten geçiş (atlama yok),
    3) yaylı ekler: baş, ön kol ve kılıç gövdeyi geriden izler; iniş, darbe, hızlanma ve eğim üstüne biner. */
-import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=88d7f38e45';
-import { omurga, esnekCiz, yay, taban } from './esnek.js?v=88d7f38e45';
+import { ISKELET, DUR, IX, N, kare, dongu, ayak } from './hareket.js?v=9cbb7a2afb';
+import { omurga, esnekCiz, yay, taban } from './esnek.js?v=9cbb7a2afb';
 const R = Math.PI / 180, { cos, sin, abs, min, max, hypot, atan2, acos, PI, exp, sign } = Math, sinir = (v, a, b) => v < a ? a : v > b ? b : v, kar = (a, b, u) => a + (b - a) * u, yum = u => u * u * (3 - 2 * u);
 const { kx, ky, gv, kf, uo, ao, si, ua, aa, ka, ox, oy, oa, ax, ay, ab, dn, yy, tw, hw } = IX;
 const T1 = new Float32Array(N), ACI = [gv, kf, uo, ao, si, ua, aa, ka, oa, ab, dn], AY = [0, 0, 0];

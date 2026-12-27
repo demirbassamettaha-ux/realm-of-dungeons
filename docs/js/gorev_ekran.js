@@ -1,5 +1,5 @@
 /* HARİTA VE GÖREVLER: üstte dünyanın bölgeleri, altta görev defteri, sağda seçilenin ayrıntısı. Yol gösterme de buradadır. */
-import { durum, suren, adet, don } from './mantik/gorev.js?v=88d7f38e45';
+import { durum, suren, adet, don } from './mantik/gorev.js?v=9cbb7a2afb';
 export function gorevEkran({ $, SURUM, veri, ben, dunya, bolge, komut, geri, tik, git, bildir }) {
   let sec = null, B = [], T = []; const V = () => veri().gorevler, H = () => veri().harita, yeni = (t, c, y) => { const e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; };
   const bolumK = x => H().bolum.find(b => x >= b.x0 && x < b.x1) || H().bolum[0], kapiX = b => H().kapi.find(k => k.hedef == b)?.x, dunyaX = y => y.b == 'dunya' ? y.x > 99999 ? 420 : y.x : kapiX(y.b), disX = () => bolge().kod == 'dunya' ? ben().x > 99999 ? ben().donus : ben().x : kapiX(bolge().kod), acik = b => ben().kesif.has('b_' + b.kod);

@@ -47,6 +47,16 @@ def cevir(im, a, A, U, s, ters, pay=5):  # A -> (0,0), A->U yukarı; s = çıkt�
 def simge(im, a, A, U, tur):  # silah çapraz durur, ucu sağ üstte
     if tur == 'yay': im, m_ = im.copy(), np.zeros(a.shape, np.float32); cv2.line(m_, tuple(int(v) for v in A), tuple(int(v) for v in U), 1., 5, cv2.LINE_AA); m_ *= .75 * (1 - a); im[:] = im * (1 - m_[..., None]) + m_[..., None] * np.array([.78, .74, .66]); a = np.maximum(a, m_)
     t = 0 if tur == 'kalkan' else math.radians(38); v = U - A; c, n = math.cos(-t), math.sin(-t); o, _, _ = cevir(im, a, A, A + np.array([v[0] * c - v[1] * n, v[0] * n + v[1] * c]), 1, tur == 'yay'); o = paket.kirp(o, .04); h, w = o.shape[:2]; s = 116 / max(h, w); o = cv2.resize(cv2.GaussianBlur(o, (0, 0), max(.01, .38 / s)) if s < .8 else o, (max(1, round(w * s)), max(1, round(h * s))), interpolation=cv2.INTER_CUBIC).clip(0, 1); k = np.zeros((128, 128, 4), np.float32); h, w = o.shape[:2]; k[(128 - h) // 2:][:h, (128 - w) // 2:][:, :w] = o; return k
+def parcaEkle(R, kod, im, a, A, U, s, ters):  # elde ya da yerde görünen parça ve koyu kenarı
+    o, x0, y0 = cevir(im, a, A, U, s, ters); al = o[..., 3]; n = kesim.kabartma(al, 10); c = o[..., :3] / np.maximum(al, .05)[..., None]; mx, mn = c.max(2), c.min(2); isi = np.where((mx - mn < .16) & (mx > .45), .16, .04); isi = np.where((mx > .62) & (mx - mn > .42), .8, isi); R.append({'ad': 'e_' + kod, 'c': o, 'n': np.dstack([n, isi]), 'x0': x0 / Z, 'y1': -y0 / Z, 'z': Z})
+    k = cv2.dilate(al, np.ones((3, 3), np.uint8)); k = cv2.GaussianBlur(k, (0, 0), .7); k = k[:k.shape[0] // 2 * 2, :k.shape[1] // 2 * 2]; k = cv2.resize(k, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); R.append({'ad': f'e_{kod}_k', 'c': np.dstack([k] * 4), 'n': np.full((*k.shape, 3), .5, np.float32) * [1, 1, 0], 'x0': x0 / Z, 'y1': -y0 / Z, 'z': Z / 2})
+def yazdir(P, on, tur, R, S, W):  # atlas, yer listesi ve çanta simgeleri
+    for k in [k for k in P if k.startswith('e_' + on) and k[2 + len(on):].split('_')[0].isdigit()]: del P[k]
+    Bo = paket.diz(R, W); C = np.zeros((Bo, W, 4), np.float32); N = np.full((Bo, W, 3), .5, np.float32); N[..., 2] = 0
+    for q in R: h, w = q['c'].shape[:2]; y, x = q['y'], q['x']; C[y:y + h, x:x + w] = paket.duz(q['c'].astype(np.float32)); N[y:y + h, x:x + w] = q['n']; P[q['ad']] = ['e_' + tur, x, y, w, h, round(float(q['x0']), 2), round(float(q['y1']), 2), q['z']]
+    paket.yaz('e_' + tur, C, 88); paket.yaz(f'e_{tur}n', N, 86); sat = math.ceil(len(S) / 5); k = np.zeros((sat * 128, 640, 4), np.float32)
+    for i, o in enumerate(S): k[i // 5 * 128:][:128, i % 5 * 128:][:, :128] = o
+    paket.yaz('s/e_' + tur, paket.duz(k), 86)
 def kur(D, turler):
     P = D['p']; E_ = D.setdefault('esya', {})
     for tur in turler:
@@ -55,16 +65,10 @@ def kur(D, turler):
             kod = f'{on}{i + 1}'; eksen.kod = kod; im, a, b = kes(tur, kod, f, q); A, U = eksen(tur, a); uz = np.hypot(*(U - A)); s = boy * Z / uz; tut_ = .16 if kod == 'k11' else tut; T_ = A + (U - A) * tut_
             if tur == 'yay':  # tutma yeri yayın gövdesidir: eksene dik doğrultuda en dışta kalan yer
                 u = (U - A) / uz; d = np.array([-u[1], u[0]]); ys, xs = np.nonzero(a > .5); g = (np.stack([xs, ys], 1) - T_); al = np.abs(g @ u) < uz * .05; r = g[al] @ d; k = np.sign(r[np.abs(r).argmax()]); r = r * k; T_ = T_ + d * k * (r.min() + r.max()) / 2
-            o, x0, y0 = cevir(im, a, T_, T_ + (U - A), s, TERS); al = o[..., 3]; n = kesim.kabartma(al, 10); c = o[..., :3] / np.maximum(al, .05)[..., None]; mx, mn = c.max(2), c.min(2); isi = np.where((mx - mn < .16) & (mx > .45), .16, .04); isi = np.where((mx > .62) & (mx - mn > .42), .8, isi); R.append({'ad': 'e_' + kod, 'c': o, 'n': np.dstack([n, isi]), 'x0': x0 / Z, 'y1': -y0 / Z, 'z': Z})
-            k = cv2.dilate(al, np.ones((3, 3), np.uint8)); k = cv2.GaussianBlur(k, (0, 0), .7); k = k[:k.shape[0] // 2 * 2, :k.shape[1] // 2 * 2]; k = cv2.resize(k, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); R.append({'ad': f'e_{kod}_k', 'c': np.dstack([k] * 4), 'n': np.full((*k.shape, 3), .5, np.float32) * [1, 1, 0], 'x0': x0 / Z, 'y1': -y0 / Z, 'z': Z / 2})
+            parcaEkle(R, kod, im, a, T_, T_ + (U - A), s, TERS)
             if tur == 'yay':
                 F = lambda p: (lambda v: [round(float(-(v[0] * math.cos(-t) - v[1] * math.sin(-t)) * s / Z), 1), round(float(-(v[0] * math.sin(-t) + v[1] * math.cos(-t)) * s / Z), 1)])(p - T_); dx, dy = U - A; t = math.atan2(dx, -dy); E_[kod] = F(U) + F(A)
             S.append(simge(im, a, A, U, tur))
-        for k in [k for k in P if k.startswith('e_' + on) and k[2 + len(on):].split('_')[0].isdigit()]: del P[k]
-        W = 768 if tur in ('kalkan', 'asa') else 640; W = W // 4 * 4; Bo = paket.diz(R, W); C = np.zeros((Bo, W, 4), np.float32); N = np.full((Bo, W, 3), .5, np.float32); N[..., 2] = 0
-        for q in R: h, w = q['c'].shape[:2]; y, x = q['y'], q['x']; C[y:y + h, x:x + w] = paket.duz(q['c'].astype(np.float32)); N[y:y + h, x:x + w] = q['n']; P[q['ad']] = ['e_' + tur, x, y, w, h, round(float(q['x0']), 2), round(float(q['y1']), 2), q['z']]
-        paket.yaz('e_' + tur, C, 88); paket.yaz(f'e_{tur}n', N, 86); sat = math.ceil(len(S) / 5); k = np.zeros((sat * 128, 640, 4), np.float32)
-        for i, o in enumerate(S): k[i // 5 * 128:][:128, i % 5 * 128:][:, :128] = o
-        paket.yaz('s/e_' + tur, paket.duz(k), 86)
+        yazdir(P, on, tur, R, S, 768 if tur in ('kalkan', 'asa') else 640)
 if __name__ == '__main__':
     D = json.load(open(J)); kur(D, sys.argv[1:] or list(T)); json.dump(D, open(J, 'w'), separators=(',', ':'))
